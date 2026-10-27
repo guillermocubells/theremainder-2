@@ -1,4 +1,8 @@
-project_id = "qsjnjitjbegtrxgwqygg"
+# El proyecto vivo. Estuvo apuntando a `qsjnjitjbegtrxgwqygg` (el backend que
+# provisiono Lovable, pausado desde feb-2026) hasta el 27-oct-2026: un clon
+# limpio enlazaba el CLI de Supabase contra el proyecto equivocado, porque el
+# enlace bueno solo existia en `supabase/.temp/`, que esta en .gitignore.
+project_id = "siemsknmxdcufuissqza"
 
 [functions.calculate-shipping]
 verify_jwt = false

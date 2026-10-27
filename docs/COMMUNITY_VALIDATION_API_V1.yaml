@@ -17,7 +17,7 @@ servers:
     description: Supabase PostgREST (direct table access via RLS)
     variables:
       supabaseUrl:
-        default: https://qsjnjitjbegtrxgwqygg.supabase.co
+        default: https://siemsknmxdcufuissqza.supabase.co
 
 security:
   - bearerAuth: []

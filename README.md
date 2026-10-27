@@ -94,6 +94,13 @@ npm install
 npm run dev
 ```
 
+**npm, no bun.** El repo arrastraba un `bun.lockb` de la plantilla original de
+Lovable, sin tocar desde el commit inicial, conviviendo con el
+`package-lock.json` que sí se mantiene. Dos lockfiles contradictorios y nada que
+desempatara: cada herramienta (o agente, o CI) podía resolver un árbol distinto
+del que se despliega. El `bun.lockb` se borró el 27-oct-2026 y `packageManager`
+quedó declarado en `package.json`.
+
 Necesitas un `.env` con las credenciales de tu propio proyecto de Supabase:
 
 ```bash

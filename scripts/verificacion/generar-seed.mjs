@@ -1,9 +1,16 @@
 import * as XLSX from 'xlsx';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rutaCatalogoMaestro } from './catalogo-maestro.mjs';
 
-const SRC = 'C:/Users/Techalth Labs/Downloads/Frondaprima  - Stock List.xlsx';
-const OUT_SQL = 'C:/Users/Techalth Labs/the-remainder/repo/scripts/seed-plants.sql';
-const OUT_JSON = 'C:/Users/Techalth Labs/the-remainder/repo/scripts/catalogo-recuperado.json';
+const SRC = rutaCatalogoMaestro();
+
+// Las salidas van al propio repo, resueltas desde este fichero. Antes eran
+// rutas absolutas con el nombre de usuario dentro: solo corrían en una máquina.
+const SCRIPTS = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_SQL = join(SCRIPTS, 'seed-plants.sql');
+const OUT_JSON = join(SCRIPTS, 'catalogo-recuperado.json');
 
 const wb = XLSX.read(readFileSync(SRC), { type: 'buffer' });
 const rows = XLSX.utils

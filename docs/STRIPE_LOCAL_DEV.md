@@ -35,7 +35,7 @@ Forward Stripe events to the deployed edge function:
 ```bash
 # Forward to Lovable Cloud edge function
 stripe listen \
-  --forward-to https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/stripe-webhook
+  --forward-to https://siemsknmxdcufuissqza.supabase.co/functions/v1/stripe-webhook
 
 # The CLI prints a webhook signing secret (whsec_...).
 # Update the STRIPE_WEBHOOK_SECRET in Lovable Cloud secrets to match.
@@ -49,7 +49,7 @@ stripe listen \
 # Only forward relevant events
 stripe listen \
   --events checkout.session.completed,payment_intent.succeeded,payment_intent.payment_failed,charge.refunded \
-  --forward-to https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/stripe-webhook
+  --forward-to https://siemsknmxdcufuissqza.supabase.co/functions/v1/stripe-webhook
 ```
 
 ---

@@ -10,7 +10,7 @@ servers:
   - url: "{supabaseUrl}/functions/v1/api-climate"
     variables:
       supabaseUrl:
-        default: "https://qsjnjitjbegtrxgwqygg.supabase.co"
+        default: "https://siemsknmxdcufuissqza.supabase.co"
 
 paths:
   /fit:

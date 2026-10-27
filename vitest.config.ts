@@ -8,6 +8,11 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
+    // Solo `src/`. Los tests de `supabase/functions/` NO entran aqui y no es un
+    // olvido: son tests de Deno (importan de https://deno.land/ y usan el global
+    // `Deno`), asi que vitest no puede ni cargarlos. Se ejecutan aparte con
+    //   supabase functions test <nombre>
+    // Hoy eso deja el test del webhook de Stripe sin correr en ningun sitio.
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {

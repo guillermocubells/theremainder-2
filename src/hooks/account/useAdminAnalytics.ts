@@ -48,23 +48,22 @@ const fetchAnalytics = async <T>(
   params?: Record<string, string>
 ): Promise<T> => {
   const searchParams = new URLSearchParams({ period, ...params });
-  
-  const { data, error } = await supabase.functions.invoke(`api-analytics/${endpoint}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: null,
-  });
 
-  // Workaround: invoke doesn't support query params well, use direct fetch
+  // `invoke` no pasa bien los query params, asi que se llama a la function por
+  // fetch directo. Hasta el 27-oct-2026 aqui habia ademas un `invoke` previo
+  // cuyo resultado se descartaba entero: una ida y vuelta por llamada que no
+  // servia para nada.
   const session = await supabase.auth.getSession();
   const token = session.data.session?.access_token;
-  
+
   if (!token) throw new Error('Not authenticated');
 
+  // La URL sale del entorno, como en el resto de hooks que llaman a functions.
+  // Estuvo fija al proyecto `qsjnjitjbegtrxgwqygg` —el backend que provisiono
+  // Lovable y que lleva pausado desde feb-2026— asi que la analitica de
+  // administracion llevaba roto EN PRODUCCION todo ese tiempo.
   const response = await fetch(
-    `https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-analytics/${endpoint}?${searchParams}`,
+    `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/api-analytics/${endpoint}?${searchParams}`,
     {
       headers: {
         'Authorization': `Bearer ${token}`,

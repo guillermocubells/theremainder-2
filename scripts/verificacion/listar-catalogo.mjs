@@ -1,7 +1,8 @@
 import * as XLSX from 'xlsx';
 import { readFileSync } from 'node:fs';
+import { rutaCatalogoMaestro } from './catalogo-maestro.mjs';
 
-const wb = XLSX.read(readFileSync('C:/Users/Techalth Labs/Downloads/Frondaprima  - Stock List.xlsx'), { type: 'buffer' });
+const wb = XLSX.read(readFileSync(rutaCatalogoMaestro()), { type: 'buffer' });
 const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
 
 // La primera fila del XLSX es la fila de instrucciones ("Precio (número)", etc.), no un producto.

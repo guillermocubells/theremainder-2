@@ -24,7 +24,7 @@ FrondaPrima runs on **Lovable Cloud** (Supabase) with the following backend comp
 
 ### 1. Public Catalog API (`api-catalog`)
 
-**Base URL:** `https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-catalog`
+**Base URL:** `https://siemsknmxdcufuissqza.supabase.co/functions/v1/api-catalog`
 
 #### Endpoints:
 
@@ -47,14 +47,14 @@ FrondaPrima runs on **Lovable Cloud** (Supabase) with the following backend comp
 
 **Example:**
 ```bash
-curl "https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-catalog/plants?plant_type=palm&in_stock=true&limit=10"
+curl "https://siemsknmxdcufuissqza.supabase.co/functions/v1/api-catalog/plants?plant_type=palm&in_stock=true&limit=10"
 ```
 
 ---
 
 ### 2. Analytics API (`api-analytics`) - Admin Only
 
-**Base URL:** `https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-analytics`
+**Base URL:** `https://siemsknmxdcufuissqza.supabase.co/functions/v1/api-analytics`
 
 **Requires:** Admin authentication (JWT in Authorization header)
 
@@ -75,7 +75,7 @@ curl "https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-catalog/plants?p
 **Example:**
 ```bash
 curl -H "Authorization: Bearer YOUR_JWT" \
-  "https://qsjnjitjbegtrxgwqygg.supabase.co/functions/v1/api-analytics/dashboard?period=30d"
+  "https://siemsknmxdcufuissqza.supabase.co/functions/v1/api-analytics/dashboard?period=30d"
 ```
 
 ---
