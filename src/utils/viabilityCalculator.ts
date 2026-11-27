@@ -2,10 +2,18 @@ import { Plant } from "@/data/plants";
 import { plantDetails } from "@/data/plantDetailData";
 import {
   EUROPEAN_CLIMATE_MAP,
-  POSTAL_CODE_RANGES,
-  POSTAL_CODE_PATTERNS,
+  DEFAULT_CLIMATE,
   PLANT_TYPE_KEYWORDS,
+  analyzePostalCodeClimate,
 } from "@/data/climateData";
+
+/**
+ * `analyzePostalCodeClimate` se mudo a `@/data/climateData` para que resolver
+ * una ubicacion no arrastre el catalogo estatico del prototipo que importa este
+ * fichero, y para que la funcion edge pueda usar la misma copia. Se reexporta
+ * porque habia varios puntos importandola de aqui.
+ */
+export { analyzePostalCodeClimate };
 
 export interface ViabilityFactors {
   globalViability: number;
@@ -33,18 +41,6 @@ export interface ClimateInfo {
   region: string;
 }
 
-// Default fallback climate
-const DEFAULT_CLIMATE: ClimateInfo = {
-  zone: "Mediterráneo General",
-  hardiness: "Zona 8b-9a",
-  humidity: "Media (50-70%)",
-  sunIntensity: "Alta (2400h/año)",
-  coldTolerance: 7,
-  humidityLevel: 6,
-  sunLevel: 8,
-  region: "mediterraneo"
-};
-
 // Enhanced plant type classification system
 const getPlantTypeFromName = (plantName: string): string => {
   const name = plantName.toLowerCase();
@@ -56,41 +52,6 @@ const getPlantTypeFromName = (plantName: string): string => {
   }
 
   return 'tropical';
-};
-
-// Enhanced postal code climate analysis with European mapping
-export const analyzePostalCodeClimate = (postalCode: string): ClimateInfo => {
-  const code = parseInt(postalCode.replace(/\D/g, ''));
-
-  // --- UK alpha postcodes (pattern-based) ---
-  if (postalCode.match(/^[A-Z]/i)) {
-    const upper = postalCode.toUpperCase();
-    for (const pattern of POSTAL_CODE_PATTERNS) {
-      if (pattern.prefixes.some((prefix) => upper.startsWith(prefix))) {
-        return EUROPEAN_CLIMATE_MAP[pattern.country][pattern.region];
-      }
-    }
-    // Fallback: any UK alpha postcode defaults to England
-    return EUROPEAN_CLIMATE_MAP.uk.england;
-  }
-
-  // --- Numeric postal codes (range-based) ---
-  for (const entry of POSTAL_CODE_RANGES) {
-    // Check optional guards
-    if (entry.guard) {
-      if (entry.guard.postalCodeLength !== undefined && postalCode.length !== entry.guard.postalCodeLength) continue;
-      if (entry.guard.containsDash !== undefined && entry.guard.containsDash !== postalCode.includes('-')) continue;
-    }
-
-    // Check if the numeric code falls within any of the declared ranges
-    const matched = entry.ranges.some((r) => code >= r.min && code <= r.max);
-    if (matched) {
-      return EUROPEAN_CLIMATE_MAP[entry.country][entry.region];
-    }
-  }
-
-  // Default Mediterranean climate for unrecognized European codes
-  return { ...DEFAULT_CLIMATE };
 };
 
 // Enhanced location climate analysis with European mapping

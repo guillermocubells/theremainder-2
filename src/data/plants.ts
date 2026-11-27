@@ -29,6 +29,24 @@ export interface Plant {
   containerSize?: string;
   germinationDate?: string;
   weightGrams?: number;
+  /**
+   * Variables climaticas TAL CUAL estan en la tabla `plants`, sin mapear a
+   * etiquetas de interfaz.
+   *
+   * `light` y `waterNeeds` ya traen esta informacion, pero traducida al
+   * castellano y reducida ("Soleada", "Baja"), y el motor de adaptacion
+   * climatica necesita los valores crudos. Mientras no existio este campo, la
+   * unica forma de puntuar una planta en el buscador era adivinar por su
+   * NOMBRE, que es lo que hacia `calculateViability`.
+   */
+  climate?: {
+    minTempC: number | null;
+    hardinessZones: string[];
+    climateZones: string[];
+    exposure: string[];
+    water: string | null;
+    humidity: string | null;
+  };
 }
 
 /**

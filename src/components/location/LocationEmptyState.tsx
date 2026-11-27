@@ -117,22 +117,36 @@ const LocationEmptyState = ({
   const { i18n } = useTranslation();
   const isEs = i18n.language.startsWith("es");
   const {
+    location,
     permission,
     loading,
+    error,
     requestGeolocation,
     setManualPostalCode,
     isGeoAvailable,
   } = useLocationPreference();
 
   const [showManual, setShowManual] = useState(false);
-  const [resolved, setResolved] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
-  if (resolved) return null;
+  /**
+   * Antes este componente se ocultaba solo con un `resolved` propio en cuanto se
+   * pulsaba el boton, hubiera ubicacion o no. Como la ubicacion vivia en un
+   * `useState` por instancia, el padre seguia sin ella y volvia a pintar a este
+   * hijo, que ya devolvia null: la tarjeta de adaptacion climatica desaparecia
+   * y no salia nada en su lugar. Si la geolocalizacion fallaba, ademas, no
+   * quedaba ni el aviso ni el boton para escribir el codigo postal.
+   *
+   * Ahora la ubicacion es compartida, asi que basta con mirarla: si existe, el
+   * padre ya esta pintando la tarjeta buena y aqui no hay nada que hacer. El
+   * `dismissed` solo cubre el cierre explicito del visitante.
+   */
+  if (location || dismissed) return null;
 
   const isDenied = permission === "denied";
 
   const content = isDenied ? (
-    <PermissionDeniedContent onManual={() => setResolved(true)} />
+    <PermissionDeniedContent onManual={() => setDismissed(true)} />
   ) : (
     <div className="flex flex-col items-center gap-3 text-center">
       <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -157,8 +171,10 @@ const LocationEmptyState = ({
             size="sm"
             className="gap-1.5 text-xs w-full max-w-[220px]"
             onClick={async () => {
+              // Sin `setResolved`: si sale bien, `location` deja de ser null y
+              // este componente se desmonta solo. Si falla, se queda con el
+              // aviso y el boton de codigo postal a la vista.
               await requestGeolocation();
-              setResolved(true);
             }}
             disabled={loading}
           >
@@ -173,11 +189,16 @@ const LocationEmptyState = ({
           </Button>
         )}
 
+        {error && (
+          <p className="text-xs text-destructive max-w-[280px]" role="alert">
+            {error}
+          </p>
+        )}
+
         {showManual ? (
           <InlinePostalInput
             onSubmit={(code) => {
               setManualPostalCode(code);
-              setResolved(true);
             }}
           />
         ) : (

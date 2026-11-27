@@ -1,6 +1,34 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { analyzePostalCodeClimate, ClimateInfo } from "@/utils/viabilityCalculator";
 import { useGeolocation, ipFallbackLocation } from "./useGeolocation";
+
+/**
+ * Ubicacion del visitante, COMPARTIDA por todos los componentes.
+ *
+ * POR QUE UN ALMACEN Y NO `useState`
+ * ----------------------------------
+ * Este hook guardaba la ubicacion en un `useState` propio de cada instancia, y
+ * hay nueve instancias vivas en la tienda (LocationEmptyState x2, ClimateFitWidget,
+ * RegionCareNotes, FacetSidebar, LocationSelector, useCareNotes, useClimateFit).
+ * Cada una tenia su copia y ninguna se enteraba de las demas. El efecto visible
+ * era el peor posible para la funcion que depende de ello:
+ *
+ *   El visitante pulsa "Usar mi ubicacion" dentro de `LocationEmptyState`. Ese
+ *   componente actualiza SU copia y se oculta (`if (resolved) return null`).
+ *   Su padre, `ClimateFitWidget`, sigue con `location === null`, vuelve a pintar
+ *   al hijo, y el hijo ya devuelve null. **La tarjeta desaparece.** Y aunque se
+ *   quedara, `useClimateFit` tiene otra instancia distinta, que tambien seguiria
+ *   en null. Solo convergia recargando la pagina, de ahi la sensacion de que la
+ *   funcion va a ratos.
+ *
+ * El respaldo por IP disimulaba parte del problema porque lo disparaban todas
+ * las instancias a la vez; hoy `ipapi.co` responde 403, asi que ya no disimula
+ * nada.
+ *
+ * `useSyncExternalStore` deja un unico estado para toda la aplicacion sin tener
+ * que montar un proveedor en `App.tsx` ni tocar los nueve puntos de uso, y sin
+ * romper las pruebas que montan componentes sueltos.
+ */
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -62,6 +90,55 @@ function saveStored(pref: LocationPreference) {
   }
 }
 
+// ── Almacen compartido ───────────────────────────────────────────────
+
+let currentLocation: LocationPreference | null = loadStored();
+const listeners = new Set<() => void>();
+
+function emit() {
+  for (const listener of listeners) listener();
+}
+
+/**
+ * La referencia solo cambia cuando cambia el valor: `useSyncExternalStore`
+ * compara por identidad y un objeto nuevo en cada lectura provocaria un bucle
+ * infinito de renderizado.
+ */
+function getSnapshot(): LocationPreference | null {
+  return currentLocation;
+}
+
+/** En servidor no hay localStorage: sin ubicacion y sin excepciones. */
+function getServerSnapshot(): LocationPreference | null {
+  return null;
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function setSharedLocation(pref: LocationPreference | null) {
+  currentLocation = pref;
+  emit();
+}
+
+// Otra pestana del mismo visitante: que no se queden con ubicaciones distintas.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY) return;
+    setSharedLocation(loadStored());
+  });
+}
+
+/**
+ * El respaldo por IP se intenta UNA vez por carga, no una por instancia: con
+ * nueve instancias eran nueve peticiones identicas al mismo servicio.
+ */
+let ipFallbackStarted = false;
+
 // ── Postal code → region name mapping (for manual input) ─────────────
 function postalCodeToRegionLabel(code: string): string {
   const num = parseInt(code.replace(/\D/g, ""), 10);
@@ -91,23 +168,34 @@ function postalCodeToRegionLabel(code: string): string {
 // ── Hook ─────────────────────────────────────────────────────────────
 
 export function useLocationPreference(): UseLocationPreferenceResult {
-  const [location, setLocation] = useState<LocationPreference | null>(loadStored);
+  const location = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [localError, setLocalError] = useState<string | null>(null);
-  const ipFetchedRef = useRef(false);
+  const mounted = useRef(true);
 
   const geo = useGeolocation();
 
   const isGeoAvailable = typeof navigator !== "undefined" && "geolocation" in navigator;
 
-  // IP fallback on mount if no stored location
   useEffect(() => {
-    if (location || ipFetchedRef.current) return;
-    ipFetchedRef.current = true;
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  // IP fallback on mount if no stored location — una sola vez para toda la app
+  useEffect(() => {
+    if (location || ipFallbackStarted) return;
+    ipFallbackStarted = true;
 
     ipFallbackLocation().then((result) => {
       if (!result || !result.postalCode) return;
+      // Entre la peticion y la respuesta el visitante puede haber dado su
+      // ubicacion a mano: una aproximacion por IP no debe pisarla.
+      if (currentLocation) return;
+
       const climate = analyzePostalCodeClimate(result.postalCode);
-      const pref: LocationPreference = {
+      setSharedLocation({
         postalCode: result.postalCode,
         city: result.city,
         region: result.region,
@@ -116,8 +204,7 @@ export function useLocationPreference(): UseLocationPreferenceResult {
         climate,
         addressId: null,
         updatedAt: Date.now(),
-      };
-      setLocation(pref);
+      });
       // Don't persist IP-based — ephemeral until user confirms
     });
   }, [location]);
@@ -142,7 +229,7 @@ export function useLocationPreference(): UseLocationPreferenceResult {
         addressId,
         updatedAt: Date.now(),
       };
-      setLocation(pref);
+      setSharedLocation(pref);
       if (source !== "ip") saveStored(pref);
       setLocalError(null);
     },
@@ -157,6 +244,13 @@ export function useLocationPreference(): UseLocationPreferenceResult {
       // still returned via IP fallback, use "ip"; otherwise "geolocation"
       const source: LocationSource = geo.error ? "ip" : "geolocation";
       applyLocation(result.postalCode, result.city, result.region, result.country, source);
+    } else {
+      // Antes esto se perdia en silencio: el boton dejaba de girar, la tarjeta
+      // se ocultaba y el visitante no sabia que no se habia obtenido nada.
+      setLocalError(
+        geo.error ||
+          "No hemos podido obtener tu ubicación. Puedes escribir tu código postal."
+      );
     }
   }, [geo, applyLocation]);
 
@@ -185,10 +279,14 @@ export function useLocationPreference(): UseLocationPreferenceResult {
   );
 
   const clearLocation = useCallback(() => {
-    setLocation(null);
+    setSharedLocation(null);
     setLocalError(null);
-    localStorage.removeItem(STORAGE_KEY);
-    ipFetchedRef.current = false;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // sin almacenamiento disponible, nada que limpiar
+    }
+    ipFallbackStarted = false;
   }, []);
 
   return {

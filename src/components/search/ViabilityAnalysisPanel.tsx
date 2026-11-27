@@ -4,14 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Plant } from "@/data/plants";
-import { calculateViability, analyzePlantCare } from "@/utils/viabilityCalculator";
+import { analyzePlantCare } from "@/utils/viabilityCalculator";
+import type { ClimateFitResult } from "@/utils/climateFitEngine";
 import ViabilityScale from "@/components/catalog/ViabilityScale";
 
 const RESULTS_INCREMENT = 3;
 
 interface ViabilityResult {
   plant: Plant;
-  viability: ReturnType<typeof calculateViability>;
+  /** null cuando la especie o la ubicacion no dan para un veredicto */
+  fit: ClimateFitResult | null;
 }
 
 interface ViabilityAnalysisPanelProps {
@@ -57,10 +59,10 @@ const ViabilityAnalysisPanel = ({
           </p>
 
           <div className="space-y-3">
-            {sortedPlants.slice(0, resultsToShow).map(({ plant, viability }) => (
-              <ViabilityScale 
+            {sortedPlants.slice(0, resultsToShow).map(({ plant, fit }) => (
+              <ViabilityScale
                 key={`${plant.id}-${searchQuery}`}
-                viability={viability} 
+                fit={fit}
                 plantName={plant.name}
               />
             ))}

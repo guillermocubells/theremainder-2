@@ -7,6 +7,7 @@ import { CartItem } from "@/contexts/CartContext";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
+import WhatsAppContactLink from "@/components/shared/WhatsAppContactLink";
 
 interface ShippingForm {
   email: string;
@@ -52,6 +53,10 @@ export const QuoteRequestPanel = ({
   const { clearCart } = useCart();
   const [enviando, setEnviando] = useState(false);
   const [hecho, setHecho] = useState(false);
+  /** Referencia de la solicitud guardada, para que el cliente pueda citarla. */
+  const [referencia, setReferencia] = useState<string | null>(null);
+  /** Si el aviso por correo llego a salir de verdad. Hoy, en produccion, no. */
+  const [avisoPorCorreo, setAvisoPorCorreo] = useState(false);
 
   const itemsTotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const envio = shippingTotal ?? null;
@@ -101,32 +106,73 @@ export const QuoteRequestPanel = ({
 
     // El aviso por correo es best-effort: si el servicio de envio no esta
     // configurado, la solicitud ya esta guardada y no se pierde.
+    //
+    // Y hoy NO esta configurado: `RESEND_API_KEY` no existe entre los secretos
+    // del proyecto, asi que la funcion responde `{enviado:false}` y no sale
+    // ningun correo. Por eso se guarda el resultado: la pantalla de exito no
+    // puede prometer un correo que nadie va a mandar.
+    let avisoEnviado = false;
     try {
-      await supabase.functions.invoke("send-quote-request", { body: { id: data.id } });
+      const { data: aviso } = await supabase.functions.invoke("send-quote-request", {
+        body: { id: data.id },
+      });
+      avisoEnviado = Boolean((aviso as { enviado?: boolean } | null)?.enviado);
     } catch {
       /* el pedido ya consta; el dueno lo vera en el panel */
     }
 
+    setReferencia(data.id);
+    setAvisoPorCorreo(avisoEnviado);
     setEnviando(false);
     setHecho(true);
     clearCart();
   };
 
   if (hecho) {
+    // `items`, no el carrito: para cuando se pinta esto el carrito ya se ha
+    // vaciado con `clearCart()`.
+    const resumen = items.map((i) => `${i.quantity} × ${i.name}`).join(", ");
+    const mensajeWhatsApp =
+      `Hola, acabo de enviar una solicitud en The Remainder` +
+      (referencia ? ` (ref. ${referencia.slice(0, 8)})` : "") +
+      `: ${resumen}. Mi correo es ${shippingForm.email}. ¿Me confirmáis disponibilidad?`;
+
     return (
       <div className="rounded-lg border border-success/30 bg-success/5 p-6" role="status">
         <div className="mb-3 flex items-center gap-2">
           <Check className="h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-          <h3 className="font-semibold text-foreground">Solicitud enviada</h3>
+          <h3 className="font-semibold text-foreground">Solicitud recibida</h3>
         </div>
         <p className="mb-4 text-sm text-muted-foreground">
-          Hemos recibido tu pedido. Te escribiremos a{" "}
-          <strong className="text-foreground">{shippingForm.email}</strong> con el presupuesto
-          final, los gastos de envío y la forma de pago. No se te ha cobrado nada.
+          Tu solicitud ha quedado registrada
+          {referencia && (
+            <>
+              {" "}con la referencia <strong className="text-foreground">{referencia.slice(0, 8)}</strong>
+            </>
+          )}
+          . Te responderemos a <strong className="text-foreground">{shippingForm.email}</strong> con
+          la disponibilidad, los gastos de envío y la forma de pago. No se te ha cobrado nada.
         </p>
-        <Button asChild variant="outline">
-          <Link to="/">Volver al catálogo</Link>
-        </Button>
+
+        {/* Mientras el aviso por correo no salga, este es el camino que de
+            verdad llega. No se presenta como un fallo: se ofrece como la via
+            rapida, que es lo que es. */}
+        {!avisoPorCorreo && (
+          <p className="mb-4 text-sm text-muted-foreground">
+            Si tienes prisa, escríbenos directamente y lo miramos al momento.
+          </p>
+        )}
+
+        <div className="flex flex-wrap gap-3">
+          <WhatsAppContactLink
+            message={mensajeWhatsApp}
+            label="Avisar por WhatsApp"
+            variant={avisoPorCorreo ? "outline" : "default"}
+          />
+          <Button asChild variant="outline">
+            <Link to="/">Volver al catálogo</Link>
+          </Button>
+        </div>
       </div>
     );
   }

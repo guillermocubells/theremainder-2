@@ -1,5 +1,15 @@
-// Extracted climate data for viabilityCalculator.ts
-// This file contains declarative lookup data only — no logic.
+// Datos climaticos por ubicacion, y la funcion que los resuelve desde un codigo
+// postal.
+//
+// ESTE FICHERO NO IMPORTA NADA, Y ES A PROPOSITO: existe una copia literal en
+// `supabase/functions/_shared/climate-data.ts` para que la funcion edge
+// `api-climate` resuelva la ubicacion igual que el navegador. Deno no entiende
+// los alias de Vite. La copia se comprueba en
+// `src/test/climate-engine-parity.test.ts`.
+//
+// `analyzePostalCodeClimate` vivia en `viabilityCalculator.ts`, que arrastra el
+// catalogo estatico del prototipo; se trajo aqui para que resolver una
+// ubicacion no obligue a cargar nada de aquello.
 
 export interface ClimateProfile {
   zone: string;
@@ -223,6 +233,84 @@ export const POSTAL_CODE_PATTERNS: PostalCodePatternEntry[] = [
   { country: "uk", region: "wales", prefixes: ["CF", "LL"] },
   // England is the fallback for any UK alpha postal code
 ];
+
+// ── Resolucion de codigo postal a clima ──────────────────────────────
+
+/**
+ * Clima mediterraneo generico.
+ *
+ * YA NO SE USA COMO RESPALDO, y esa es la correccion importante de este fichero.
+ * `analyzePostalCodeClimate` lo devolvia ante cualquier codigo postal que no
+ * cayera en ningun rango conocido, en silencio. Como la tabla solo cubre Espana,
+ * Francia, Italia, Alemania, Portugal y Reino Unido, eso significaba que a un
+ * visitante de Helsinki o de Varsovia se le contestaba con el clima de Valencia:
+ * comprobado, un roble que aguanta -15 C salia "al exterior todo el ano" en
+ * Finlandia, donde el invierno baja de -26 C. El dominio de la tienda es .pl y
+ * Polonia tampoco esta en la tabla.
+ *
+ * Se mantiene exportado porque describe un clima real y sirve de referencia,
+ * pero nadie debe caer aqui por descarte.
+ */
+export const DEFAULT_CLIMATE: ClimateProfile = {
+  zone: "Mediterráneo General",
+  hardiness: "Zona 8b-9a",
+  humidity: "Media (50-70%)",
+  sunIntensity: "Alta (2400h/año)",
+  coldTolerance: 7,
+  humidityLevel: 6,
+  sunLevel: 8,
+  region: "mediterraneo",
+};
+
+/** Paises que la tabla sabe situar, para poder decirlo cuando no se puede. */
+export const COVERED_COUNTRIES = [
+  "España", "Francia", "Italia", "Alemania", "Portugal", "Reino Unido",
+] as const;
+
+/**
+ * Codigo postal -> perfil climatico. Primera coincidencia gana.
+ *
+ * Los codigos alfanumericos (Reino Unido) van por prefijo; el resto, por rango
+ * numerico con guardas opcionales para desempatar espacios que se solapan
+ * (Alemania pide 5 digitos, Portugal pide guion).
+ */
+export function analyzePostalCodeClimate(postalCode: string): ClimateProfile | null {
+  const code = parseInt(postalCode.replace(/\D/g, ""), 10);
+
+  // Codigos alfanumericos del Reino Unido.
+  //
+  // La comprobacion era `/^[A-Z]/i`: CUALQUIER texto que empezara por letra se
+  // tomaba por codigo britanico y caia en el clima de Inglaterra. Escribir
+  // "no es un codigo" devolvia zona 7b-8b con 80% de humedad. Un codigo
+  // britanico de verdad son una o dos letras seguidas de un digito.
+  if (/^[A-Z]{1,2}\d/i.test(postalCode.trim())) {
+    const upper = postalCode.toUpperCase();
+    for (const pattern of POSTAL_CODE_PATTERNS) {
+      if (pattern.prefixes.some((prefix) => upper.startsWith(prefix))) {
+        return EUROPEAN_CLIMATE_MAP[pattern.country][pattern.region];
+      }
+    }
+    // Dentro del Reino Unido, Inglaterra es el reparto por defecto razonable:
+    // aqui ya sabemos que estamos en el pais, solo no en que nacion.
+    return EUROPEAN_CLIMATE_MAP.uk.england;
+  }
+
+  for (const entry of POSTAL_CODE_RANGES) {
+    if (entry.guard) {
+      if (entry.guard.postalCodeLength !== undefined && postalCode.length !== entry.guard.postalCodeLength) continue;
+      if (entry.guard.containsDash !== undefined && entry.guard.containsDash !== postalCode.includes("-")) continue;
+    }
+
+    const matched = entry.ranges.some((r) => code >= r.min && code <= r.max);
+    if (matched) {
+      return EUROPEAN_CLIMATE_MAP[entry.country][entry.region];
+    }
+  }
+
+  // Sin coincidencia no hay clima: null, y que quien pregunte lo diga. Devolver
+  // aqui un clima generico es inventarse la zona del visitante.
+  return null;
+}
 
 // Plant type keyword mapping — first match wins
 export const PLANT_TYPE_KEYWORDS: { keywords: string[]; type: string }[] = [

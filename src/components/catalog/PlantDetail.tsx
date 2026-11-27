@@ -35,6 +35,7 @@ import SocialShareButtons from "@/components/shared/SocialShareButtons";
 import TrustBadges from "@/components/shared/TrustBadges";
 import ScarcityIndicator from "./ScarcityIndicator";
 import ClimateFitWidget from "@/components/plant/ClimateFitWidget";
+import WhatsAppContactLink from "@/components/shared/WhatsAppContactLink";
 import RegionCareNotes from "@/components/plant/RegionCareNotes";
 
 const PlantDetail = () => {
@@ -371,6 +372,14 @@ const PlantDetail = () => {
                       containerSize={plant.containerSize}
                       onQuantityChange={setSelectedQuantity}
                     />
+                    {/* La compra no pasa por pasarela: el pedido es una solicitud
+                        de disponibilidad. Un canal directo aqui evita que la
+                        consulta dependa de un correo que hoy no sale. */}
+                    <WhatsAppContactLink
+                      message={`Hola, me interesa ${plant.name}${plant.variety ? ` (${plant.variety})` : ""} de The Remainder. ¿Tenéis disponibilidad?`}
+                      label="Preguntar disponibilidad por WhatsApp"
+                      size="sm"
+                    />
                   </div>
                 ) : (
                   <div className="flex flex-col gap-3">
@@ -378,6 +387,11 @@ const PlantDetail = () => {
                     {/* El UUID, no el slug: `stock_notifications.plant_id` es
                         una clave ajena a `plants.id`. */}
                     <StockNotificationButton plantId={plant.uuid} />
+                    <WhatsAppContactLink
+                      message={`Hola, ${plant.name} aparece sin stock en The Remainder. ¿Sabéis si volverá a estar disponible?`}
+                      label="Preguntar por WhatsApp"
+                      size="sm"
+                    />
                   </div>
                 )}
 
@@ -400,7 +414,10 @@ const PlantDetail = () => {
 
             {/* ====== CLIMATE FIT ====== */}
             <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '80ms' }}>
-              <ClimateFitWidget plantId={plant.id} />
+              {/* `plant.uuid`, NO `plant.id`: en usePlant, `id` es el slug y
+                  `uuid` el UUID. Pasar el slug dejaba la consulta en 400
+                  (22P02) y la tarjeta mostraba 0,0 para todas las plantas. */}
+              <ClimateFitWidget plantUuid={plant.uuid} />
             </div>
 
             {/* ====== DETAILS SECTION ====== */}
@@ -425,7 +442,8 @@ const PlantDetail = () => {
 
             {/* ====== REGION CARE NOTES ====== */}
             <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '180ms' }}>
-              <RegionCareNotes plantId={plant.id} />
+              {/* UUID, no slug: mismo fallo que tenia la tarjeta de clima */}
+              <RegionCareNotes plantUuid={plant.uuid} />
             </div>
 
             {/* Curious Facts */}

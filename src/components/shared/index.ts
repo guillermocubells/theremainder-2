@@ -3,6 +3,7 @@ export { default as Footer } from './Footer';
 export { default as HeroSection } from './HeroSection';
 export { default as ScrollToTopButton } from './ScrollToTopButton';
 export { default as WhatsAppButton } from './WhatsAppButton';
+export { default as WhatsAppContactLink } from './WhatsAppContactLink';
 export { CurrencySelector } from './CurrencySelector';
 export { default as LanguageSwitcher } from './LanguageSwitcher';
 export { default as ProtectedRoute } from './ProtectedRoute';

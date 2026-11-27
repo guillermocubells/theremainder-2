@@ -190,46 +190,14 @@ const FacetSidebar = ({
           </div>
         </div>
 
-        {/* Climate fit threshold */}
-        <div className="space-y-1.5">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <label className="text-xs text-muted-foreground flex items-center gap-1 cursor-help">
-                <TrendingUp className="h-3 w-3" aria-hidden="true" />
-                {isEs ? "Adaptación mínima" : "Min. adaptation"}
-              </label>
-            </TooltipTrigger>
-            <TooltipContent side="right" className="max-w-[200px]">
-              <p className="text-xs">
-                {isEs
-                  ? "Filtra plantas con una puntuación de adaptación climática igual o superior al valor seleccionado (escala 1-10)."
-                  : "Filter plants with a climate adaptation score at or above the selected value (1-10 scale)."}
-              </p>
-            </TooltipContent>
-          </Tooltip>
-          <Select
-            value={filters.climate_fit_min != null ? String(filters.climate_fit_min) : "0"}
-            onValueChange={(v) => {
-              const num = Number(v);
-              onSetFilters((prev) => ({
-                ...prev,
-                climate_fit_min: num > 0 ? num : undefined,
-                ...(location?.addressId ? { address_id: location.addressId } : {}),
-              }));
-            }}
-          >
-            <SelectTrigger className="h-8 text-xs" aria-label={isEs ? "Adaptación climática mínima" : "Minimum climate fit"}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {FIT_PRESETS.map((p) => (
-                <SelectItem key={p.value} value={String(p.value)}>
-                  {isEs ? p.labelEs : p.labelEn}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        {/* Filtro de "adaptacion minima" RETIRADO.
+            Exigia `p_climate_fit_min` + `p_address_id` y leia `fit_score_cache`,
+            una tabla vacia que no tiene quien la escriba: para un visitante sin
+            direccion guardada no podia funcionar nunca, y el desplegable daba a
+            entender que si. La adaptacion se calcula ahora planta a planta con
+            sus propias variables y se muestra en la ficha y en los resultados,
+            que es donde sirve para decidir. Si algun dia hace falta filtrar por
+            ella, hay que calcularla en el servidor, no leer una cache muerta. */}
 
         {/* Min temp ceiling */}
         <div className="space-y-1.5">

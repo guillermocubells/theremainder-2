@@ -77,7 +77,12 @@ function assignRelevance(
 
 // ── Hook ─────────────────────────────────────────────────────────────
 
-export function useCareNotes(plantId: string | undefined) {
+/**
+ * @param plantUuid `plants.id` (UUID). NO el slug: `species_care_profiles.plant_id`
+ *   es UUID, y pasarle el slug devuelve `400 22P02 invalid input syntax for type
+ *   uuid`, que este hook descartaba en silencio dejando la seccion en blanco.
+ */
+export function useCareNotes(plantUuid: string | undefined) {
   const { i18n } = useTranslation();
   const { location } = useLocationPreference();
 
@@ -86,17 +91,17 @@ export function useCareNotes(plantId: string | undefined) {
   const userClimateZone = location?.climate?.zone || null;
 
   return useQuery<CareNote[]>({
-    queryKey: ["care-notes", plantId, locale, userCountry, userClimateZone],
-    enabled: !!plantId,
+    queryKey: ["care-notes", plantUuid, locale, userCountry, userClimateZone],
+    enabled: !!plantUuid,
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
-      if (!plantId) return [];
+      if (!plantUuid) return [];
 
       // 1. Get care profile id for this plant
       const { data: profile } = await supabase
         .from("species_care_profiles")
         .select("id")
-        .eq("plant_id", plantId)
+        .eq("plant_id", plantUuid)
         .eq("moderation_status", "approved")
         .maybeSingle();
 

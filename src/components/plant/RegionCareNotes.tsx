@@ -174,16 +174,17 @@ function CareNoteCard({ note, isEs }: { note: CareNote; isEs: boolean }) {
 // ── Main Component ───────────────────────────────────────────────────
 
 interface RegionCareNotesProps {
-  plantId: string | undefined;
+  /** `plants.id` (UUID), no el slug */
+  plantUuid: string | undefined;
   className?: string;
   /** How many notes to show before "show more" */
   initialLimit?: number;
 }
 
-const RegionCareNotes = ({ plantId, className, initialLimit = 4 }: RegionCareNotesProps) => {
+const RegionCareNotes = ({ plantUuid, className, initialLimit = 4 }: RegionCareNotesProps) => {
   const { t, i18n } = useTranslation();
   const { location } = useLocationPreference();
-  const { data: notes, isLoading } = useCareNotes(plantId);
+  const { data: notes, isLoading } = useCareNotes(plantUuid);
   const [expanded, setExpanded] = useState(false);
   const isEs = i18n.language.startsWith("es");
 

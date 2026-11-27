@@ -53,9 +53,12 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
 
   const row = data as Record<string, unknown>;
   const images = (row.images as string[] | null) || [];
-  const thumbnail = row.thumbnail_url as string | null;
-  const allImages = thumbnail && !images.includes(thumbnail)
-    ? [thumbnail, ...images]
+  // `thumbnail_url` NO existe en `plants` (la columna real es `primary_image`).
+  // Como la consulta usa `select("*")`, leerla no fallaba: devolvia undefined,
+  // asi que la portada nunca se anteponia y nadie se enteraba.
+  const primary = row.primary_image as string | null;
+  const allImages = primary && !images.includes(primary)
+    ? [primary, ...images]
     : images;
 
   const mapped: Plant = {
@@ -78,6 +81,14 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     waterNeeds: mapWater(row.water as string | null),
     containerSize: (row.container_size as string) || undefined,
     germinationDate: (row.germination_date as string) || undefined,
+    climate: {
+      minTempC: (row.min_temp_c as number | null) ?? null,
+      hardinessZones: (row.hardiness_zones as string[] | null) || [],
+      climateZones: (row.climate_zones as string[] | null) || [],
+      exposure: (row.exposure as string[] | null) || [],
+      water: (row.water as string | null) ?? null,
+      humidity: (row.humidity as string | null) ?? null,
+    },
   };
 
   const care = row.care_instructions as Record<string, string> | null;
@@ -85,10 +96,17 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
   const specs = row.specifications as Record<string, string> | null;
 
   const detail: PlantDetailData = {
-    family: specs?.family || (row.plant_type as string) || undefined,
+    // `family` SI existe en la tabla y dice "Arecaceae"; se pintaba
+    // `plant_type` ("palm") porque nadie la leia.
+    family: specs?.family || (row.family as string) || (row.plant_type as string) || undefined,
     origin: [row.origin_country, row.origin_region].filter(Boolean).join(", ") || undefined,
     height: (row.mature_height as string) || undefined,
-    climate: (row.temperature_range as string) || undefined,
+    // `temperature_range` tampoco existe: el dato de temperatura es `min_temp_c`.
+    // Por eso este bloque salia siempre vacio en la ficha.
+    climate:
+      row.min_temp_c != null
+        ? `Tolera hasta ${row.min_temp_c} °C`
+        : undefined,
     careInstructions: care ? Object.values(care) : undefined,
     characteristics: [
       row.native_habitat && `Hábitat: ${row.native_habitat}`,

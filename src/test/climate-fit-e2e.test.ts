@@ -254,10 +254,24 @@ describe("analyzePostalCodeClimate", () => {
     expect(info).not.toBeNull();
   });
 
-  it("returns null or fallback for an unrecognized code", () => {
-    const info = analyzePostalCodeClimate("99999");
-    // Either null or generic fallback — both are acceptable
-    // The important thing is it doesn't throw
-    expect(info === null || typeof info === "object").toBe(true);
+  /**
+   * Esta prueba aceptaba "null o un clima generico, las dos cosas valen". Una
+   * aserción que admite los dos resultados opuestos no comprueba nada, y es por
+   * donde se colo el defecto: la funcion devolvia clima MEDITERRANEO para
+   * cualquier codigo postal que no supiera situar.
+   *
+   * Comprobado contra la funcion desplegada: un roble que aguanta -15 C salia
+   * "al exterior todo el ano" para un codigo de Helsinki, donde el invierno baja
+   * de -26 C. Y la tienda es .pl, con Polonia tampoco cubierta.
+   */
+  it("devuelve null para un codigo que no sabe situar, nunca un clima generico", () => {
+    expect(analyzePostalCodeClimate("99999")).toBeNull();
+  });
+
+  it("no inventa clima para paises fuera de la tabla", () => {
+    expect(analyzePostalCodeClimate("00100")).toBeNull(); // Helsinki
+    expect(analyzePostalCodeClimate("00-001")).toBeNull(); // Varsovia
+    expect(analyzePostalCodeClimate("")).toBeNull();
+    expect(analyzePostalCodeClimate("no es un codigo")).toBeNull();
   });
 });

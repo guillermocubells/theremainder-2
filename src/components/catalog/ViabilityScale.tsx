@@ -1,77 +1,99 @@
-
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
-import { ViabilityResult } from "@/utils/viabilityCalculator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
+import { VERDICT_LABELS, type ClimateFitResult } from "@/utils/climateFitEngine";
+
+/**
+ * Ficha de adaptacion de una planta dentro de los resultados de busqueda.
+ *
+ * Antes mostraba los seis factores de `calculateViability`, que no miraba ni un
+ * dato climatico de la planta: los deducia de su nombre. Los rotulos eran
+ * especificos ("Adaptacion al suelo arcilloso humedo") para numeros que no
+ * sabian nada de suelo.
+ *
+ * Ahora recibe el resultado del motor de adaptacion -- el mismo de la ficha de
+ * producto -- y, cuando no hay veredicto, lo dice en vez de pintar un numero.
+ */
 
 interface ViabilityScaleProps {
-  viability: ViabilityResult;
+  fit: ClimateFitResult | null;
   plantName: string;
 }
 
-const ViabilityScale = ({ viability, plantName }: ViabilityScaleProps) => {
+const ViabilityScale = ({ fit, plantName }: ViabilityScaleProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const getScoreColor = (score: number) => {
-    if (score >= 8) return "text-green-700 font-bold";
-    if (score >= 7) return "text-green-600 font-semibold";
-    if (score >= 6) return "text-yellow-600 font-semibold";
-    if (score >= 5) return "text-orange-600 font-semibold";
-    if (score >= 4) return "text-red-600 font-semibold";
-    return "text-red-700 font-bold";
-  };
+  const scoreColor = (score: number) =>
+    score >= 8 ? "text-success-muted-foreground"
+    : score >= 6 ? "text-warning-muted-foreground"
+    : score >= 4 ? "text-caution-muted-foreground"
+    : "text-danger-muted-foreground";
 
-  const getScoreBackground = (score: number) => {
-    if (score >= 8) return "bg-green-100";
-    if (score >= 7) return "bg-green-50";
-    if (score >= 6) return "bg-yellow-50";
-    if (score >= 5) return "bg-orange-50";
-    if (score >= 4) return "bg-red-50";
-    return "bg-red-100";
-  };
+  const scoreBackground = (score: number) =>
+    score >= 8 ? "bg-success-muted"
+    : score >= 6 ? "bg-warning-muted"
+    : score >= 4 ? "bg-caution-muted"
+    : "bg-danger-muted";
 
-  const factorLabels = {
-    globalViability: "Viabilidad global",
-    coldResistance: "Rusticidad (resistencia al frío)",
-    humidityTolerance: "Tolerancia a la humedad",
-    clayAdaptation: "Adaptación al suelo arcilloso húmedo",
-    sunExposure: "Exposición solar recomendada",
-    pestResistance: "Resistencia a plagas"
-  };
+  if (!fit) {
+    return (
+      <Card className="mb-4 bg-card/90 backdrop-blur-sm">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg flex items-center justify-between gap-3">
+            <span>{plantName}</span>
+            <span className="px-3 py-1 rounded-full text-xs bg-muted text-muted-foreground whitespace-nowrap">
+              Sin datos
+            </span>
+          </CardTitle>
+          <p className="text-sm text-muted-foreground mt-1">
+            No hay datos climáticos suficientes de esta especie para decir cómo le iría en tu zona.
+          </p>
+        </CardHeader>
+      </Card>
+    );
+  }
 
   return (
-    <Card className="mb-4 bg-white/90 backdrop-blur-sm border-green-200">
+    <Card className="mb-4 bg-card/90 backdrop-blur-sm">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex-1">
-              <CardTitle className="text-lg flex items-center justify-between">
+              <CardTitle className="text-lg flex items-center justify-between gap-3">
                 <span>{plantName}</span>
-                <div className={`px-3 py-1 rounded-full text-sm ${getScoreBackground(viability.totalScore)} ${getScoreColor(viability.totalScore)}`}>
-                  Puntuación: {viability.totalScore}/10
+                <div
+                  className={cn(
+                    "px-3 py-1 rounded-full text-sm whitespace-nowrap",
+                    scoreBackground(fit.score),
+                    scoreColor(fit.score)
+                  )}
+                >
+                  {fit.score.toFixed(1)}/10
                 </div>
               </CardTitle>
-              <p className="text-sm text-gray-600 mt-1">{viability.recommendation}</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {VERDICT_LABELS[fit.verdict]}
+                {fit.plantMinTempC !== null && fit.locationMinTempC !== null && (
+                  <span className="text-xs">
+                    {" "}· tolera {fit.plantMinTempC}°C, tu zona baja a {fit.locationMinTempC}°C
+                  </span>
+                )}
+              </p>
             </div>
             <CollapsibleTrigger asChild>
               <Button variant="ghost" size="sm" className="ml-2">
-                {isOpen ? (
-                  <ChevronUp className="h-4 w-4" />
-                ) : (
-                  <ChevronDown className="h-4 w-4" />
-                )}
-                <span className="sr-only">
-                  {isOpen ? "Ocultar detalles" : "Ver detalles"}
-                </span>
+                {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                <span className="sr-only">{isOpen ? "Ocultar detalles" : "Ver detalles"}</span>
               </Button>
             </CollapsibleTrigger>
           </div>
         </CardHeader>
-        
+
         <CollapsibleContent>
           <CardContent>
             <Table>
@@ -82,29 +104,37 @@ const ViabilityScale = ({ viability, plantName }: ViabilityScaleProps) => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {Object.entries(viability.factors).map(([key, value]) => (
-                  <TableRow key={key}>
+                {fit.factors.map((factor) => (
+                  <TableRow key={factor.key} className={cn(!factor.counted && "opacity-50")}>
                     <TableCell className="font-medium">
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <span className="cursor-help">
-                            {factorLabels[key as keyof typeof factorLabels]}
+                            {factor.label}
+                            {!factor.counted && (
+                              <span className="text-[10px] italic ml-1">(no cuenta)</span>
+                            )}
                           </span>
                         </TooltipTrigger>
-                        <TooltipContent>
-                          <p>Escala 1-10: {value >= 8 ? 'Excelente' : value >= 6 ? 'Bueno' : value >= 4 ? 'Moderado' : 'Desafiante'}</p>
+                        <TooltipContent className="max-w-[260px]">
+                          <p className="text-xs">{factor.detail}</p>
                         </TooltipContent>
                       </Tooltip>
                     </TableCell>
                     <TableCell className="text-center">
-                      <span className={getScoreColor(value)}>
-                        {value}
-                      </span>
+                      <span className={scoreColor(factor.score)}>{factor.score.toFixed(1)}</span>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
+
+            {fit.coverage < 100 && (
+              <p className="text-xs text-muted-foreground mt-3">
+                Valoración parcial: se ha podido evaluar el {fit.coverage}% del cálculo con los
+                datos de esta especie.
+              </p>
+            )}
           </CardContent>
         </CollapsibleContent>
       </Collapsible>

@@ -1,10 +1,22 @@
 import { useState, useMemo, useCallback, useRef } from "react";
 import { Plant } from "@/data/plants";
-import { calculateViability, analyzePostalCodeClimate } from "@/utils/viabilityCalculator";
+import { analyzePostalCodeClimate } from "@/data/climateData";
+import { computeClimateFit } from "@/utils/climateFitEngine";
+import type { ClimateFitResult, LocationClimate } from "@/utils/climateFitEngine";
+import { useLocationPreference } from "@/hooks/shared";
 import { fuzzySearch, normalize, SearchableItem } from "@/utils/fuzzySearch";
 
-// Constants
-const MIN_VIABILITY_SCORE = 4;
+/**
+ * Puntuacion minima para que una planta siga apareciendo cuando hay ubicacion.
+ *
+ * Estaba en 4 sobre 10 y ESCONDIA catalogo: con un motor que de verdad mira el
+ * clima, media tienda desaparece para quien vive en el interior, incluidas
+ * plantas que esa persona puede cultivar perfectamente en maceta. El veredicto
+ * distingue "al exterior todo el año" de "en maceta" y de "solo interior"; esa
+ * informacion ayuda a comprar, no justifica ocultar el producto. Por eso ahora
+ * se ORDENA y se avisa, pero no se filtra.
+ */
+const HIDE_UNSUITABLE = false;
 
 // Query patterns for semantic search
 const QUERY_PATTERNS = {
@@ -51,7 +63,8 @@ interface UseAISearchResult {
   filteredPlants: Plant[];
   detectedPostalCode: string;
   climateInfo: ClimateInfo | null;
-  sortedByViability: Array<{ plant: Plant; viability: ReturnType<typeof calculateViability> }>;
+  /** `fit` es null cuando la planta o la ubicacion no dan para un veredicto. */
+  sortedByViability: Array<{ plant: Plant; fit: ClimateFitResult | null }>;
 }
 
 // Helper to detect postal codes in query
@@ -98,14 +111,18 @@ const performAISearch = (
 
   const lowerQuery = query.toLowerCase();
   
-  // If postal code detected, filter by viability
-  if (postalCode && climate) {
-    return plants.filter(plant => {
-      const viability = calculateViability(plant, query, climate);
-      return viability.totalScore >= MIN_VIABILITY_SCORE;
+  // Antes, con un codigo postal en la consulta se filtraba el catalogo por
+  // viabilidad y se devolvia AQUI, saltandose la busqueda por texto: escribir
+  // "palmera 28001" ignoraba la palabra "palmera". Ahora la ubicacion ordena,
+  // no filtra, asi que la busqueda sigue su curso normal.
+  if (HIDE_UNSUITABLE && postalCode && climate) {
+    return plants.filter((plant) => {
+      const fit = plant.climate ? computeClimateFit(plant.climate, climate) : null;
+      return !fit || fit.score >= 4;
     });
   }
-  
+
+
   const isLocationQuery = QUERY_PATTERNS.location.test(lowerQuery);
   const isCareQuery = QUERY_PATTERNS.care.test(lowerQuery);
   const isTypeQuery = QUERY_PATTERNS.type.test(lowerQuery);
@@ -168,12 +185,25 @@ export const useAISearch = (
   const cacheRef = useRef(new Map<string, Plant[]>());
   const MAX_CACHE = 50;
 
-  // Detect postal code and climate from query
+  /**
+   * La ubicacion que el visitante ya ha activado alimenta el buscador.
+   *
+   * Antes no lo hacia: este hook ni siquiera importaba `useLocationPreference`,
+   * y el clima salia EXCLUSIVAMENTE de un codigo postal TECLEADO dentro de la
+   * caja de busqueda. Quien pulsaba "usar mi ubicacion" y luego buscaba no
+   * notaba ninguna diferencia, que es justo lo que se esperaba que pasara.
+   */
+  const { location } = useLocationPreference();
+
+  // Un codigo postal escrito en la consulta es un acto deliberado: manda sobre
+  // la ubicacion guardada.
   const postalCode = useMemo(() => detectPostalCode(query), [query]);
-  const climate = useMemo(() => 
-    postalCode ? analyzePostalCodeClimate(postalCode) : null, 
-    [postalCode]
-  );
+  const climate = useMemo(() => {
+    if (postalCode) return analyzePostalCodeClimate(postalCode);
+    return (location?.climate as LocationClimate | null) ?? null;
+  }, [postalCode, location]);
+
+  const effectivePostalCode = postalCode || location?.postalCode || "";
 
   // Perform AI search with cache
   const filteredPlants = useMemo(() => {
@@ -194,7 +224,7 @@ export const useAISearch = (
         _plant: p,
       }));
       const fuzzyResults = fuzzySearch(searchable, query, 200);
-      result = fuzzyResults.map(r => (r.item as any)._plant as Plant);
+      result = fuzzyResults.map((r) => (r.item as SearchableItem & { _plant: Plant })._plant);
     }
 
     if (cacheRef.current.size >= MAX_CACHE) {
@@ -205,21 +235,42 @@ export const useAISearch = (
     return result;
   }, [query, plants, isEnabled, postalCode, climate]);
 
-  // Sort by viability when AI mode is active
+  /**
+   * Orden por adaptacion real a la zona.
+   *
+   * Antes esto llamaba a `calculateViability`, que deducia la resistencia de
+   * cada planta buscando trozos de su NOMBRE (`includes('Brahea')`) sobre cinco
+   * grupos de palabras clave. De las 45 plantas del catalogo, 29 no casan con
+   * ninguno y caian a un tipo por defecto sin reglas: todos sus factores
+   * quedaban en 5 y el "orden por viabilidad" era practicamente arbitrario --
+   * incluidas las palmeras mas resistentes al frio, que son las que buscaria
+   * alguien del norte.
+   *
+   * Ahora usa el mismo motor que la ficha, con las variables reales de cada
+   * planta. Las que no se pueden valorar (sin datos climaticos, o sin ubicacion)
+   * no se inventan: se quedan al final conservando su orden de relevancia.
+   */
   const sortedByViability = useMemo(() => {
     if (!isEnabled || !query.trim() || !filteredPlants.length) return [];
 
     return filteredPlants
-      .map(plant => ({
+      .map((plant, index) => ({
         plant,
-        viability: calculateViability(plant, query, climate)
+        index,
+        fit: plant.climate ? computeClimateFit(plant.climate, climate) : null,
       }))
-      .sort((a, b) => b.viability.totalScore - a.viability.totalScore);
-  }, [filteredPlants, query, isEnabled, climate]);
+      .sort((a, b) => {
+        if (a.fit && b.fit) return b.fit.score - a.fit.score;
+        if (a.fit) return -1;
+        if (b.fit) return 1;
+        return a.index - b.index;
+      })
+      .map(({ plant, fit }) => ({ plant, fit }));
+  }, [filteredPlants, isEnabled, query, climate]);
 
   return {
     filteredPlants,
-    detectedPostalCode: postalCode,
+    detectedPostalCode: effectivePostalCode,
     climateInfo: climate,
     sortedByViability
   };

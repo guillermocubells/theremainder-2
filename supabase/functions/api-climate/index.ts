@@ -11,10 +11,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { createLogger, withCorrelationId } from "../_shared/logger.ts";
 import { AppError, handleError, errorResponse } from "../_shared/errors.ts";
 import { validate, schemas, z } from "../_shared/validation.ts";
-import { computeFitScore } from "../_shared/fit-score-engine.ts";
-import type { ClimateZoneData, ClimateThresholds, CareProfile, WateringThreshold, AddressProfile } from "../_shared/fit-score-engine.ts";
+import type { ClimateThresholds } from "../_shared/fit-score-engine.ts";
 import { evaluateWarnings } from "../_shared/warnings-engine.ts";
 import type { LocationContext } from "../_shared/warnings-engine.ts";
+import { computeClimateFit } from "../_shared/climate-fit-engine.ts";
+import type { LocationClimate, PlantClimateInput } from "../_shared/climate-fit-engine.ts";
+import { analyzePostalCodeClimate, COVERED_COUNTRIES } from "../_shared/climate-data.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -26,10 +28,18 @@ const corsHeaders: Record<string, string> = {
 
 const fitQuerySchema = z.object({
   speciesId: schemas.uuid,
+  /**
+   * Via principal. El navegador tiene codigo postal, no coordenadas: la
+   * ubicacion se guarda como CP y de ahi sale el perfil climatico.
+   */
+  postalCode: z.string().min(2).max(12).optional(),
   lat: z.coerce.number().min(-90).max(90).optional(),
   lon: z.coerce.number().min(-180).max(180).optional(),
   addressId: schemas.uuid.optional(),
 });
+
+/** Version del contrato. El cliente solo usa la respuesta si coincide. */
+const ENGINE_VERSION = "climate-fit/2";
 
 const warningsQuerySchema = z.object({
   lat: z.coerce.number().min(-90).max(90).optional(),
@@ -79,29 +89,91 @@ Deno.serve(async (req: Request) => {
     if (method === "GET" && segments[0] === "fit") {
       const v = validate(fitQuerySchema, {
         speciesId: params.get("speciesId"),
+        postalCode: params.get("postalCode") ?? undefined,
         lat: params.get("lat") ?? undefined,
         lon: params.get("lon") ?? undefined,
         addressId: params.get("addressId") ?? undefined,
       }, h);
       if (v.error) return v.error;
-      const { speciesId, lat, lon, addressId } = v.data;
+      const { speciesId, postalCode, lat, lon, addressId } = v.data;
 
-      log.info("Fit score request", { speciesId, lat, lon, addressId });
+      log.info("Fit score request", { speciesId, postalCode, lat, lon, addressId });
 
-      // 1. Load address profile if provided
-      let addressProfile: AddressProfile | null = null;
-      if (addressId) {
-        const { data } = await serviceClient
-          .from("addresses")
-          .select("climate_zone, sun_exposure, soil_type, drainage, humidity_level, min_winter_temp_c, avg_annual_rainfall_mm, wind_exposure, altitude_m, frost_frequency, soil_ph")
-          .eq("id", addressId)
-          .maybeSingle();
-        addressProfile = data as AddressProfile | null;
+      /**
+       * QUE HACIA ANTES ESTA RUTA, Y POR QUE DEVOLVIA SIEMPRE LO MISMO
+       * -------------------------------------------------------------
+       * Resolvia la region cruzando lat/lon contra `region_overrides`, y de ahi
+       * sacaba la zona climatica, los umbrales de la especie, el perfil de
+       * cuidados y los de riego. Las cinco tablas estan VACIAS en produccion, y
+       * ademas `climate-ingest` nunca escribe las columnas lat_min/lat_max por
+       * las que se busca, asi que sembrarlas tampoco habria bastado. Con todas
+       * las entradas a null, `computeFitScore` emitia sus valores neutros:
+       * **63 sobre 100 y grado C para cualquier planta en cualquier
+       * coordenada** -- comprobado en 16 combinaciones, incluida una palmera
+       * tropical en el lugar habitado mas frio del planeta.
+       *
+       * Un numero plausible salido de la nada es peor que no contestar, porque
+       * pasa por bueno.
+       *
+       * QUE HACE AHORA
+       * --------------
+       * Lee las variables climaticas que la planta YA tiene en `plants`
+       * (min_temp_c, hardiness_zones, climate_zones, exposure, water, humidity;
+       * rellenas en 43-44 de las 45 plantas activas) y las cruza con el clima de
+       * la ubicacion usando EL MISMO motor que la ficha de producto
+       * (`_shared/climate-fit-engine.ts`, copia literal de
+       * `src/utils/climateFitEngine.ts`, con prueba de paridad).
+       *
+       * Si no hay ubicacion utilizable o la especie no tiene datos suficientes,
+       * contesta `result: null` con el motivo. Nunca una constante.
+       */
+
+      // 1. Variables climaticas de la planta: la fuente que esta rellena
+      const { data: plantRow, error: plantErr } = await serviceClient
+        .from("plants")
+        .select("id, slug, min_temp_c, hardiness_zones, climate_zones, exposure, water, humidity")
+        .eq("id", speciesId)
+        .maybeSingle();
+
+      if (plantErr) throw plantErr;
+      if (!plantRow) {
+        return json({
+          engine: ENGINE_VERSION,
+          species_id: speciesId,
+          location: null,
+          result: null,
+          reason: "species_not_found",
+          curated_thresholds: false,
+          climate_thresholds: null,
+        }, 404, h);
       }
 
-      // 2. Find matching region override by lat/lon
-      let region = null;
-      if (lat !== undefined && lon !== undefined) {
+      // 2. Clima de la ubicacion. El codigo postal es la via principal porque es
+      //    lo que tiene el navegador; lat/lon se conserva por compatibilidad.
+      let climate: LocationClimate | null = null;
+      let locationLabel: string | null = null;
+
+      if (postalCode) {
+        // Puede ser null: la tabla solo cubre Espana, Francia, Italia, Alemania,
+        // Portugal y Reino Unido. Antes devolvia un clima mediterraneo generico
+        // para cualquier otro codigo, asi que a un visitante de Helsinki se le
+        // contestaba con el invierno de Valencia.
+        climate = analyzePostalCodeClimate(postalCode);
+        locationLabel = climate?.zone ?? null;
+
+        if (!climate) {
+          return json({
+            engine: ENGINE_VERSION,
+            species_id: speciesId,
+            location: { postal_code: postalCode, lat: null, lon: null, label: null, hardiness: null },
+            result: null,
+            reason: "unknown_postal_code",
+            covered_countries: COVERED_COUNTRIES,
+            curated_thresholds: false,
+            climate_thresholds: null,
+          }, 200, h);
+        }
+      } else if (lat !== undefined && lon !== undefined) {
         const { data: regions } = await serviceClient
           .from("region_overrides")
           .select("id, climate_zone_id, country_code, local_label")
@@ -111,101 +183,90 @@ Deno.serve(async (req: Request) => {
           .gte("lon_max", lon)
           .eq("is_active", true)
           .limit(1);
-        region = regions?.[0] ?? null;
+
+        const region = regions?.[0] ?? null;
+        if (region?.climate_zone_id) {
+          const { data: zone } = await serviceClient
+            .from("climate_zones")
+            .select("system, code, label, min_temp_c, max_temp_c")
+            .eq("id", region.climate_zone_id)
+            .maybeSingle();
+
+          // Una zona curada da rusticidad, pero NO humedad ni insolacion. Antes
+          // se rellenaban con valores neutros y entraban en la media como si
+          // fueran datos; aqui se deja que el motor marque esos factores como
+          // ausentes, que es lo que son.
+          if (zone?.code) {
+            climate = {
+              zone: zone.label ?? zone.code,
+              hardiness: zone.code,
+              humidity: "",
+              sunIntensity: "",
+              coldTolerance: 0,
+              humidityLevel: -1,
+              sunLevel: -1,
+              region: region.country_code ?? "",
+            };
+            locationLabel = region.local_label ?? zone.label ?? zone.code;
+          }
+        }
       }
 
-      // 3. Parallel fetch: thresholds, care profile, watering, zone info, cache, aggregate
-      const climateZoneId = region?.climate_zone_id ?? null;
+      // 3. Umbrales revisados a mano: afinado opcional, no requisito
+      const { data: thresholdsRow } = await serviceClient
+        .from("species_climate_thresholds")
+        .select("*")
+        .eq("plant_id", speciesId)
+        .maybeSingle();
+      const thresholds = thresholdsRow as ClimateThresholds | null;
 
-      const [thresholdsRes, careRes, wateringRes, zoneRes, cacheRes, aggRes] = await Promise.all([
-        serviceClient
-          .from("species_climate_thresholds")
-          .select("*")
-          .eq("plant_id", speciesId)
-          .maybeSingle(),
-        serviceClient
-          .from("species_care_profiles")
-          .select("ideal_temp_min_c, ideal_temp_max_c, ideal_humidity_pct_min, ideal_humidity_pct_max, preferred_soil_type, preferred_soil_ph, light_requirement")
-          .eq("plant_id", speciesId)
-          .eq("moderation_status", "approved")
-          .maybeSingle(),
-        serviceClient
-          .from("watering_stress_thresholds")
-          .select("climate_zone, season, drought_tolerance, overwater_sensitivity")
-          .eq("plant_id", speciesId),
-        climateZoneId
-          ? serviceClient
-              .from("climate_zones")
-              .select("system, code, label, min_temp_c, max_temp_c")
-              .eq("id", climateZoneId)
-              .maybeSingle()
-          : Promise.resolve({ data: null }),
-        climateZoneId
-          ? serviceClient
-              .from("fit_score_cache")
-              .select("score, factors, updated_at")
-              .eq("plant_id", speciesId)
-              .eq("climate_zone_id", climateZoneId)
-              .eq("stale", false)
-              .maybeSingle()
-          : Promise.resolve({ data: null }),
-        climateZoneId
-          ? serviceClient
-              .from("fit_score_agg")
-              .select("avg_score, min_score, max_score, sample_count")
-              .eq("species_id", speciesId)
-              .eq("region_id", climateZoneId)
-              .maybeSingle()
-          : Promise.resolve({ data: null }),
-      ]);
+      const plantInput: PlantClimateInput = {
+        minTempC: plantRow.min_temp_c ?? null,
+        hardinessZones: plantRow.hardiness_zones ?? [],
+        climateZones: plantRow.climate_zones ?? [],
+        exposure: plantRow.exposure ?? [],
+        water: plantRow.water ?? null,
+        humidity: plantRow.humidity ?? null,
+      };
 
-      const thresholds = thresholdsRes.data as ClimateThresholds | null;
-      const careProfile = careRes.data as CareProfile | null;
-      const wateringThresholds = (wateringRes.data ?? []) as WateringThreshold[];
-      const zoneInfo = zoneRes.data as ClimateZoneData | null;
-      const cached = cacheRes.data;
-      const aggregate = aggRes.data;
-
-      // 4. Compute live fit score
-      const computed = computeFitScore(
-        zoneInfo,
-        thresholds,
-        careProfile,
-        wateringThresholds,
-        addressProfile,
-      );
-
-      // 5. Cache the result if we have a zone
-      if (climateZoneId && addressId) {
-        await serviceClient
-          .from("fit_score_cache")
-          .upsert({
-            plant_id: speciesId,
-            address_id: addressId,
-            climate_zone_id: climateZoneId,
-            region_override_id: region?.id ?? null,
-            score: computed.score,
-            factors: { factors: computed.factors, badges: computed.badges, warnings: computed.warnings },
-            stale: false,
-          }, { onConflict: "plant_id,address_id" });
+      let curated = false;
+      if (thresholds) {
+        curated = true;
+        if (thresholds.min_temp_c != null) plantInput.minTempC = thresholds.min_temp_c;
+        const curatedZones = [thresholds.hardiness_zone_min, thresholds.hardiness_zone_max]
+          .filter((z): z is string => !!z);
+        if (curatedZones.length) plantInput.hardinessZones = curatedZones;
       }
+
+      if (!climate) {
+        return json({
+          engine: ENGINE_VERSION,
+          species_id: speciesId,
+          location: null,
+          result: null,
+          reason: "no_location",
+          curated_thresholds: curated,
+          climate_thresholds: thresholds,
+        }, 200, h);
+      }
+
+      // 4. Un unico motor, el mismo que corre en el navegador
+      const result = computeClimateFit(plantInput, climate);
 
       return json({
+        engine: ENGINE_VERSION,
         species_id: speciesId,
-        location: lat !== undefined ? { lat, lon } : null,
+        location: {
+          postal_code: postalCode ?? null,
+          lat: lat ?? null,
+          lon: lon ?? null,
+          label: locationLabel,
+          hardiness: climate.hardiness,
+        },
         address_id: addressId ?? null,
-        region: region ? {
-          country_code: region.country_code,
-          local_label: region.local_label,
-          climate_zone: zoneInfo,
-        } : null,
-        computed,
-        cached: cached ? {
-          score: cached.score,
-          factors: cached.factors,
-          updated_at: cached.updated_at,
-        } : null,
-        aggregate,
+        result,
+        reason: result ? null : "insufficient_data",
+        curated_thresholds: curated,
         climate_thresholds: thresholds,
       }, 200, h);
     }

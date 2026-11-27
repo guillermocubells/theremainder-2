@@ -1,16 +1,51 @@
-import { Thermometer, Droplets, Sun, ShieldCheck, ShieldAlert, ShieldQuestion, AlertTriangle, Info, TrendingUp, MapPin } from "lucide-react";
+import {
+  Thermometer,
+  Droplets,
+  Sun,
+  ShieldCheck,
+  ShieldAlert,
+  ShieldQuestion,
+  AlertTriangle,
+  Info,
+  TrendingUp,
+  MapPin,
+  Snowflake,
+  Home,
+  Trees,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { useClimateFit, type ClimateFitData, type HardinessBadge, type ClimateFitWarning } from "@/hooks/catalog";
+import { useClimateFit } from "@/hooks/catalog";
 import { useLocationPreference } from "@/hooks/shared";
 import LocationEmptyState from "@/components/location/LocationEmptyState";
 import LocationSelector from "@/components/search/LocationSelector";
+import {
+  FACTOR_LABELS,
+  VERDICT_LABELS,
+  type ClimateFitFactor,
+  type ClimateFitResult,
+  type ClimateFitWarning,
+  type FactorKey,
+  type FitVerdict,
+} from "@/utils/climateFitEngine";
 
-// ── Score ring ───────────────────────────────────────────────────────
+/**
+ * Tarjeta de adaptacion climatica de la ficha de producto.
+ *
+ * Antes pintaba 0,0 sobre 10 y "Adaptacion dificil, no recomendado" para todas
+ * las plantas, porque el hook devolvia `score: 0` cuando no encontraba datos
+ * (y nunca encontraba: se le pasaba el slug a una columna UUID y las tablas que
+ * leia estaban vacias). Un cero se lee como un veredicto malo, no como un hueco.
+ *
+ * Regla de esta tarjeta: si no hay veredicto, no hay numero. El estado de "no
+ * podemos valorarlo" es un estado de primera clase, con su propio texto.
+ */
+
+// ── Anillo de puntuacion ─────────────────────────────────────────────
 
 function ScoreRing({ score, size = 72 }: { score: number; size?: number }) {
   const pct = Math.min(Math.max(score, 0), 10);
@@ -25,16 +60,18 @@ function ScoreRing({ score, size = 72 }: { score: number; size?: number }) {
     : "hsl(var(--destructive))";
 
   return (
-    <div className="relative flex items-center justify-center" style={{ width: size, height: size }} role="img" aria-label={`Puntuación de adaptación climática: ${pct.toFixed(1)} de 10`}>
+    <div
+      className="relative flex items-center justify-center"
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label={`Puntuación de adaptación climática: ${pct.toFixed(1)} de 10`}
+    >
       <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="hsl(var(--muted))" strokeWidth={5} />
         <circle
-          cx={size / 2} cy={size / 2} r={radius}
-          fill="none"
-          stroke="hsl(var(--muted))"
-          strokeWidth={5}
-        />
-        <circle
-          cx={size / 2} cy={size / 2} r={radius}
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
           fill="none"
           stroke={color}
           strokeWidth={5}
@@ -51,127 +88,137 @@ function ScoreRing({ score, size = 72 }: { score: number; size?: number }) {
   );
 }
 
-// ── Hardiness badge ──────────────────────────────────────────────────
+// ── Veredicto ────────────────────────────────────────────────────────
 
-const HARDINESS_CONFIG: Record<HardinessBadge, { icon: typeof ShieldCheck; label: string; className: string }> = {
-  ok: {
-    icon: ShieldCheck,
-    label: "Rusticidad OK",
+const VERDICT_CONFIG: Record<
+  FitVerdict,
+  { icon: typeof ShieldCheck; className: string; help: string }
+> = {
+  outdoor_year_round: {
+    icon: Trees,
     className: "bg-success-muted text-success-muted-foreground border-success/20",
+    help: "Las mínimas de tu zona quedan por encima de lo que tolera la especie: puede quedarse plantada fuera todo el año.",
   },
-  borderline: {
+  outdoor_with_protection: {
     icon: ShieldAlert,
-    label: "Límite",
     className: "bg-warning-muted text-warning-muted-foreground border-warning/20",
+    help: "Tu zona roza su límite de frío. Aguanta fuera, pero conviene proteger corona y base en las heladas.",
   },
-  risky: {
+  container_only: {
+    icon: Home,
+    className: "bg-caution-muted text-caution-muted-foreground border-caution/20",
+    help: "Tu zona baja por debajo de lo que tolera. Cultívala en maceta para poder resguardarla en invierno.",
+  },
+  unsuitable_outdoors: {
     icon: ShieldAlert,
-    label: "Fuera de rango",
     className: "bg-danger-muted text-danger-muted-foreground border-danger/20",
-  },
-  unknown: {
-    icon: ShieldQuestion,
-    label: "Sin datos",
-    className: "bg-muted text-muted-foreground border-border",
+    help: "El invierno de tu zona está muy por debajo de su límite: solo interior luminoso o invernadero.",
   },
 };
 
-function HardinessBadgeChip({ badge, zones }: { badge: HardinessBadge; zones?: string }) {
-  const config = HARDINESS_CONFIG[badge];
+function VerdictChip({ verdict }: { verdict: FitVerdict }) {
+  const config = VERDICT_CONFIG[verdict];
   const Icon = config.icon;
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <div className={cn(
-          "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors",
-          config.className
-        )} role="status" aria-label={`Rusticidad: ${config.label}`}>
-          <Icon className="h-3 w-3" aria-hidden="true" />
-          {config.label}
+        <div
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium",
+            config.className
+          )}
+          role="status"
+        >
+          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+          {VERDICT_LABELS[verdict]}
         </div>
       </TooltipTrigger>
-      <TooltipContent side="top" className="max-w-[220px]">
-        <p className="text-xs">
-          {badge === "ok" && `Tu zona de rusticidad es compatible con el rango ${zones || "de la especie"}.`}
-          {badge === "borderline" && `Tu zona está en el borde del rango tolerado (${zones || "?"}). Protección recomendada.`}
-          {badge === "risky" && `Tu zona está fuera del rango seguro (${zones || "?"}). No recomendado al exterior.`}
-          {badge === "unknown" && "No hay suficientes datos de rusticidad para evaluar la compatibilidad."}
-        </p>
+      <TooltipContent side="top" className="max-w-[260px]">
+        <p className="text-xs">{config.help}</p>
       </TooltipContent>
     </Tooltip>
   );
 }
 
-// ── Confidence indicator ─────────────────────────────────────────────
+// ── Confianza por cobertura de datos ─────────────────────────────────
 
-function ConfidenceIndicator({ confidence, sampleCount }: { confidence: string; sampleCount: number }) {
-  const dots = confidence === "high" ? 3 : confidence === "medium" ? 2 : 1;
-  const label = confidence === "high" ? "Alta" : confidence === "medium" ? "Media" : "Baja";
+/**
+ * La confianza anterior salia del `sample_count` de una tabla vacia, asi que era
+ * siempre "baja" por un recuento de cero. Aqui mide cuanto del peso del calculo
+ * se ha podido evaluar con datos reales de la especie, que es comprobable.
+ */
+function CoverageIndicator({ coverage, missing }: { coverage: number; missing: FactorKey[] }) {
+  const dots = coverage >= 90 ? 3 : coverage >= 60 ? 2 : 1;
+  const label = coverage >= 90 ? "Completa" : coverage >= 60 ? "Parcial" : "Mínima";
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <div className="flex items-center gap-1" role="status" aria-label={`Confianza: ${label} (${sampleCount} muestras)`}>
+        <div className="flex items-center gap-1" role="status" aria-label={`Cobertura de datos: ${label}`}>
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors",
-                i <= dots ? "bg-primary" : "bg-muted"
-              )}
+              className={cn("h-1.5 w-1.5 rounded-full transition-colors", i <= dots ? "bg-primary" : "bg-muted")}
               aria-hidden="true"
             />
           ))}
           <span className="text-[10px] text-muted-foreground ml-0.5">{label}</span>
         </div>
       </TooltipTrigger>
-      <TooltipContent side="top">
+      <TooltipContent side="top" className="max-w-[240px]">
         <p className="text-xs">
-          Confianza {label.toLowerCase()} basada en {sampleCount} {sampleCount === 1 ? "muestra" : "muestras"} de datos.
+          Se ha podido evaluar el {coverage}% del cálculo con los datos de esta especie.
+          {missing.length > 0 && " Faltan: " + missing.map((m) => FACTOR_LABELS[m]).join(", ") + "."}
         </p>
       </TooltipContent>
     </Tooltip>
   );
 }
 
-// ── Factor bar ───────────────────────────────────────────────────────
+// ── Factores ─────────────────────────────────────────────────────────
 
-const FACTOR_ICONS: Record<string, typeof Thermometer> = {
-  temperature: Thermometer,
+const FACTOR_ICONS: Record<FactorKey, typeof Thermometer> = {
+  cold: Snowflake,
+  hardiness: ShieldCheck,
+  climate_type: Trees,
   humidity: Droplets,
   exposure: Sun,
-  hardiness: ShieldCheck,
+  water: Droplets,
 };
 
-const FACTOR_LABELS: Record<string, string> = {
-  temperature: "Temperatura",
-  humidity: "Humedad",
-  hardiness: "Rusticidad",
-  soil: "Suelo",
-  exposure: "Exposición",
-};
-
-function FactorBar({ name, value }: { name: string; value: number }) {
-  const Icon = FACTOR_ICONS[name] || TrendingUp;
-  const label = FACTOR_LABELS[name] || name;
-  const pctValue = Math.round((value / 10) * 100);
+function FactorBar({ factor }: { factor: ClimateFitFactor }) {
+  const Icon = FACTOR_ICONS[factor.key] || TrendingUp;
+  const pctValue = Math.round((factor.score / 10) * 100);
 
   return (
-    <div className="space-y-0.5">
-      <div className="flex items-center justify-between text-xs">
-        <span className="flex items-center gap-1 text-muted-foreground">
-          <Icon className="h-3 w-3" aria-hidden="true" />
-          {label}
-        </span>
-        <span className="font-medium text-foreground">{value.toFixed(1)}</span>
-      </div>
-      <Progress value={pctValue} className="h-1.5" aria-label={`${label}: ${value.toFixed(1)} de 10`} />
-    </div>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        {/* Un factor descartado se ve, pero atenuado y rotulado: ocultarlo
+            escondería que la especie se contradice; contarlo falsearía la media. */}
+        <div className={cn("space-y-0.5 cursor-help", !factor.counted && "opacity-50")}>
+          <div className="flex items-center justify-between text-xs">
+            <span className="flex items-center gap-1 text-muted-foreground">
+              <Icon className="h-3 w-3" aria-hidden="true" />
+              {factor.label}
+              {!factor.counted && <span className="text-[10px] italic">(no cuenta)</span>}
+            </span>
+            <span className="font-medium text-foreground">{factor.score.toFixed(1)}</span>
+          </div>
+          <Progress value={pctValue} className="h-1.5" aria-label={`${factor.label}: ${factor.score.toFixed(1)} de 10`} />
+        </div>
+      </TooltipTrigger>
+      <TooltipContent side="right" className="max-w-[260px]">
+        <p className="text-xs">{factor.detail}</p>
+        <p className="text-[10px] text-muted-foreground mt-1">
+          {factor.counted ? `Peso en el cálculo: ${factor.weight}%` : "Excluido del cálculo"}
+        </p>
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
-// ── Warning item ─────────────────────────────────────────────────────
+// ── Avisos ───────────────────────────────────────────────────────────
 
 function WarningItem({ warning }: { warning: ClimateFitWarning }) {
   const severityClass =
@@ -181,7 +228,7 @@ function WarningItem({ warning }: { warning: ClimateFitWarning }) {
       ? "bg-warning-muted text-warning-muted-foreground border-warning/20"
       : "bg-info-muted text-info-muted-foreground border-info/20";
 
-  const Icon = warning.severity === "danger" || warning.severity === "warning" ? AlertTriangle : Info;
+  const Icon = warning.severity === "info" ? Info : AlertTriangle;
 
   return (
     <div className={cn("flex items-start gap-2 rounded-md border p-2 text-xs", severityClass)} role="alert">
@@ -191,10 +238,7 @@ function WarningItem({ warning }: { warning: ClimateFitWarning }) {
   );
 }
 
-// ── No-location prompt ───────────────────────────────────────────────
-// Replaced by LocationEmptyState
-
-// ── Loading skeleton ─────────────────────────────────────────────────
+// ── Estados sin veredicto ────────────────────────────────────────────
 
 function ClimateFitSkeleton() {
   return (
@@ -220,28 +264,98 @@ function ClimateFitSkeleton() {
   );
 }
 
-// ── Main Widget ──────────────────────────────────────────────────────
+/**
+ * Estado honesto. Deliberadamente SIN numero ni anillo: cualquier cifra aqui se
+ * leeria como un veredicto, que es el error que esta tarjeta tenia.
+ */
+function NoVerdictCard({
+  title,
+  body,
+  className,
+  children,
+}: {
+  title: string;
+  body: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <Card className={cn("overflow-hidden", className)} role="region" aria-label="Adaptación climática">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-base flex items-center gap-2">
+          <ShieldQuestion className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          {title}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <p className="text-xs text-muted-foreground">{body}</p>
+        {children}
+      </CardContent>
+    </Card>
+  );
+}
+
+// ── Tarjeta ──────────────────────────────────────────────────────────
 
 interface ClimateFitWidgetProps {
-  plantId: string | undefined;
+  /**
+   * `plants.id` (UUID). NO el slug — en `usePlant`, `plant.id` es el slug y
+   * `plant.uuid` el UUID. El nombre de la prop es explicito porque pasar el slug
+   * es el fallo que tenia la ficha: la consulta respondia 400 y se mostraba 0,0.
+   */
+  plantUuid: string | undefined;
   className?: string;
 }
 
-const ClimateFitWidget = ({ plantId, className }: ClimateFitWidgetProps) => {
+const ClimateFitWidget = ({ plantUuid, className }: ClimateFitWidgetProps) => {
   const { location } = useLocationPreference();
-  const { data: fit, isLoading } = useClimateFit(plantId);
+  const { data: state, isLoading } = useClimateFit(plantUuid);
 
   if (!location) return <LocationEmptyState variant="card" contextLabel={undefined} className={className} />;
   if (isLoading) return <ClimateFitSkeleton />;
-  if (!fit) return null;
+  if (!state) return null;
 
-  const zonesLabel = [fit.thresholds?.hardiness_zone_min, fit.thresholds?.hardiness_zone_max]
-    .filter(Boolean)
-    .join("–");
+  if (state.status === "error") {
+    return (
+      <NoVerdictCard
+        className={className}
+        title="No hemos podido calcularlo"
+        body="Ha fallado la consulta de los datos de esta especie. No es que falten: no hemos podido leerlos. Vuelve a cargar la página."
+      />
+    );
+  }
 
-  const factorEntries = Object.entries(fit.factors).filter(
-    ([, v]) => v != null && typeof v === "number"
-  ) as [string, number][];
+  if (state.status === "unknown_location") {
+    return (
+      <NoVerdictCard
+        className={className}
+        title="No sabemos situar tu zona"
+        body="Tu código postal queda fuera de las zonas climáticas que tenemos cargadas (España, Portugal, Francia, Italia, Alemania y Reino Unido). Preferimos decírtelo a darte un veredicto de otra zona. Escríbenos y lo miramos a mano."
+      >
+        <div className="flex items-center justify-between pt-1 border-t border-border">
+          <span className="text-[10px] text-muted-foreground">Cambiar ubicación</span>
+          <LocationSelector compact />
+        </div>
+      </NoVerdictCard>
+    );
+  }
+
+  if (state.status !== "ready" || !state.result) {
+    return (
+      <NoVerdictCard
+        className={className}
+        title="Sin datos para valorarla"
+        body="Esta especie todavía no tiene suficientes datos climáticos (temperatura mínima, zona de rusticidad o tipo de clima) para decirte honestamente cómo le iría en tu zona. Preferimos no darte un número inventado."
+      >
+        <div className="flex items-center justify-between pt-1 border-t border-border">
+          <span className="text-[10px] text-muted-foreground">Escríbenos y te lo decimos a mano</span>
+          <LocationSelector compact />
+        </div>
+      </NoVerdictCard>
+    );
+  }
+
+  const fit: ClimateFitResult = state.result;
 
   return (
     <Card className={cn("overflow-hidden", className)} role="region" aria-label="Adaptación climática">
@@ -251,93 +365,76 @@ const ClimateFitWidget = ({ plantId, className }: ClimateFitWidgetProps) => {
             <TrendingUp className="h-4 w-4 text-primary" aria-hidden="true" />
             Adaptación climática
           </CardTitle>
-          <ConfidenceIndicator confidence={fit.confidence} sampleCount={fit.sampleCount} />
+          <CoverageIndicator coverage={fit.coverage} missing={fit.missing} />
         </div>
-        {fit.regionLabel && (
+        {state.regionLabel && (
           <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
             <MapPin className="h-3 w-3" aria-hidden="true" />
-            {fit.regionLabel}
+            {state.regionLabel}
+            {fit.locationZoneLabel && ` · zona ${fit.locationZoneLabel}`}
           </p>
         )}
       </CardHeader>
 
       <CardContent className="space-y-4">
-        {/* Score + badges row */}
+        {/* Puntuacion y veredicto */}
         <div className="flex items-center gap-4">
           <ScoreRing score={fit.score} />
           <div className="flex-1 space-y-2">
             <div className="flex flex-wrap gap-1.5">
-              <HardinessBadgeChip badge={fit.hardinessBadge} zones={zonesLabel} />
-              {zonesLabel && (
+              <VerdictChip verdict={fit.verdict} />
+              {fit.plantZoneLabel && (
                 <Badge variant="outline" className="text-[10px] h-5 px-1.5">
-                  Zona {zonesLabel}
+                  Especie {fit.plantZoneLabel}
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-muted-foreground">
-              {fit.score >= 8
-                ? "Excelente adaptación a tu zona"
-                : fit.score >= 6
-                ? "Buena adaptación con algunos cuidados"
-                : fit.score >= 4
-                ? "Adaptación moderada, requiere atención"
-                : "Adaptación difícil, no recomendado sin protección"}
-            </p>
+            {/* El texto sale del veredicto, no de tramos del numero: asi no pueden
+                contradecirse (un 7 con veredicto "solo interior" era posible antes). */}
+            <p className="text-xs text-muted-foreground">{VERDICT_CONFIG[fit.verdict].help}</p>
           </div>
         </div>
 
-        {/* Factor bars */}
-        {factorEntries.length > 0 && (
+        {/* Factores */}
+        {fit.factors.length > 0 && (
           <div className="space-y-2" aria-label="Factores de adaptación">
-            {factorEntries.map(([name, value]) => (
-              <FactorBar key={name} name={name} value={value} />
+            {fit.factors.map((factor) => (
+              <FactorBar key={factor.key} factor={factor} />
             ))}
           </div>
         )}
 
-        {/* Thresholds summary */}
-        {fit.thresholds && (
+        {/* Las dos temperaturas que deciden el veredicto, a la vista */}
+        {(fit.plantMinTempC !== null || fit.locationMinTempC !== null) && (
           <div className="grid grid-cols-2 gap-2 rounded-md bg-muted/50 p-2.5 text-[11px] text-muted-foreground">
-            {fit.thresholds.min_temp_c != null && (
+            {fit.plantMinTempC !== null && (
               <div className="flex items-center gap-1">
                 <Thermometer className="h-3 w-3" aria-hidden="true" />
-                <span>Mín: {fit.thresholds.min_temp_c}°C</span>
+                <span>Tolera hasta {fit.plantMinTempC}°C</span>
               </div>
             )}
-            {fit.thresholds.max_temp_c != null && (
+            {fit.locationMinTempC !== null && (
               <div className="flex items-center gap-1">
-                <Thermometer className="h-3 w-3" aria-hidden="true" />
-                <span>Máx: {fit.thresholds.max_temp_c}°C</span>
-              </div>
-            )}
-            {fit.thresholds.frost_warning_temp_c != null && (
-              <div className="flex items-center gap-1">
-                <span>❄️</span>
-                <span>Helada: {fit.thresholds.frost_warning_temp_c}°C</span>
-              </div>
-            )}
-            {fit.thresholds.heat_warning_temp_c != null && (
-              <div className="flex items-center gap-1">
-                <span>🔥</span>
-                <span>Calor: {fit.thresholds.heat_warning_temp_c}°C</span>
+                <Snowflake className="h-3 w-3" aria-hidden="true" />
+                <span>Tu zona baja a {fit.locationMinTempC}°C</span>
               </div>
             )}
           </div>
         )}
 
-        {/* Warnings */}
+        {/* Avisos */}
         {fit.warnings.length > 0 && (
           <div className="space-y-1.5" role="region" aria-label="Avisos climáticos">
             {fit.warnings.map((w, i) => (
-              <WarningItem key={i} warning={w} />
+              <WarningItem key={`${w.type}-${i}`} warning={w} />
             ))}
           </div>
         )}
 
-        {/* Change location hint */}
         <div className="flex items-center justify-between pt-1 border-t border-border">
           <span className="text-[10px] text-muted-foreground">
             {location?.source === "ip" ? "Ubicación aproximada" : "Tu ubicación"}
+            {state.curatedThresholds && " · umbrales revisados"}
           </span>
           <LocationSelector compact />
         </div>
