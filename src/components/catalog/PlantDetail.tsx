@@ -37,6 +37,7 @@ import ScarcityIndicator from "./ScarcityIndicator";
 import ClimateFitWidget from "@/components/plant/ClimateFitWidget";
 import WhatsAppContactLink from "@/components/shared/WhatsAppContactLink";
 import RegionCareNotes from "@/components/plant/RegionCareNotes";
+import SpeciesInSitu from "@/components/plant/SpeciesInSitu";
 
 const PlantDetail = () => {
   const { plantId } = useParams();
@@ -439,6 +440,14 @@ const PlantDetail = () => {
                 ) : null}
               </div>
             )}
+
+            {/* ====== LA ESPECIE EN SU SITIO (iNaturalist) ======
+                Detras de INATURALIST.enabled, hoy en false: el codigo puede
+                desplegarse sin que la seccion este viva. El hook ni sale a la
+                red mientras este apagado. */}
+            <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '140ms' }}>
+              <SpeciesInSitu scientificName={plant.scientificName || plant.name} />
+            </div>
 
             {/* ====== REGION CARE NOTES ====== */}
             <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '180ms' }}>

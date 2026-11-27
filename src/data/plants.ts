@@ -11,6 +11,12 @@ export interface Plant {
   variety: string;
   quantity: number;
   commonName: string;
+  /**
+   * `plants.scientific_name`. No llegaba a la interfaz: el mapeador solo
+   * trasladaba `common_name`, asi que el nombre botanico -- el unico con el que
+   * se puede identificar la especie en cualquier base externa -- se perdia.
+   */
+  scientificName?: string;
   description: string;
   link: string;
   location: string;

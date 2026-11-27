@@ -18,6 +18,28 @@ export const STORE_CONTACT = {
   email: "", // pulled from store_settings when available
 } as const;
 
+// ─── iNaturalist: la especie en su sitio ───
+export const INATURALIST = {
+  /**
+   * APAGADO a propósito.
+   *
+   * El código puede viajar a producción sin que la sección esté viva: con esto
+   * en `false` el hook ni siquiera sale a la red. Para encenderlo basta
+   * cambiarlo a `true` y desplegar.
+   *
+   * Antes de encenderlo conviene saber qué se va a ver, que está medido sobre
+   * las 45 especies activas (27-nov-2026):
+   *   - 39 resuelven a un taxón por nombre científico; 6 no.
+   *   - 27 tienen al menos una foto de grado investigación con licencia
+   *     comercial; 12 no tienen ninguna y para esas la sección no aparece.
+   */
+  enabled: false,
+  /** Fotos por ficha. Todas con atribución visible, que la licencia lo exige. */
+  maxPhotos: 6,
+  /** Observaciones de campo recientes que se listan. */
+  maxObservations: 4,
+} as const;
+
 // ─── SEO defaults ───
 export const STORE_SEO = {
   defaultOgImage: "https://theremainder.pl/pwa-512x512.png",

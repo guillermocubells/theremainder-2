@@ -68,6 +68,7 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     variety: (row.variety as string) || "",
     quantity: (row.stock_qty as number) ?? 0,
     commonName: (row.common_name as string) || (row.name as string),
+    scientificName: (row.scientific_name as string) || undefined,
     description: (row.short_description as string) || (row.description as string) || "",
     link: (row.reference_url as string) || "",
     location: (row.origin_country as string) || "",
