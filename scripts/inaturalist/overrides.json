@@ -1,0 +1,25 @@
+{
+  "_": [
+    "Decisiones humanas que mandan sobre lo que propone verificar.mjs.",
+    "",
+    "Las dos de aqui salen de la verificacion botanica del 30-nov-2026, hecha",
+    "contra POWO, World Flora Online e IPNI -- no contra iNaturalist, que es la",
+    "fuente que se estaba auditando. Las otras ocho decisiones dudosas de esa",
+    "ronda confirmaron lo automatico y por eso no aparecen en este fichero.",
+    "",
+    "La regla que las ordena: no mostrar la seccion es gratis, mostrar la especie",
+    "equivocada no."
+  ],
+  "prestoea-acuminata-var-acuminata": {
+    "taxon": 0,
+    "motivo": "vendemos la variedad nominal y no hay material limpio para ella. El taxon de ESPECIE (#132635) tiene 22 fotos usables y las 22 estan identificadas como var. montana, la palma de sierra caribena: otra variedad, otra region y otra franja de altitud (500-1000 m frente a 1000-2650 m). Su area nativa declarada incluye Cuba, La Espanola y Puerto Rico, donde var. acuminata no crece. El taxon de la VARIEDAD (#132633) si existe, pero sus 4 fotos usables son las cuatro de Puerto Rico, fuera de su area, y no declara area nativa. Es la planta mas cara del catalogo (150 EUR) y de ella el repo dice que solo se conocen el nombre y el precio, asi que la tienda tampoco puede acreditar que su stock sea esta variedad y no la caribena"
+  },
+  "vitis-cognitae": {
+    "taxon": 0,
+    "motivo": "\"Vitis cognitae\" no es un nombre botanico: cero resultados en WFO (indice 2026-06), IPNI y POWO, con control positivo en los mismos endpoints. El candidato mas probable es Vitis coignetiae Pulliat ex Planch. (iNaturalist #559123), pero eso es una suposicion sobre que planta hay en la maceta y no se decide desde fuera del vivero"
+  },
+  "sabal-miamiensis": {
+    "taxon": 0,
+    "motivo": "el nombre es valido y el taxon #1689872 es el correcto (POWO/WCVP, WFO y COL lo aceptan; ITIS y el backbone de GBIF lo hunden en S. etonia), pero no hay nada que ensenar sin riesgo: cero fotos con licencia comercial, 5 observaciones de grado investigacion, y en una de ellas la propia comunidad de iNaturalist discute si es S. etonia. Publicar una identidad en disputa junto a un boton de comprar, para no ensenar ninguna foto, no compensa"
+  }
+}

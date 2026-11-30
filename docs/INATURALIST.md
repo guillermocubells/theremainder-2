@@ -166,6 +166,26 @@ En los tres casos el género es de otra planta de otro continente, y `name`, el
 slug y la columna `family` coinciden entre sí contra `scientific_name`. El taxón
 se fijó según esos tres, no según `scientific_name`.
 
+Comprobado contra IPNI, World Flora Online y el WCVP de Kew: los tres nombres
+dan **cero resultados**, con control positivo en el mismo endpoint para
+descartar que el cero fuera una consulta rota. No son grafías discutidas: no
+existen.
+
+**Y hay una causa, que importa más que las tres filas.** El propio repositorio
+la documenta en `supabase/migrations/20260925004000_inventario_real.sql`:
+
+> Los nombres llegaron dictados y deformados; el emparejamiento se resolvio por
+> similitud contra el catalogo […] "Borreeotiquientia japala" -> Burretiokentia
+> hapala (74% frente a 40%)
+
+Es decir: una parte de `scientific_name` no es un dato declarado, es una
+**conjetura por similitud de cadena con formato de dato**. En
+`20260924001000_corregir_catalogo.sql` la fila de *Bentinckia* está pegada a la
+de *Burretiokentia hapala*, y el género de la vecina acabó en su campo. Un
+binomio que «parece bien escrito» no acredita nada en estas filas: conviene
+auditarlas todas contra el slug, la familia y el país de origen, que se
+escribieron por otra vía y por tanto votan aparte.
+
 **No se ha corregido la columna**: el nombre científico es lo que la tienda
 afirma que vende, y eso lo decide el dueño del catálogo, no un script. Mientras
 no se corrija, la ficha muestra en la cabecera un nombre que no existe y debajo

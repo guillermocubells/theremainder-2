@@ -34,7 +34,10 @@ interface SpeciesInSituProps {
 function PieDeFoto({ foto }: { foto: FotoLicenciada }) {
   return (
     <figcaption className="mt-1 text-[10px] leading-tight text-muted-foreground">
-      <span className="block truncate" title={foto.atribucion}>
+      {/* Dos lineas, no una. Con `truncate` la atribucion de una cc-by se
+          cortaba a media frase ("(c) Archer Jones, some rights rese…") y el
+          credito es la condicion de uso de la foto, no un pie decorativo. */}
+      <span className="block line-clamp-2" title={foto.atribucion}>
         {foto.atribucion}
       </span>
       <span className="text-[9px] opacity-80">{ETIQUETA_LICENCIA[foto.licencia]}</span>
