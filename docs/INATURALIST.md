@@ -113,12 +113,17 @@ como resueltas las que la búsqueda difusa había emparejado con otra especie.
 
 ## Lo que esto NO resuelve
 
-**No sustituye las fotos de producto.** 108 de las 129 fotos autoalojadas del
-catálogo vienen de viveros, foros y blogs sin licencia conocida
-(`docs/PROCEDENCIA-IMAGENES.md`). Las de iNaturalist tienen procedencia clara,
+**No sustituye las fotos de producto, y eso está decidido** (30-nov-2026): las
+fichas siguen enseñando las imágenes que ya tenían, las 129 autoalojadas, y
+ninguna se retira por esto. La galería sale de `plants.primary_image` y
+`plants.images` y no se ha tocado una línea de ese camino.
+
+108 de esas 129 vienen de viveros, foros y blogs sin licencia conocida
+(`docs/PROCEDENCIA-IMAGENES.md`, que es un registro de procedencia para poder
+atribuir, no una lista de borrado). Las de iNaturalist tienen procedencia clara,
 pero son fotos de **otro ejemplar en el monte**, no del que se vende. Ponerlas
 como portada de producto diría «esta es la planta que te llevas», que es falso.
-Viven en su sección, etiquetadas como lo que son.
+Viven en su sección, etiquetadas como lo que son, debajo de la galería.
 
 Sigue pendiente: 5 plantas sin ninguna foto propia, una de ellas
 (`phoenix-canariensis`) **con stock**.

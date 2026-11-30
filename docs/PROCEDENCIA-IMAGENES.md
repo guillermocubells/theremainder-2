@@ -18,6 +18,25 @@ Este fichero registra de dónde vino cada una para poder atribuirla o sustituirl
 > basta con atribuir; las de viveros y foros comerciales **no tienen licencia de
 > uso conocida** y lo prudente es sustituirlas por fotos propias.
 
+## DECISIÓN 30-nov-2026: estas 129 fotos SE QUEDAN
+
+Guillermo quiere que las fichas sigan enseñando las imágenes que ya tenían.
+Que la sección de iNaturalist exista no cambia eso: son dos cosas distintas y
+conviven en la misma ficha.
+
+- La **galería de producto** sigue saliendo de `plants.primary_image` y
+  `plants.images`, intacta. Ninguna de las 129 se retira.
+- La sección **«Así crece en su sitio»** (`docs/INATURALIST.md`) va aparte, más
+  abajo, con fotos de campo de otro ejemplar y con su atribución obligatoria.
+  No sustituye a la portada ni a la galería: enseña la especie en su hábitat,
+  no el ejemplar que se vende.
+
+Lo que sigue en pie de este documento es la **atribución**, no la retirada: es
+el registro de de dónde vino cada foto. Sustituirlas por fotos propias sigue
+siendo lo deseable según se tengan las plantas, pero eso es un cambio de
+contenido que decide el dueño del catálogo, planta a planta. **Nadie debe
+borrar ni vaciar estas imágenes como parte de una limpieza técnica.**
+
 ## Dominios de origen
 
 | Fotos | Dominio | Licencia |
