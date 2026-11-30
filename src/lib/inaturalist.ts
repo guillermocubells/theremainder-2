@@ -21,6 +21,24 @@
  * comprobación es nuestra y es la que responde ante un fotógrafo.
  *
  * Filtrando así, 27 de las 45 especies tienen material utilizable.
+ *
+ * ─── LA SEGUNDA REGLA DURA: AQUÍ NO SE BUSCA POR NOMBRE ─────────────
+ *
+ * Este módulo NO expone una búsqueda difusa, y eso es deliberado.
+ * `GET /taxa?q=<nombre>` devuelve algo siempre que haya cualquier parecido, y
+ * con el catálogo real falla de tres maneras distintas:
+ *
+ *   - `Quercus sp.` resuelve al GÉNERO Quercus → fotos de cualquier roble.
+ *   - `Burretiokentia condapanna` no existe → cae al género Burretiokentia,
+ *     que es otra planta de otro continente.
+ *   - Un sinónimo legítimo (`Livistona decipiens` → *Livistona decora*)
+ *     resuelve bien, pero es indistinguible de los dos casos anteriores sin
+ *     mirar rango y nombre devuelto.
+ *
+ * Las tres acaban igual: la foto de otra planta junto a un botón de comprar.
+ * La resolución se hace una vez, fuera de la web y con revisión humana
+ * (`scripts/inaturalist/resolver.mjs`), y se guarda en
+ * `plants.inaturalist_taxon_id`. Aquí solo se lee ese id.
  */
 
 const API = "https://api.inaturalist.org/v1";
@@ -123,47 +141,15 @@ async function pedir<T>(ruta: string, signal?: AbortSignal): Promise<T | null> {
 
 // ── Consultas ────────────────────────────────────────────────────────
 
-interface RespuestaTaxa {
+interface RespuestaTaxon {
   results: Array<{
     id: number;
     name: string;
     rank: string;
+    is_active?: boolean;
     preferred_common_name?: string | null;
     observations_count?: number;
     wikipedia_url?: string | null;
-  }>;
-}
-
-/**
- * Resuelve un nombre científico a un taxón.
- *
- * Devuelve null cuando no hay coincidencia: 6 de las 45 especies del catálogo
- * no resuelven, y para esas la sección sencillamente no se muestra. Inventar
- * un taxón aproximado pondría la foto de otra planta en una ficha de venta.
- */
-export async function resolverTaxon(
-  nombreCientifico: string,
-  signal?: AbortSignal
-): Promise<TaxonResumen | null> {
-  const q = encodeURIComponent(nombreCientifico.trim());
-  if (!q) return null;
-
-  const data = await pedir<RespuestaTaxa>(`/taxa?q=${q}&per_page=1`, signal);
-  const t = data?.results?.[0];
-  if (!t) return null;
-
-  return {
-    id: t.id,
-    nombreCientifico: t.name,
-    nombreComun: t.preferred_common_name ?? null,
-    rango: t.rank,
-    observaciones: t.observations_count ?? 0,
-    wikipediaUrl: t.wikipedia_url ?? null,
-  };
-}
-
-interface RespuestaDetalle {
-  results: Array<{
     wikipedia_summary?: string | null;
     conservation_status?: { status_name?: string | null } | null;
     listed_taxa?: Array<{
@@ -173,13 +159,46 @@ interface RespuestaDetalle {
   }>;
 }
 
-export async function detalleTaxon(
+/** Rangos que designan una planta concreta. Un género no vale: ver cabecera. */
+const RANGOS_ACEPTADOS = ["species", "subspecies", "variety", "form", "hybrid"];
+
+/** Idiomas que sirve la tienda. Cualquier otro cae en castellano. */
+export type Idioma = "es" | "en";
+export function idiomaApi(lng: string | undefined): Idioma {
+  return (lng ?? "").toLowerCase().startsWith("en") ? "en" : "es";
+}
+
+/**
+ * Trae el taxón guardado y su detalle en UNA sola petición.
+ *
+ * `/taxa/{id}` devuelve el resumen y el detalle juntos, así que pedirlos por
+ * separado era una petición de más por ficha contra una API limitada a ~60 por
+ * minuto sin clave.
+ *
+ * `locale` no es un adorno: sin él la API contesta en inglés siempre, y la
+ * sección quedaba con un párrafo en inglés y un nombre común en inglés
+ * («Canary Island palm») en medio de una ficha en castellano. Con `locale=es`
+ * devuelve el resumen de la Wikipedia en español y «Palma canaria».
+ *
+ * Devuelve null si el id no existe, si el taxón está inactivo (iNaturalist los
+ * fusiona y jubila: un id guardado hace meses puede haber dejado de ser
+ * válido) o si el rango no designa una planta concreta.
+ */
+export async function taxonCompleto(
   taxonId: number,
+  locale: Idioma = "es",
   signal?: AbortSignal
-): Promise<DetalleTaxon | null> {
-  const data = await pedir<RespuestaDetalle>(`/taxa/${taxonId}`, signal);
+): Promise<{ taxon: TaxonResumen; detalle: DetalleTaxon } | null> {
+  if (!Number.isInteger(taxonId) || taxonId <= 0) return null;
+
+  const data = await pedir<RespuestaTaxon>(`/taxa/${taxonId}?locale=${locale}`, signal);
   const t = data?.results?.[0];
   if (!t) return null;
+
+  // `is_active: false` = taxón jubilado. Seguir mostrándolo publica una
+  // identificación que iNaturalist ya retiró.
+  if (t.is_active === false) return null;
+  if (!RANGOS_ACEPTADOS.includes(t.rank)) return null;
 
   const nativos = (t.listed_taxa ?? [])
     .filter((l) => l.establishment_means === "native" || l.establishment_means === "endemic")
@@ -190,12 +209,22 @@ export async function detalleTaxon(
     .filter((l) => l.nombre);
 
   return {
-    // El resumen viene con etiquetas HTML de la Wikipedia
-    resumenWikipedia: t.wikipedia_summary
-      ? t.wikipedia_summary.replace(/<[^>]+>/g, "").trim()
-      : null,
-    lugaresNativos: nativos,
-    estadoConservacion: t.conservation_status?.status_name || null,
+    taxon: {
+      id: t.id,
+      nombreCientifico: t.name,
+      nombreComun: t.preferred_common_name ?? null,
+      rango: t.rank,
+      observaciones: t.observations_count ?? 0,
+      wikipediaUrl: t.wikipedia_url ?? null,
+    },
+    detalle: {
+      // El resumen viene con etiquetas HTML de la Wikipedia
+      resumenWikipedia: t.wikipedia_summary
+        ? t.wikipedia_summary.replace(/<[^>]+>/g, "").trim()
+        : null,
+      lugaresNativos: nativos,
+      estadoConservacion: t.conservation_status?.status_name || null,
+    },
   };
 }
 

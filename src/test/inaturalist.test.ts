@@ -16,10 +16,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   esLicenciaUsable,
   tamanoFoto,
-  resolverTaxon,
   fotosLicenciadas,
   observacionesDeCampo,
-  detalleTaxon,
+  taxonCompleto,
+  idiomaApi,
   LICENCIAS_COMERCIALES,
 } from "@/lib/inaturalist";
 
@@ -145,66 +145,99 @@ describe("tamanoFoto", () => {
   });
 });
 
-// ── Resolución de taxón ──────────────────────────────────────────────
+// ── Taxón por id guardado ────────────────────────────────────────────
 
-describe("resolverTaxon", () => {
-  it("devuelve null cuando no hay coincidencia", async () => {
-    // Pasa en 6 de las 45 especies. Inventar un taxon aproximado pondria la
-    // foto de otra planta junto a un boton de comprar.
-    responde({ results: [] });
-    await expect(resolverTaxon("Especie inexistente")).resolves.toBeNull();
-  });
+/**
+ * La búsqueda difusa por nombre YA NO EXISTE en el módulo, y estas pruebas
+ * guardan la puerta que la sustituye. Lo que se protege no es un detalle de
+ * implementación: `/taxa?q=` devolvía el GÉNERO cuando la especie no estaba
+ * («Quercus sp.» → Quercus), y el género son fotos de cualquier roble al lado
+ * de un botón de comprar.
+ */
+describe("taxonCompleto", () => {
+  const taxonValido = {
+    id: 85274,
+    name: "Rhopalostylis sapida",
+    rank: "species",
+    is_active: true,
+    preferred_common_name: "Nīkau palm",
+    observations_count: 7246,
+    wikipedia_url: "http://en.wikipedia.org/wiki/Nikau",
+    wikipedia_summary: "<p>La <b>nikau</b> es una palmera.</p>",
+    listed_taxa: [
+      { establishment_means: "native", place: { display_name: "New Zealand" } },
+      { establishment_means: "endemic", place: { display_name: "Auckland, NZ" } },
+      { establishment_means: "introduced", place: { display_name: "California" } },
+      { establishment_means: "native", place: { display_name: "" } },
+    ],
+  };
 
-  it("no consulta con un nombre vacio", async () => {
-    await expect(resolverTaxon("   ")).resolves.toBeNull();
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
+  it("trae resumen y detalle en UNA sola peticion, y en castellano", async () => {
+    responde({ results: [taxonValido] });
 
-  it("traslada los campos utiles", async () => {
-    responde({
-      results: [
-        {
-          id: 85274,
-          name: "Rhopalostylis sapida",
-          rank: "species",
-          preferred_common_name: "Nīkau palm",
-          observations_count: 7246,
-          wikipedia_url: "http://en.wikipedia.org/wiki/Nikau",
-        },
-      ],
-    });
-
-    const t = await resolverTaxon("Rhopalostylis sapida");
-    expect(t).toMatchObject({
+    const r = await taxonCompleto(85274);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0][0])).toContain("/taxa/85274");
+    // Sin `locale` la API contesta en ingles SIEMPRE, y la seccion quedaba con
+    // un parrafo de la Wikipedia inglesa en medio de una ficha en castellano.
+    expect(String(fetchMock.mock.calls[0][0])).toContain("locale=es");
+    expect(r!.taxon).toMatchObject({
       id: 85274,
       nombreCientifico: "Rhopalostylis sapida",
       nombreComun: "Nīkau palm",
       observaciones: 7246,
     });
+    expect(r!.detalle.resumenWikipedia).toBe("La nikau es una palmera.");
+    expect(r!.detalle.lugaresNativos.map((l) => l.nombre)).toEqual(["New Zealand", "Auckland, NZ"]);
+  });
+
+  it("no consulta nada con un id que no designa un taxon", async () => {
+    // 0 es el valor que significa «comprobado y sin taxon en iNaturalist».
+    for (const malo of [0, -1, 1.5, NaN]) {
+      await expect(taxonCompleto(malo)).resolves.toBeNull();
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("pide el idioma de la tienda, no el del servidor", async () => {
+    responde({ results: [taxonValido] });
+    await taxonCompleto(85274, "en");
+    expect(String(fetchMock.mock.calls[0][0])).toContain("locale=en");
+  });
+
+  it("rechaza un rango que no es una planta concreta", async () => {
+    // El caso real: un id de GENERO guardado por error. Sus fotos serian de
+    // cualquier especie del genero.
+    responde({ results: [{ ...taxonValido, rank: "genus", name: "Quercus" }] });
+    await expect(taxonCompleto(47851)).resolves.toBeNull();
+  });
+
+  it("rechaza un taxon jubilado", async () => {
+    // iNaturalist fusiona taxones: un id guardado hace meses puede haber
+    // dejado de ser valido, y seguir pintandolo publica una identificacion
+    // que ellos ya retiraron.
+    responde({ results: [{ ...taxonValido, is_active: false }] });
+    await expect(taxonCompleto(85274)).resolves.toBeNull();
+  });
+
+  it("devuelve null si la API falla, sin lanzar", async () => {
+    responde({}, false, 404);
+    await expect(taxonCompleto(85274)).resolves.toBeNull();
+
+    fetchMock.mockRejectedValueOnce(new Error("sin red"));
+    await expect(taxonCompleto(85274)).resolves.toBeNull();
   });
 });
 
-// ── Detalle y observaciones ──────────────────────────────────────────
-
-describe("detalleTaxon", () => {
-  it("se queda solo con los lugares nativos y limpia el HTML", async () => {
-    responde({
-      results: [
-        {
-          wikipedia_summary: "<p>La <b>nikau</b> es una palmera.</p>",
-          listed_taxa: [
-            { establishment_means: "native", place: { display_name: "New Zealand" } },
-            { establishment_means: "endemic", place: { display_name: "Auckland, NZ" } },
-            { establishment_means: "introduced", place: { display_name: "California" } },
-            { establishment_means: "native", place: { display_name: "" } },
-          ],
-        },
-      ],
-    });
-
-    const d = await detalleTaxon(85274);
-    expect(d!.resumenWikipedia).toBe("La nikau es una palmera.");
-    expect(d!.lugaresNativos.map((l) => l.nombre)).toEqual(["New Zealand", "Auckland, NZ"]);
+describe("idiomaApi", () => {
+  it("solo distingue los dos idiomas que sirve la tienda", () => {
+    // i18next entrega "es-ES", "en-GB", "en-US"... y la API solo quiere el base
+    expect(idiomaApi("en")).toBe("en");
+    expect(idiomaApi("en-GB")).toBe("en");
+    expect(idiomaApi("EN-US")).toBe("en");
+    for (const otro of ["es", "es-ES", "fr", "pl", "", undefined]) {
+      expect(idiomaApi(otro)).toBe("es");
+    }
   });
 });
 

@@ -90,7 +90,28 @@ cuentas ni manejo credenciales.
 
 ---
 
-## 3. iNaturalist: medido, y sale a cuenta para una parte
+## 3. iNaturalist: HECHO el 30-nov-2026 — ver `docs/INATURALIST.md`
+
+**Esta sección se queda como estaba escrita, pero sus números eran falsos y el
+plan que proponía era peligroso.** Lo que vino después está en
+[`INATURALIST.md`](INATURALIST.md); el resumen de lo que cambió:
+
+- Decía «39 de 45 resuelven a un taxón». Eran 41, y lo importante no es el
+  número: 2 de las que contaba como resueltas estaban emparejadas con **otra
+  especie**. `Quercus sp.` daba *Quercus obtusata* y `Zamia sp.` daba *Zamia
+  spartea*, las dos con rango especie y nombre verosímil. Medir con la misma
+  búsqueda difusa que luego usa la web hace que el error no aparezca en la
+  medición.
+- Decía «27 con foto usable». Son 30, contando bien.
+- La búsqueda por nombre ya no existe en el código de la web. El taxón se fija
+  una vez en `plants.inaturalist_taxon_id` y se revisa a mano.
+- De paso quedó al descubierto que tres filas de `plants` guardan en
+  `scientific_name` un nombre que no existe en ninguna nomenclatura. Eso sigue
+  sin corregir y necesita tu decisión: está al final de `INATURALIST.md`.
+
+Texto original, para no perder el razonamiento:
+
+### 3 bis. iNaturalist: medido, y sale a cuenta para una parte
 
 Consultada la API real (`api.inaturalist.org/v1`, sin clave, sin coste) con las
 45 especies activas:
@@ -124,13 +145,20 @@ el problema de licencia de las fotos.
 
 ---
 
-## 4. La web no se despliega desde esta máquina
+## 4. La web no se despliega desde esta máquina — PERO sí desde git
 
-El proyecto de Vercel que sirve `theremainder.pl` ya no está en la cuenta
-`gcubells-9701`, que es donde está autenticado el CLI. El `.vercel/project.json`
-local apunta a `team_ZJGNqmfligGrBUkkN4nEOytk`, un equipo al que esta sesión no
-tiene acceso, y `vercel build` falla con «Could not retrieve Project Settings».
+El CLI de Vercel sigue autenticado en `gcubells-9701` y el proyecto que sirve
+`theremainder.pl` vive en la cuenta personal (`team_ZJGNqmfligGrBUkkN4nEOytk`),
+así que `vercel build` y `vercel deploy` siguen fallando con «Could not retrieve
+Project Settings». Eso no cambió.
 
-El código está comiteado y empujado a `theremainder-2`, y la base de datos y la
-función edge ya están en producción. Lo que falta es reconstruir el bundle y
-subirlo, y eso necesita la otra cuenta.
+Lo que sí cambió, y esta nota no lo sabía: **el 21-nov el proyecto
+`the-remainder` de la cuenta personal se conectó a GitHub**
+(`guillermocubells/theremainder-2`, rama `main`, preset Vite). Desde entonces
+un `git push` a esa rama despliega solo. Comprobado el 30-nov: producción
+servía un bundle posterior al último despliegue manual conocido.
+
+Así que el camino de despliegue de hoy es empujar a `theremainder-2`, no el CLI.
+La forma de verificar que un despliegue llegó de verdad es comparar el nombre
+del bundle que sirve producción con el del `dist` construido en local: un 200
+acredita que algo contesta, no que contesta lo que desplegaste.

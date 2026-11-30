@@ -94,6 +94,37 @@ export default defineConfig(({ mode }) => ({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // iNaturalist es gratis y SIN clave: limita a ~60-100 peticiones
+            // por minuto y por IP, y las fotos las sirve de su S3. Cada ficha
+            // hace 3 llamadas, asi que un visitante que recorra el catalogo las
+            // repite entera en cada recarga. React Query cachea 24 h pero solo
+            // en memoria: una recarga vuelve a pedirlo todo.
+            //
+            // StaleWhileRevalidate y no CacheFirst: la respuesta sale al
+            // instante de la cache y se refresca por detras, asi que una
+            // observacion nueva aparece en la siguiente visita sin que nadie
+            // espere por ella.
+            urlPattern: /^https:\/\/api\.inaturalist\.org\/v1\/.*/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "inaturalist-api",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // Las URL de foto de iNaturalist son inmutables (id + tamano), asi
+            // que CacheFirst no puede servir nada desfasado. Tope bajo a
+            // proposito: son fotos de otra casa y el disco es del visitante.
+            urlPattern: /^https:\/\/(static\.inaturalist\.org|inaturalist-open-data\.s3\.amazonaws\.com)\/.*/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "inaturalist-fotos",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 7 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
     }),

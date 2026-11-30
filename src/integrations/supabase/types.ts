@@ -10,7 +10,32 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
+  }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
   }
   public: {
     Tables: {
@@ -3985,6 +4010,7 @@ export type Database = {
           id: string
           image_alt_text: string | null
           images: string[] | null
+          inaturalist_taxon_id: number | null
           is_active: boolean
           is_featured: boolean
           mature_height: string | null
@@ -4036,6 +4062,7 @@ export type Database = {
           id?: string
           image_alt_text?: string | null
           images?: string[] | null
+          inaturalist_taxon_id?: number | null
           is_active?: boolean
           is_featured?: boolean
           mature_height?: string | null
@@ -4087,6 +4114,7 @@ export type Database = {
           id?: string
           image_alt_text?: string | null
           images?: string[] | null
+          inaturalist_taxon_id?: number | null
           is_active?: boolean
           is_featured?: boolean
           mature_height?: string | null
@@ -6588,6 +6616,7 @@ export type Database = {
         Returns: Json
       }
       grow_user_aggregates: { Args: { p_user_id: string }; Returns: Json }
+      hardiness_zone_num: { Args: { zona: string }; Returns: number }
       has_auction_consent: {
         Args: { p_consent_type: string; p_user_id: string }
         Returns: boolean
@@ -6686,6 +6715,7 @@ export type Database = {
       }
       refresh_species_grow_stats: { Args: never; Returns: undefined }
       reindex_plant: { Args: { p_plant_id: string }; Returns: boolean }
+      reindex_plant_min_temp: { Args: { p_plant_id: string }; Returns: boolean }
       release_expired_reservations: { Args: never; Returns: number }
       release_reservation: {
         Args: { p_reservation_id: string }
@@ -7088,6 +7118,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       app_permission: [

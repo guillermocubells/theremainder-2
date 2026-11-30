@@ -442,11 +442,12 @@ const PlantDetail = () => {
             )}
 
             {/* ====== LA ESPECIE EN SU SITIO (iNaturalist) ======
-                Detras de INATURALIST.enabled, hoy en false: el codigo puede
-                desplegarse sin que la seccion este viva. El hook ni sale a la
-                red mientras este apagado. */}
+                Entra por el taxon GUARDADO, no por el nombre cientifico. Una
+                busqueda por nombre devolvia el genero cuando la especie no
+                existia en iNaturalist, y eso pone fotos de otra planta junto al
+                boton de comprar. Detras de INATURALIST.enabled. */}
             <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '140ms' }}>
-              <SpeciesInSitu scientificName={plant.scientificName || plant.name} />
+              <SpeciesInSitu taxonId={plant.inaturalistTaxonId} />
             </div>
 
             {/* ====== REGION CARE NOTES ====== */}

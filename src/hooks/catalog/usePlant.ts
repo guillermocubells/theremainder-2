@@ -69,6 +69,10 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     quantity: (row.stock_qty as number) ?? 0,
     commonName: (row.common_name as string) || (row.name as string),
     scientificName: (row.scientific_name as string) || undefined,
+    // Ojo: `?? null` y no `|| null`. Con `||` el 0 ("comprobado y sin taxon")
+    // se convertiria en null ("sin resolver"), que es justo la distincion que
+    // evita reconsultar cada ficha de las que no estan en iNaturalist.
+    inaturalistTaxonId: (row.inaturalist_taxon_id as number | null) ?? null,
     description: (row.short_description as string) || (row.description as string) || "",
     link: (row.reference_url as string) || "",
     location: (row.origin_country as string) || "",

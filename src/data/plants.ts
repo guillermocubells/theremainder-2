@@ -17,6 +17,14 @@ export interface Plant {
    * se puede identificar la especie en cualquier base externa -- se perdia.
    */
   scientificName?: string;
+  /**
+   * `plants.inaturalist_taxon_id`. Resuelto una vez y revisado a mano con
+   * `scripts/inaturalist/resolver.mjs`, nunca buscado desde la ficha.
+   *
+   * `null`/`undefined` = sin resolver. `0` = comprobado y sin taxon en
+   * iNaturalist, para no reintentar eternamente las que no estan.
+   */
+  inaturalistTaxonId?: number | null;
   description: string;
   link: string;
   location: string;

@@ -23,9 +23,11 @@ import { ETIQUETA_LICENCIA, type FotoLicenciada } from "@/lib/inaturalist";
  */
 
 interface SpeciesInSituProps {
-  scientificName: string | undefined;
-  /** Si la planta ya tiene el taxón resuelto y guardado, se ahorra la búsqueda. */
-  taxonId?: number | null;
+  /**
+   * `plants.inaturalist_taxon_id`, resuelto y revisado fuera de la web.
+   * Sin él no se consulta nada: ver la cabecera de `@/lib/inaturalist`.
+   */
+  taxonId: number | null | undefined;
   className?: string;
 }
 
@@ -69,8 +71,8 @@ function Foto({ foto }: { foto: FotoLicenciada }) {
   );
 }
 
-const SpeciesInSitu = ({ scientificName, taxonId, className }: SpeciesInSituProps) => {
-  const { data, isLoading } = useSpeciesInSitu(scientificName, taxonId);
+const SpeciesInSitu = ({ taxonId, className }: SpeciesInSituProps) => {
+  const { data, isLoading } = useSpeciesInSitu(taxonId);
 
   if (isLoading) {
     return (
@@ -91,7 +93,8 @@ const SpeciesInSitu = ({ scientificName, taxonId, className }: SpeciesInSituProp
   }
 
   // Sin datos no se pinta nada: es informacion que suma, no de la que dependa
-  // la compra. 12 de las 45 especies del catalogo caen aqui.
+  // la compra. Caen aqui las que no tienen taxon guardado y las que lo tienen
+  // pero sin nada reutilizable -- las mas raras del catalogo.
   if (!data) return null;
 
   const { taxon, detalle, fotos, observaciones } = data;
