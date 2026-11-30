@@ -61,6 +61,22 @@ fotos.
 node scripts/inaturalist/generar-sql.mjs verificado.json overrides.json migracion.sql
 ```
 
+La corrida del 30-nov-2026 está guardada en `verificado-30nov2026.json`, así que
+la migración `20261130220000_inaturalist_taxones.sql` se puede **regenerar byte
+a byte** sin volver a consultar la API:
+
+```bash
+node scripts/inaturalist/generar-sql.mjs \
+  scripts/inaturalist/verificado-30nov2026.json \
+  scripts/inaturalist/overrides.json \
+  /tmp/regen.sql
+diff supabase/migrations/20261130220000_inaturalist_taxones.sql /tmp/regen.sql
+```
+
+Sin ese fichero la migración sería un resultado que nadie puede rehacer ni
+auditar: los 45 `UPDATE` llevan el motivo pegado, pero no las alternativas que
+se descartaron ni la familia con la que se comprobó cada una.
+
 Escribe un `UPDATE` por planta con el motivo pegado encima, y un control final
 que avisa si queda alguna planta activa sin comprobar.
 
