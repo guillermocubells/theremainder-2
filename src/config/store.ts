@@ -29,11 +29,11 @@ export const INATURALIST = {
    *
    * Lo que se ve, medido contra la API real sobre las 45 especies activas
    * (30-nov-2026):
-   *   - 41 tienen taxón fijado; 4 están a `0` = comprobado y sin taxón
-   *     (`Quercus sp.`, `Trachycarpus sp.`, `Zamia sp.` y `Vitis cognitae`).
-   *   - 30 tienen al menos una foto de grado investigación con licencia
+   *   - 39 tienen taxón fijado; 6 están a `0` = comprobado y sin nada
+   *     utilizable que enseñar.
+   *   - 29 tienen al menos una foto de grado investigación con licencia
    *     comercial.
-   *   - 11 tienen taxón pero ninguna foto reutilizable: para esas la sección
+   *   - 10 tienen taxón pero ninguna foto reutilizable: para esas la sección
    *     sale con área nativa y observaciones, sin fotos. Son las más raras del
    *     catálogo, donde casi todo el material es cc-by-nc.
    *

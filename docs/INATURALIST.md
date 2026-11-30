@@ -77,27 +77,36 @@ De ahí el diseño actual:
 | valor | significa |
 |---|---|
 | `<id>` | taxón fijado y revisado |
-| `0` | **comprobado y sin taxón utilizable.** Es una respuesta, no una tarea pendiente |
+| `0` | **comprobado y sin nada utilizable que enseñar.** Es una respuesta, no una tarea pendiente |
 | `NULL` | sin comprobar todavía — lo que tiene una planta recién dada de alta |
 
 El `0` existe para que las plantas que nunca van a resolver no se reconsulten en
-cada repaso. Son 4: `Quercus sp.`, `Trachycarpus sp.` y `Zamia sp.` (un género
-no designa una especie) y `Vitis cognitae` (el nombre no existe en ninguna
-nomenclatura).
+cada repaso. Son 6:
+
+- `Quercus sp.`, `Trachycarpus sp.` y `Zamia sp.` — un género no designa una
+  especie.
+- `Vitis cognitae` — el nombre no existe en ninguna nomenclatura.
+- `prestoea-acuminata-var-acuminata` y `sabal-miamiensis` — el taxón existe,
+  pero lo que enseñaría es de otra variedad o de una identidad en disputa. El
+  detalle está en `scripts/inaturalist/overrides.json`, donde se decidió.
+
+Los dos últimos son el motivo por el que el `0` dice «sin nada utilizable que
+enseñar» y no «sin taxón»: la decisión de no mostrar puede venir del material,
+no solo de la nomenclatura.
 
 ## Estado del catálogo (30-nov-2026)
 
 Sobre las 45 especies activas:
 
-- **41** con taxón fijado, **4** a `0`.
-- **30** con al menos una foto de grado investigación y licencia comercial.
-- **11** con taxón pero sin ninguna foto reutilizable: `burretiokentia-hapala`,
+- **39** con taxón fijado, **6** a `0`.
+- **29** con al menos una foto de grado investigación y licencia comercial.
+- **10** con taxón pero sin ninguna foto reutilizable: `burretiokentia-hapala`,
   `ceratozamia-hildae`, `chambeyronia-lepidota-mid-elevation`,
   `cyphophoenix-nucele`, `euphorbia-francoisii`, `heptapleurum-calyptratum`,
-  `loxococcus-rupicola`, `pritchardia-hillebrandii`, `sabal-miamiensis`,
-  `trachycarpus-nanus`, `trachycarpus-princeps-stone-gate`. Para esas la sección
-  sale con área nativa y observaciones. Son justo las más raras, lo que es
-  coherente: pocas observaciones y casi todas cc-by-nc.
+  `loxococcus-rupicola`, `pritchardia-hillebrandii`, `trachycarpus-nanus`,
+  `trachycarpus-princeps-stone-gate`. Para esas la sección sale con área nativa
+  y observaciones. Son justo las más raras, lo que es coherente: pocas
+  observaciones y casi todas cc-by-nc.
 
 La medición del 27-nov decía 39 resueltas y 27 con fotos. Estaba inflada: contaba
 como resueltas las que la búsqueda difusa había emparejado con otra especie.
