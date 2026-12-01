@@ -1,0 +1,3070 @@
+{
+  "base": "https://theremainder.pl",
+  "urls": [
+    {
+      "url": "/plantas/araucaria-angustifolia-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/araucaria-angustifolia-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 293796
+    },
+    {
+      "url": "/plantas/araucaria-angustifolia-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/araucaria-angustifolia-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 160876
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG/2560px-Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG",
+      "resuelta": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG/2560px-Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 400",
+      "status": 400,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 3264
+    },
+    {
+      "url": "/plantas/araucaria-angustifolia-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/araucaria-angustifolia-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 57820
+    },
+    {
+      "url": "/plantas/archontophoenix-cunninghamiana-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/archontophoenix-cunninghamiana-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 233531
+    },
+    {
+      "url": "/plantas/archontophoenix-cunninghamiana-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/archontophoenix-cunninghamiana-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 107505
+    },
+    {
+      "url": "/plantas/archontophoenix-cunninghamiana-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/archontophoenix-cunninghamiana-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 338549
+    },
+    {
+      "url": "/plantas/archontophoenix-cunninghamiana-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/archontophoenix-cunninghamiana-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 141812
+    },
+    {
+      "url": "/plantas/bentinckia-condapanna-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/bentinckia-condapanna-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 21835
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2016_09/P1030440.jpg.4aebd10403fc1c9ac0e3599fb3567c1c.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2016_09/P1030440.jpg.4aebd10403fc1c9ac0e3599fb3567c1c.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "/plantas/bentinckia-condapanna-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/bentinckia-condapanna-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 180264
+    },
+    {
+      "url": "/plantas/bentinckia-condapanna-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/bentinckia-condapanna-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 52736
+    },
+    {
+      "url": "/plantas/burretiokentia-hapala-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/burretiokentia-hapala-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 131227
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2019_01/65DD3B39-C231-46BA-AA56-90492CE4C2F2.jpeg.652a0cbf61114f5728e070d707eeaf91.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2019_01/65DD3B39-C231-46BA-AA56-90492CE4C2F2.jpeg.652a0cbf61114f5728e070d707eeaf91.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6149
+    },
+    {
+      "url": "/plantas/burretiokentia-hapala-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/burretiokentia-hapala-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 66898
+    },
+    {
+      "url": "/plantas/burretiokentia-hapala-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/burretiokentia-hapala-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 73246
+    },
+    {
+      "url": "/plantas/butia-yatay-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/butia-yatay-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 104012
+    },
+    {
+      "url": "https://bananalicious.pl/environment/cache/images/0_0_productGfx_2158/ButiaYatay01.jpg",
+      "resuelta": "https://bananalicious.pl/environment/cache/images/0_0_productGfx_2158/ButiaYatay01.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 214388
+    },
+    {
+      "url": "/plantas/butia-yatay-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/butia-yatay-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 34777
+    },
+    {
+      "url": "/plantas/butia-yatay-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/butia-yatay-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 114002
+    },
+    {
+      "url": "/plantas/caryota-mitis-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/caryota-mitis-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 176398
+    },
+    {
+      "url": "/plantas/caryota-mitis-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/caryota-mitis-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 158903
+    },
+    {
+      "url": "/plantas/caryota-mitis-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/caryota-mitis-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 91022
+    },
+    {
+      "url": "/plantas/caryota-mitis-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/caryota-mitis-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 65715
+    },
+    {
+      "url": "/plantas/ceratozamia-hildae-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ceratozamia-hildae-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 56595
+    },
+    {
+      "url": "/plantas/ceratozamia-hildae-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ceratozamia-hildae-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 60934
+    },
+    {
+      "url": "/plantas/ceratozamia-hildae-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ceratozamia-hildae-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 92305
+    },
+    {
+      "url": "/plantas/ceratozamia-hildae-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ceratozamia-hildae-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 26827
+    },
+    {
+      "url": "/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 126493
+    },
+    {
+      "url": "/lovable-uploads/b04dba5e-73cf-4818-8829-a26db8d884c2.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/b04dba5e-73cf-4818-8829-a26db8d884c2.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 174348
+    },
+    {
+      "url": "/lovable-uploads/7276866f-a573-4959-99df-ecc5c91546f9.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/7276866f-a573-4959-99df-ecc5c91546f9.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 114871
+    },
+    {
+      "url": "/lovable-uploads/3576febc-43a5-46d0-a625-0c5e00fa5a62.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/3576febc-43a5-46d0-a625-0c5e00fa5a62.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 145573
+    },
+    {
+      "url": "/plantas/chamaedorea-elegans-negrita-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-elegans-negrita-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 194067
+    },
+    {
+      "url": "/plantas/chamaedorea-elegans-negrita-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-elegans-negrita-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 63486
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2026_01/IMG_8313.thumb.jpeg.4629688e7cdf16edacb55b28fb3a81fd.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2026_01/IMG_8313.thumb.jpeg.4629688e7cdf16edacb55b28fb3a81fd.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6062
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2017_07/5967efec4cd88_Chamaedoreaelegansfront01.jpg.c36ef348a2315a9579168fc6c7f0fe36.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2017_07/5967efec4cd88_Chamaedoreaelegansfront01.jpg.c36ef348a2315a9579168fc6c7f0fe36.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6152
+    },
+    {
+      "url": "/plantas/chamaedorea-microspadix-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-microspadix-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 230196
+    },
+    {
+      "url": "/plantas/chamaedorea-microspadix-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-microspadix-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 185942
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2022_05/20220505_150340.jpg.8ac258d6af15c66ca6da44ecd87f5738.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2022_05/20220505_150340.jpg.8ac258d6af15c66ca6da44ecd87f5738.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6059
+    },
+    {
+      "url": "/plantas/chamaedorea-microspadix-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-microspadix-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 366562
+    },
+    {
+      "url": "/plantas/chamaedorea-microspadix-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-microspadix-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 182327
+    },
+    {
+      "url": "/plantas/chamaedorea-radicalis-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-radicalis-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 48527
+    },
+    {
+      "url": "/plantas/chamaedorea-radicalis-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-radicalis-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 138164
+    },
+    {
+      "url": "/plantas/chamaedorea-radicalis-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-radicalis-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 43428
+    },
+    {
+      "url": "/plantas/chamaedorea-radicalis-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-radicalis-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 36690
+    },
+    {
+      "url": "/plantas/chamaedorea-radicalis-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-radicalis-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 23128
+    },
+    {
+      "url": "/plantas/chamaedorea-tepejilote-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-tepejilote-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 573195
+    },
+    {
+      "url": "/plantas/chamaedorea-tepejilote-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-tepejilote-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 151675
+    },
+    {
+      "url": "/plantas/chamaedorea-tepejilote-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-tepejilote-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 66319
+    },
+    {
+      "url": "/plantas/chamaedorea-tepejilote-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chamaedorea-tepejilote-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 35841
+    },
+    {
+      "url": "/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 48749
+    },
+    {
+      "url": "/plantas/chambeyronia-lepidota-mid-elevation-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chambeyronia-lepidota-mid-elevation-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 70146
+    },
+    {
+      "url": "/plantas/chambeyronia-lepidota-mid-elevation-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/chambeyronia-lepidota-mid-elevation-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 55142
+    },
+    {
+      "url": "https://www.palmpedia.net/wiki/images/thumb/b/b8/P1010800.JPG/337px-P1010800.JPG",
+      "resuelta": "https://www.palmpedia.net/wiki/images/thumb/b/b8/P1010800.JPG/337px-P1010800.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 5917
+    },
+    {
+      "url": "/plantas/cyphophoenix-nucele-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/cyphophoenix-nucele-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 88047
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2017_03/IMG_0304.thumb.JPG.8fba78bdfced50293eabb73daf5f72b9.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2017_03/IMG_0304.thumb.JPG.8fba78bdfced50293eabb73daf5f72b9.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6056
+    },
+    {
+      "url": "https://www.palmpedia.net/palmsforcal/images/thumb/7/78/Cyphophoenix_nucele_crownshaft_Ha.JPG/337px-Cyphophoenix_nucele_crownshaft_Ha.JPG",
+      "resuelta": "https://www.palmpedia.net/palmsforcal/images/thumb/7/78/Cyphophoenix_nucele_crownshaft_Ha.JPG/337px-Cyphophoenix_nucele_crownshaft_Ha.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6152
+    },
+    {
+      "url": "/plantas/cyphophoenix-nucele-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/cyphophoenix-nucele-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 119981
+    },
+    {
+      "url": "/plantas/cyphophoenix-nucele-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/cyphophoenix-nucele-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 56602
+    },
+    {
+      "url": "/plantas/dictyocaryum-lamarckianum-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dictyocaryum-lamarckianum-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 62823
+    },
+    {
+      "url": "/plantas/dictyocaryum-lamarckianum-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dictyocaryum-lamarckianum-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 119092
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2016_10/IMG_3182.jpg.c71071a76833d0213753f66251c5c003.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2016_10/IMG_3182.jpg.c71071a76833d0213753f66251c5c003.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "/plantas/dictyocaryum-lamarckianum-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dictyocaryum-lamarckianum-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 53106
+    },
+    {
+      "url": "/plantas/dracaena-draco-madeira-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dracaena-draco-madeira-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 185065
+    },
+    {
+      "url": "/plantas/dracaena-draco-madeira-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dracaena-draco-madeira-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 357970
+    },
+    {
+      "url": "/plantas/dracaena-draco-madeira-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dracaena-draco-madeira-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 222849
+    },
+    {
+      "url": "/plantas/dracaena-draco-madeira-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/dracaena-draco-madeira-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 99382
+    },
+    {
+      "url": "/plantas/euphorbia-francoisii-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/euphorbia-francoisii-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 29535
+    },
+    {
+      "url": "/plantas/euphorbia-francoisii-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/euphorbia-francoisii-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 19498
+    },
+    {
+      "url": "/plantas/euphorbia-francoisii-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/euphorbia-francoisii-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 32729
+    },
+    {
+      "url": "/plantas/euphorbia-francoisii-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/euphorbia-francoisii-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 23382
+    },
+    {
+      "url": "/plantas/geonoma-undata-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 340288
+    },
+    {
+      "url": "/plantas/geonoma-undata-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 544583
+    },
+    {
+      "url": "/plantas/geonoma-undata-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 544023
+    },
+    {
+      "url": "/plantas/geonoma-undata-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 711925
+    },
+    {
+      "url": "/plantas/geonoma-undata-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 710109
+    },
+    {
+      "url": "/plantas/geonoma-undata-6.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-6.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 196700
+    },
+    {
+      "url": "/plantas/geonoma-undata-7.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-7.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 237261
+    },
+    {
+      "url": "/plantas/geonoma-undata-8.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-8.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 644306
+    },
+    {
+      "url": "/plantas/geonoma-undata-9.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-9.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 589507
+    },
+    {
+      "url": "/plantas/geonoma-undata-10.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-10.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 551927
+    },
+    {
+      "url": "/plantas/geonoma-undata-11.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-11.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 191358
+    },
+    {
+      "url": "/plantas/geonoma-undata-12.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-12.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 215675
+    },
+    {
+      "url": "/plantas/geonoma-undata-13.jpg",
+      "resuelta": "https://theremainder.pl/plantas/geonoma-undata-13.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 248006
+    },
+    {
+      "url": "/plantas/ixora-margaretae-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ixora-margaretae-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 139195
+    },
+    {
+      "url": "/plantas/ixora-margaretae-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ixora-margaretae-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 55339
+    },
+    {
+      "url": "/plantas/ixora-margaretae-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ixora-margaretae-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 103281
+    },
+    {
+      "url": "/plantas/ixora-margaretae-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ixora-margaretae-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 167628
+    },
+    {
+      "url": "/plantas/livistona-decora-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/livistona-decora-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 20255
+    },
+    {
+      "url": "/plantas/livistona-decora-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/livistona-decora-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 35340
+    },
+    {
+      "url": "https://cdn-ikpmiob.nitrocdn.com/RvvBoOylnRxQzWxXRKmvmlmchysxbOTV/assets/images/optimized/rev-7114f0c/palmseedlings.com/wp-content/uploads/2024/04/Livistona-Decora-4.webp",
+      "resuelta": "https://cdn-ikpmiob.nitrocdn.com/RvvBoOylnRxQzWxXRKmvmlmchysxbOTV/assets/images/optimized/rev-7114f0c/palmseedlings.com/wp-content/uploads/2024/04/Livistona-Decora-4.webp",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 404",
+      "status": 404,
+      "contentType": "image/webp",
+      "bytes": 153
+    },
+    {
+      "url": "/plantas/livistona-decora-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/livistona-decora-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 14576
+    },
+    {
+      "url": "/plantas/loxococcus-rupicola-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/loxococcus-rupicola-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 500044
+    },
+    {
+      "url": "/plantas/loxococcus-rupicola-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/loxococcus-rupicola-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 46744
+    },
+    {
+      "url": "/plantas/loxococcus-rupicola-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/loxococcus-rupicola-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 210948
+    },
+    {
+      "url": "/plantas/loxococcus-rupicola-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/loxococcus-rupicola-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 209861
+    },
+    {
+      "url": "/plantas/loxococcus-rupicola-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/loxococcus-rupicola-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 252448
+    },
+    {
+      "url": "/plantas/magnolia-campbellii-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-campbellii-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 525329
+    },
+    {
+      "url": "/plantas/magnolia-campbellii-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-campbellii-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 75906
+    },
+    {
+      "url": "/plantas/magnolia-campbellii-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-campbellii-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 322211
+    },
+    {
+      "url": "/plantas/magnolia-campbellii-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-campbellii-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 319751
+    },
+    {
+      "url": "/plantas/magnolia-grandiflora-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-grandiflora-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 75165
+    },
+    {
+      "url": "/plantas/magnolia-grandiflora-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-grandiflora-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 440413
+    },
+    {
+      "url": "/plantas/magnolia-grandiflora-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-grandiflora-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 183276
+    },
+    {
+      "url": "/plantas/magnolia-grandiflora-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-grandiflora-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 258315
+    },
+    {
+      "url": "/plantas/magnolia-grandiflora-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-grandiflora-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 84415
+    },
+    {
+      "url": "/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 494435
+    },
+    {
+      "url": "/lovable-uploads/9b38e27d-78c3-4b53-a08a-b3441009766c.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/9b38e27d-78c3-4b53-a08a-b3441009766c.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 280714
+    },
+    {
+      "url": "/lovable-uploads/572c0131-eb0d-4fcf-9b74-8f1e4100f427.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/572c0131-eb0d-4fcf-9b74-8f1e4100f427.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 11882
+    },
+    {
+      "url": "/lovable-uploads/1e817628-12d6-4836-9977-07c3012a0df1.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/1e817628-12d6-4836-9977-07c3012a0df1.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 701296
+    },
+    {
+      "url": "/plantas/magnolia-laevifolia-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-laevifolia-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 196545
+    },
+    {
+      "url": "/plantas/magnolia-laevifolia-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-laevifolia-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 105813
+    },
+    {
+      "url": "/plantas/magnolia-laevifolia-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-laevifolia-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 166901
+    },
+    {
+      "url": "/plantas/magnolia-laevifolia-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-laevifolia-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 54814
+    },
+    {
+      "url": "/plantas/magnolia-laevifolia-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/magnolia-laevifolia-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 38159
+    },
+    {
+      "url": "/plantas/phormium-cookianum-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/phormium-cookianum-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 142895
+    },
+    {
+      "url": "/plantas/phormium-cookianum-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/phormium-cookianum-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 157225
+    },
+    {
+      "url": "/plantas/phormium-cookianum-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/phormium-cookianum-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 144907
+    },
+    {
+      "url": "/plantas/phormium-cookianum-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/phormium-cookianum-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 171962
+    },
+    {
+      "url": "/plantas/podocarpus-macrophyllus-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/podocarpus-macrophyllus-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 409826
+    },
+    {
+      "url": "/plantas/podocarpus-macrophyllus-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/podocarpus-macrophyllus-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 228486
+    },
+    {
+      "url": "/plantas/podocarpus-macrophyllus-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/podocarpus-macrophyllus-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 328980
+    },
+    {
+      "url": "/plantas/podocarpus-macrophyllus-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/podocarpus-macrophyllus-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 108980
+    },
+    {
+      "url": "/plantas/podocarpus-macrophyllus-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/podocarpus-macrophyllus-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 23290
+    },
+    {
+      "url": "/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 116871
+    },
+    {
+      "url": "https://www.palmpedia.net/palmsforcal/images/thumb/6/64/Prestoea_acuminata_var_acuminata.JPG/337px-Prestoea_acuminata_var_acuminata.JPG",
+      "resuelta": "https://www.palmpedia.net/palmsforcal/images/thumb/6/64/Prestoea_acuminata_var_acuminata.JPG/337px-Prestoea_acuminata_var_acuminata.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6146
+    },
+    {
+      "url": "/plantas/prestoea-acuminata-var-acuminata-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/prestoea-acuminata-var-acuminata-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 38948
+    },
+    {
+      "url": "/plantas/pritchardia-hillebrandii-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/pritchardia-hillebrandii-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 125063
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2019_05/221367473_PritchardiahillebrandiiIPS1.jpg.d75db1d948d758ab191927e8d362dff4.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2019_05/221367473_PritchardiahillebrandiiIPS1.jpg.d75db1d948d758ab191927e8d362dff4.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6146
+    },
+    {
+      "url": "/plantas/pritchardia-hillebrandii-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/pritchardia-hillebrandii-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 303228
+    },
+    {
+      "url": "/plantas/pritchardia-hillebrandii-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/pritchardia-hillebrandii-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 94274
+    },
+    {
+      "url": "/plantas/pritchardia-hillebrandii-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/pritchardia-hillebrandii-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 165729
+    },
+    {
+      "url": "/plantas/ptychosperma-elegans-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ptychosperma-elegans-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 57122
+    },
+    {
+      "url": "/plantas/ptychosperma-elegans-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ptychosperma-elegans-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 55626
+    },
+    {
+      "url": "/plantas/ptychosperma-elegans-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ptychosperma-elegans-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 51314
+    },
+    {
+      "url": "/plantas/ptychosperma-elegans-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ptychosperma-elegans-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 29181
+    },
+    {
+      "url": "/plantas/ptychosperma-elegans-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/ptychosperma-elegans-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 178093
+    },
+    {
+      "url": "/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 42768
+    },
+    {
+      "url": "/plantas/rhopalostylis-baueri-var-cheesemanii-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/rhopalostylis-baueri-var-cheesemanii-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 80877
+    },
+    {
+      "url": "/plantas/rhopalostylis-baueri-var-cheesemanii-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/rhopalostylis-baueri-var-cheesemanii-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 11292
+    },
+    {
+      "url": "/plantas/rhopalostylis-baueri-var-cheesemanii-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/rhopalostylis-baueri-var-cheesemanii-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 39805
+    },
+    {
+      "url": "/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 187634
+    },
+    {
+      "url": "/lovable-uploads/9ec90b24-0543-43f9-8fbc-9e0550441101.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/9ec90b24-0543-43f9-8fbc-9e0550441101.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 137964
+    },
+    {
+      "url": "/lovable-uploads/e2d5dc14-7a7d-4068-9048-41c51c5b3e3e.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/e2d5dc14-7a7d-4068-9048-41c51c5b3e3e.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 130597
+    },
+    {
+      "url": "/lovable-uploads/8dd65cc2-e17d-4d6d-9bf1-f6930328f729.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/8dd65cc2-e17d-4d6d-9bf1-f6930328f729.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 167779
+    },
+    {
+      "url": "/lovable-uploads/9173c699-a4ce-47c6-915d-47ddd7101b34.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/9173c699-a4ce-47c6-915d-47ddd7101b34.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 322023
+    },
+    {
+      "url": "/lovable-uploads/0e644766-bd72-43c9-ba64-16a24ad9c928.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/0e644766-bd72-43c9-ba64-16a24ad9c928.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 156423
+    },
+    {
+      "url": "/plantas/sabal-causiarum-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/sabal-causiarum-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 282779
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2018_11/SCausiarum2018oct.jpg.bc6ca45cfdb0f0cac92d4808353ace90.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2018_11/SCausiarum2018oct.jpg.bc6ca45cfdb0f0cac92d4808353ace90.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6065
+    },
+    {
+      "url": "https://www.plantdelights.com/cdn/shop/files/Sabal-palmarum-Just-Cause.i-16952.s-67775.r-1_008bdf0e-0afb-4761-85ef-b0e26e644630_600x.jpg?v=1765556599",
+      "resuelta": "https://www.plantdelights.com/cdn/shop/files/Sabal-palmarum-Just-Cause.i-16952.s-67775.r-1_008bdf0e-0afb-4761-85ef-b0e26e644630_600x.jpg?v=1765556599",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 2770
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2023_10/IMG_9543.JPG.c48bfc59318457564b2b88f809254508.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2023_10/IMG_9543.JPG.c48bfc59318457564b2b88f809254508.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 99266
+    },
+    {
+      "url": "/lovable-uploads/1e90a912-b532-4f36-b161-098738e1c354.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/1e90a912-b532-4f36-b161-098738e1c354.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 148162
+    },
+    {
+      "url": "/lovable-uploads/ec0403a1-5f5f-43e3-8846-bf343401cf48.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/ec0403a1-5f5f-43e3-8846-bf343401cf48.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 780256
+    },
+    {
+      "url": "/lovable-uploads/5cce3c2f-5660-474e-89d8-0442d95afd2b.png",
+      "resuelta": "https://theremainder.pl/lovable-uploads/5cce3c2f-5660-474e-89d8-0442d95afd2b.png",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 102566
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2015_10/Sabal_miamiensis_01_7-10-15.JPG.1f3351ac398262368f3d0a183cdc9dc5.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2015_10/Sabal_miamiensis_01_7-10-15.JPG.1f3351ac398262368f3d0a183cdc9dc5.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6116
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664c4f83c733_Sabalmiamiensis026-16-15.JPG.42b11b12f0561b8527ccd08c070f2122.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664c4f83c733_Sabalmiamiensis026-16-15.JPG.42b11b12f0561b8527ccd08c070f2122.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6149
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2015_10/IMG_0167.JPG.a2203519c8c7c9c8594681b12e3ae507.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2015_10/IMG_0167.JPG.a2203519c8c7c9c8594681b12e3ae507.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2019_10/1256291832_Sabalmiamiensis0110-28-19.JPG.4bf0212d720bf86b39300381c20f91da.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2019_10/1256291832_Sabalmiamiensis0110-28-19.JPG.4bf0212d720bf86b39300381c20f91da.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6143
+    },
+    {
+      "url": "/plantas/sabal-palmetto-lisa-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/sabal-palmetto-lisa-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 260066
+    },
+    {
+      "url": "https://palmpedia.net/wiki/images/thumb/c/c1/56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG/407px-56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG",
+      "resuelta": "https://palmpedia.net/wiki/images/thumb/c/c1/56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG/407px-56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6454
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2020_12/1870204520_SabalpalmettoLisa0104-30-19.JPG.d7a67d40b821f67701a232f55efff923.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2020_12/1870204520_SabalpalmettoLisa0104-30-19.JPG.d7a67d40b821f67701a232f55efff923.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6149
+    },
+    {
+      "url": "/plantas/sabal-palmetto-lisa-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/sabal-palmetto-lisa-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 61206
+    },
+    {
+      "url": "/plantas/sabal-palmetto-lisa-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/sabal-palmetto-lisa-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 65833
+    },
+    {
+      "url": "/plantas/syagrus-romanzoffiana-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/syagrus-romanzoffiana-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 298798
+    },
+    {
+      "url": "/plantas/syagrus-romanzoffiana-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/syagrus-romanzoffiana-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 260275
+    },
+    {
+      "url": "/plantas/syagrus-romanzoffiana-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/syagrus-romanzoffiana-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 72901
+    },
+    {
+      "url": "/plantas/syagrus-romanzoffiana-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/syagrus-romanzoffiana-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 272573
+    },
+    {
+      "url": "/plantas/trachycarpus-nanus-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-nanus-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 182189
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2024_09/IMG_5744.jpeg.273fa75234920fff9cb6a0e06834cb35.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2024_09/IMG_5744.jpeg.273fa75234920fff9cb6a0e06834cb35.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6044
+    },
+    {
+      "url": "/plantas/trachycarpus-nanus-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-nanus-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 371839
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2017_08/20170830_181116.jpg.45f88efda4f3e1bab5ff571b7b5bd89d.jpg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2017_08/20170830_181116.jpg.45f88efda4f3e1bab5ff571b7b5bd89d.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6059
+    },
+    {
+      "url": "/plantas/trachycarpus-nanus-5.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-nanus-5.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 52760
+    },
+    {
+      "url": "/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 79578
+    },
+    {
+      "url": "/plantas/trachycarpus-princeps-stone-gate-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-princeps-stone-gate-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 324585
+    },
+    {
+      "url": "/plantas/trachycarpus-princeps-stone-gate-3.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-princeps-stone-gate-3.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 50948
+    },
+    {
+      "url": "/plantas/trachycarpus-princeps-stone-gate-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-princeps-stone-gate-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 68969
+    },
+    {
+      "url": "/plantas/trachycarpus-sp-himgarda-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-sp-himgarda-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 131627
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899208685.jpeg.2060616cba49616e5580fb0b12a75e78.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899208685.jpeg.2060616cba49616e5580fb0b12a75e78.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6083
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899214056.jpeg.ec9f0e4a4ec05d646391ea0b64d44c03.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899214056.jpeg.ec9f0e4a4ec05d646391ea0b64d44c03.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6083
+    },
+    {
+      "url": "/plantas/trachycarpus-sp-himgarda-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/trachycarpus-sp-himgarda-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 197870
+    },
+    {
+      "url": "/plantas/vitis-cognitae-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/vitis-cognitae-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 112809
+    },
+    {
+      "url": "/plantas/vitis-cognitae-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/vitis-cognitae-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 50763
+    },
+    {
+      "url": "https://www.guiaverde.com/files/plant/14161057.jpg",
+      "resuelta": "https://www.guiaverde.com/files/plant/14161057.jpg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 4546
+    },
+    {
+      "url": "/plantas/vitis-cognitae-4.jpg",
+      "resuelta": "https://theremainder.pl/plantas/vitis-cognitae-4.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 265195
+    },
+    {
+      "url": "/plantas/wallichia-disticha-1.jpg",
+      "resuelta": "https://theremainder.pl/plantas/wallichia-disticha-1.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 124502
+    },
+    {
+      "url": "/plantas/wallichia-disticha-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/wallichia-disticha-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 143424
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664cae09e91b_Walichiadisticha008.JPG.c7dfa28998cdf45bb460bb932a1c8a72.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664cae09e91b_Walichiadisticha008.JPG.c7dfa28998cdf45bb460bb932a1c8a72.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6134
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/image.jpeg.e7a8778966cbd826650a8aacce7c725e.jpeg",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2015_12/image.jpeg.e7a8778966cbd826650a8aacce7c725e.jpeg",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6013
+    },
+    {
+      "url": "/plantas/zamia-sp-jamaican-giant-2.jpg",
+      "resuelta": "https://theremainder.pl/plantas/zamia-sp-jamaican-giant-2.jpg",
+      "externa": false,
+      "veredicto": "ok",
+      "motivo": null,
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 286798
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0059.JPG.db6f8444f1c59c69c6bdbb6067e6c202.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0059.JPG.db6f8444f1c59c69c6bdbb6067e6c202.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0060.JPG.50e5892437c5e5335a706eb7c5af15ae.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0060.JPG.50e5892437c5e5335a706eb7c5af15ae.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    },
+    {
+      "url": "https://www.palmtalk.org/forum/uploads/monthly_2017_01/IMG_0565.JPG.68acf31df16a77edc1d5918f2c6b881b.JPG",
+      "resuelta": "https://www.palmtalk.org/forum/uploads/monthly_2017_01/IMG_0565.JPG.68acf31df16a77edc1d5918f2c6b881b.JPG",
+      "externa": true,
+      "veredicto": "rota",
+      "motivo": "HTTP 403",
+      "status": 403,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6016
+    }
+  ],
+  "plantas": [
+    {
+      "slug": "araucaria-angustifolia",
+      "activa": true,
+      "primary": "/plantas/araucaria-angustifolia-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG/2560px-Itaimbezinho_-_Parque_Nacional_Aparados_da_Serra_33.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/araucaria-angustifolia-1.jpg",
+        "/plantas/araucaria-angustifolia-2.jpg",
+        "/plantas/araucaria-angustifolia-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/araucaria-angustifolia-1.jpg",
+        "/plantas/araucaria-angustifolia-2.jpg",
+        "/plantas/araucaria-angustifolia-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/araucaria-angustifolia-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "archontophoenix-cunninghamiana",
+      "activa": true,
+      "primary": "/plantas/archontophoenix-cunninghamiana-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/archontophoenix-cunninghamiana-1.jpg",
+        "/plantas/archontophoenix-cunninghamiana-2.jpg",
+        "/plantas/archontophoenix-cunninghamiana-3.jpg",
+        "/plantas/archontophoenix-cunninghamiana-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/archontophoenix-cunninghamiana-1.jpg",
+        "/plantas/archontophoenix-cunninghamiana-2.jpg",
+        "/plantas/archontophoenix-cunninghamiana-3.jpg",
+        "/plantas/archontophoenix-cunninghamiana-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/archontophoenix-cunninghamiana-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "bentinckia-condapanna",
+      "activa": true,
+      "primary": "/plantas/bentinckia-condapanna-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2016_09/P1030440.jpg.4aebd10403fc1c9ac0e3599fb3567c1c.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/bentinckia-condapanna-1.jpg",
+        "/plantas/bentinckia-condapanna-3.jpg",
+        "/plantas/bentinckia-condapanna-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/bentinckia-condapanna-1.jpg",
+        "/plantas/bentinckia-condapanna-3.jpg",
+        "/plantas/bentinckia-condapanna-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/bentinckia-condapanna-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "burretiokentia-hapala",
+      "activa": true,
+      "primary": "/plantas/burretiokentia-hapala-2.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2019_01/65DD3B39-C231-46BA-AA56-90492CE4C2F2.jpeg.652a0cbf61114f5728e070d707eeaf91.jpeg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/burretiokentia-hapala-2.jpg",
+        "/plantas/burretiokentia-hapala-3.jpg",
+        "/plantas/burretiokentia-hapala-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/burretiokentia-hapala-2.jpg",
+        "/plantas/burretiokentia-hapala-3.jpg",
+        "/plantas/burretiokentia-hapala-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/burretiokentia-hapala-2.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "butia-yatay",
+      "activa": true,
+      "primary": "/plantas/butia-yatay-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://bananalicious.pl/environment/cache/images/0_0_productGfx_2158/ButiaYatay01.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/butia-yatay-1.jpg",
+        "/plantas/butia-yatay-3.jpg",
+        "/plantas/butia-yatay-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/butia-yatay-1.jpg",
+        "/plantas/butia-yatay-3.jpg",
+        "/plantas/butia-yatay-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/butia-yatay-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "caryota-mitis",
+      "activa": true,
+      "primary": "/plantas/caryota-mitis-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/caryota-mitis-1.jpg",
+        "/plantas/caryota-mitis-2.jpg",
+        "/plantas/caryota-mitis-3.jpg",
+        "/plantas/caryota-mitis-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/caryota-mitis-1.jpg",
+        "/plantas/caryota-mitis-2.jpg",
+        "/plantas/caryota-mitis-3.jpg",
+        "/plantas/caryota-mitis-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/caryota-mitis-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "ceratozamia-hildae",
+      "activa": true,
+      "primary": "/plantas/ceratozamia-hildae-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/ceratozamia-hildae-1.jpg",
+        "/plantas/ceratozamia-hildae-2.jpg",
+        "/plantas/ceratozamia-hildae-3.jpg",
+        "/plantas/ceratozamia-hildae-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/ceratozamia-hildae-1.jpg",
+        "/plantas/ceratozamia-hildae-2.jpg",
+        "/plantas/ceratozamia-hildae-3.jpg",
+        "/plantas/ceratozamia-hildae-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/ceratozamia-hildae-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "chamaedorea-elegans-negrita",
+      "activa": true,
+      "primary": "/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+      "primaryRota": false,
+      "totalImages": 8,
+      "total": 8,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2026_01/IMG_8313.thumb.jpeg.4629688e7cdf16edacb55b28fb3a81fd.jpeg",
+        "https://www.palmtalk.org/forum/uploads/monthly_2017_07/5967efec4cd88_Chamaedoreaelegansfront01.jpg.c36ef348a2315a9579168fc6c7f0fe36.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+        "/lovable-uploads/b04dba5e-73cf-4818-8829-a26db8d884c2.png",
+        "/lovable-uploads/7276866f-a573-4959-99df-ecc5c91546f9.png",
+        "/lovable-uploads/3576febc-43a5-46d0-a625-0c5e00fa5a62.png",
+        "/plantas/chamaedorea-elegans-negrita-1.jpg",
+        "/plantas/chamaedorea-elegans-negrita-2.jpg"
+      ],
+      "buenas": [
+        "/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+        "/lovable-uploads/b04dba5e-73cf-4818-8829-a26db8d884c2.png",
+        "/lovable-uploads/7276866f-a573-4959-99df-ecc5c91546f9.png",
+        "/lovable-uploads/3576febc-43a5-46d0-a625-0c5e00fa5a62.png",
+        "/plantas/chamaedorea-elegans-negrita-1.jpg",
+        "/plantas/chamaedorea-elegans-negrita-2.jpg"
+      ],
+      "nuevaPortada": "/lovable-uploads/be0531d2-cf9b-4f2c-8ec7-e758b8dbfd69.png",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "chamaedorea-microspadix",
+      "activa": true,
+      "primary": "/plantas/chamaedorea-microspadix-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2022_05/20220505_150340.jpg.8ac258d6af15c66ca6da44ecd87f5738.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/chamaedorea-microspadix-1.jpg",
+        "/plantas/chamaedorea-microspadix-2.jpg",
+        "/plantas/chamaedorea-microspadix-4.jpg",
+        "/plantas/chamaedorea-microspadix-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/chamaedorea-microspadix-1.jpg",
+        "/plantas/chamaedorea-microspadix-2.jpg",
+        "/plantas/chamaedorea-microspadix-4.jpg",
+        "/plantas/chamaedorea-microspadix-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/chamaedorea-microspadix-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "chamaedorea-radicalis",
+      "activa": true,
+      "primary": "/plantas/chamaedorea-radicalis-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/chamaedorea-radicalis-1.jpg",
+        "/plantas/chamaedorea-radicalis-2.jpg",
+        "/plantas/chamaedorea-radicalis-3.jpg",
+        "/plantas/chamaedorea-radicalis-4.jpg",
+        "/plantas/chamaedorea-radicalis-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/chamaedorea-radicalis-1.jpg",
+        "/plantas/chamaedorea-radicalis-2.jpg",
+        "/plantas/chamaedorea-radicalis-3.jpg",
+        "/plantas/chamaedorea-radicalis-4.jpg",
+        "/plantas/chamaedorea-radicalis-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/chamaedorea-radicalis-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "chamaedorea-tepejilote",
+      "activa": true,
+      "primary": "/plantas/chamaedorea-tepejilote-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/chamaedorea-tepejilote-1.jpg",
+        "/plantas/chamaedorea-tepejilote-2.jpg",
+        "/plantas/chamaedorea-tepejilote-3.jpg",
+        "/plantas/chamaedorea-tepejilote-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/chamaedorea-tepejilote-1.jpg",
+        "/plantas/chamaedorea-tepejilote-2.jpg",
+        "/plantas/chamaedorea-tepejilote-3.jpg",
+        "/plantas/chamaedorea-tepejilote-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/chamaedorea-tepejilote-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "chambeyronia-lepidota-mid-elevation",
+      "activa": true,
+      "primary": "/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmpedia.net/wiki/images/thumb/b/b8/P1010800.JPG/337px-P1010800.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+        "/plantas/chambeyronia-lepidota-mid-elevation-2.jpg",
+        "/plantas/chambeyronia-lepidota-mid-elevation-3.jpg"
+      ],
+      "buenas": [
+        "/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+        "/plantas/chambeyronia-lepidota-mid-elevation-2.jpg",
+        "/plantas/chambeyronia-lepidota-mid-elevation-3.jpg"
+      ],
+      "nuevaPortada": "/plantas/chambeyronia-lepidota-mid-elevation-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "cyphophoenix-nucele",
+      "activa": true,
+      "primary": "/plantas/cyphophoenix-nucele-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2017_03/IMG_0304.thumb.JPG.8fba78bdfced50293eabb73daf5f72b9.JPG",
+        "https://www.palmpedia.net/palmsforcal/images/thumb/7/78/Cyphophoenix_nucele_crownshaft_Ha.JPG/337px-Cyphophoenix_nucele_crownshaft_Ha.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/cyphophoenix-nucele-1.jpg",
+        "/plantas/cyphophoenix-nucele-4.jpg",
+        "/plantas/cyphophoenix-nucele-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/cyphophoenix-nucele-1.jpg",
+        "/plantas/cyphophoenix-nucele-4.jpg",
+        "/plantas/cyphophoenix-nucele-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/cyphophoenix-nucele-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "dictyocaryum-lamarckianum",
+      "activa": true,
+      "primary": "/plantas/dictyocaryum-lamarckianum-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2016_10/IMG_3182.jpg.c71071a76833d0213753f66251c5c003.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/dictyocaryum-lamarckianum-1.jpg",
+        "/plantas/dictyocaryum-lamarckianum-2.jpg",
+        "/plantas/dictyocaryum-lamarckianum-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/dictyocaryum-lamarckianum-1.jpg",
+        "/plantas/dictyocaryum-lamarckianum-2.jpg",
+        "/plantas/dictyocaryum-lamarckianum-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/dictyocaryum-lamarckianum-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "dracaena-draco-madeira",
+      "activa": true,
+      "primary": "/plantas/dracaena-draco-madeira-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/dracaena-draco-madeira-1.jpg",
+        "/plantas/dracaena-draco-madeira-2.jpg",
+        "/plantas/dracaena-draco-madeira-3.jpg",
+        "/plantas/dracaena-draco-madeira-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/dracaena-draco-madeira-1.jpg",
+        "/plantas/dracaena-draco-madeira-2.jpg",
+        "/plantas/dracaena-draco-madeira-3.jpg",
+        "/plantas/dracaena-draco-madeira-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/dracaena-draco-madeira-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "euphorbia-francoisii",
+      "activa": true,
+      "primary": "/plantas/euphorbia-francoisii-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/euphorbia-francoisii-1.jpg",
+        "/plantas/euphorbia-francoisii-2.jpg",
+        "/plantas/euphorbia-francoisii-3.jpg",
+        "/plantas/euphorbia-francoisii-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/euphorbia-francoisii-1.jpg",
+        "/plantas/euphorbia-francoisii-2.jpg",
+        "/plantas/euphorbia-francoisii-3.jpg",
+        "/plantas/euphorbia-francoisii-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/euphorbia-francoisii-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "geonoma-undata",
+      "activa": true,
+      "primary": "/plantas/geonoma-undata-1.jpg",
+      "primaryRota": false,
+      "totalImages": 18,
+      "total": 18,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/geonoma-undata-1.jpg",
+        "/plantas/geonoma-undata-2.jpg",
+        "/plantas/geonoma-undata-3.jpg",
+        "/plantas/geonoma-undata-4.jpg",
+        "/plantas/geonoma-undata-5.jpg",
+        "/plantas/geonoma-undata-6.jpg",
+        "/plantas/geonoma-undata-7.jpg",
+        "/plantas/geonoma-undata-8.jpg",
+        "/plantas/geonoma-undata-9.jpg",
+        "/plantas/geonoma-undata-10.jpg",
+        "/plantas/geonoma-undata-11.jpg",
+        "/plantas/geonoma-undata-12.jpg",
+        "/plantas/geonoma-undata-13.jpg",
+        "/plantas/geonoma-undata-1.jpg",
+        "/plantas/geonoma-undata-2.jpg",
+        "/plantas/geonoma-undata-3.jpg",
+        "/plantas/geonoma-undata-4.jpg",
+        "/plantas/geonoma-undata-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/geonoma-undata-1.jpg",
+        "/plantas/geonoma-undata-2.jpg",
+        "/plantas/geonoma-undata-3.jpg",
+        "/plantas/geonoma-undata-4.jpg",
+        "/plantas/geonoma-undata-5.jpg",
+        "/plantas/geonoma-undata-6.jpg",
+        "/plantas/geonoma-undata-7.jpg",
+        "/plantas/geonoma-undata-8.jpg",
+        "/plantas/geonoma-undata-9.jpg",
+        "/plantas/geonoma-undata-10.jpg",
+        "/plantas/geonoma-undata-11.jpg",
+        "/plantas/geonoma-undata-12.jpg",
+        "/plantas/geonoma-undata-13.jpg"
+      ],
+      "nuevaPortada": "/plantas/geonoma-undata-1.jpg",
+      "duplicadas": 5,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "heptapleurum-calyptratum",
+      "activa": true,
+      "primary": null,
+      "primaryRota": false,
+      "totalImages": 0,
+      "total": 0,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [],
+      "buenas": [],
+      "nuevaPortada": null,
+      "duplicadas": 0,
+      "quedaSinFoto": true
+    },
+    {
+      "slug": "ixora-margaretae",
+      "activa": true,
+      "primary": "/plantas/ixora-margaretae-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/ixora-margaretae-1.jpg",
+        "/plantas/ixora-margaretae-2.jpg",
+        "/plantas/ixora-margaretae-3.jpg",
+        "/plantas/ixora-margaretae-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/ixora-margaretae-1.jpg",
+        "/plantas/ixora-margaretae-2.jpg",
+        "/plantas/ixora-margaretae-3.jpg",
+        "/plantas/ixora-margaretae-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/ixora-margaretae-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "livistona-decora",
+      "activa": true,
+      "primary": "/plantas/livistona-decora-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://cdn-ikpmiob.nitrocdn.com/RvvBoOylnRxQzWxXRKmvmlmchysxbOTV/assets/images/optimized/rev-7114f0c/palmseedlings.com/wp-content/uploads/2024/04/Livistona-Decora-4.webp"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/livistona-decora-1.jpg",
+        "/plantas/livistona-decora-2.jpg",
+        "/plantas/livistona-decora-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/livistona-decora-1.jpg",
+        "/plantas/livistona-decora-2.jpg",
+        "/plantas/livistona-decora-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/livistona-decora-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "loxococcus-rupicola",
+      "activa": true,
+      "primary": "/plantas/loxococcus-rupicola-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/loxococcus-rupicola-1.jpg",
+        "/plantas/loxococcus-rupicola-2.jpg",
+        "/plantas/loxococcus-rupicola-3.jpg",
+        "/plantas/loxococcus-rupicola-4.jpg",
+        "/plantas/loxococcus-rupicola-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/loxococcus-rupicola-1.jpg",
+        "/plantas/loxococcus-rupicola-2.jpg",
+        "/plantas/loxococcus-rupicola-3.jpg",
+        "/plantas/loxococcus-rupicola-4.jpg",
+        "/plantas/loxococcus-rupicola-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/loxococcus-rupicola-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "magnolia-campbellii",
+      "activa": true,
+      "primary": "/plantas/magnolia-campbellii-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/magnolia-campbellii-1.jpg",
+        "/plantas/magnolia-campbellii-2.jpg",
+        "/plantas/magnolia-campbellii-3.jpg",
+        "/plantas/magnolia-campbellii-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/magnolia-campbellii-1.jpg",
+        "/plantas/magnolia-campbellii-2.jpg",
+        "/plantas/magnolia-campbellii-3.jpg",
+        "/plantas/magnolia-campbellii-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/magnolia-campbellii-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "magnolia-grandiflora",
+      "activa": true,
+      "primary": "/plantas/magnolia-grandiflora-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/magnolia-grandiflora-1.jpg",
+        "/plantas/magnolia-grandiflora-2.jpg",
+        "/plantas/magnolia-grandiflora-3.jpg",
+        "/plantas/magnolia-grandiflora-4.jpg",
+        "/plantas/magnolia-grandiflora-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/magnolia-grandiflora-1.jpg",
+        "/plantas/magnolia-grandiflora-2.jpg",
+        "/plantas/magnolia-grandiflora-3.jpg",
+        "/plantas/magnolia-grandiflora-4.jpg",
+        "/plantas/magnolia-grandiflora-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/magnolia-grandiflora-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "magnolia-laevifolia",
+      "activa": true,
+      "primary": "/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+      "primaryRota": false,
+      "totalImages": 9,
+      "total": 9,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+        "/lovable-uploads/9b38e27d-78c3-4b53-a08a-b3441009766c.png",
+        "/lovable-uploads/572c0131-eb0d-4fcf-9b74-8f1e4100f427.png",
+        "/lovable-uploads/1e817628-12d6-4836-9977-07c3012a0df1.png",
+        "/plantas/magnolia-laevifolia-1.jpg",
+        "/plantas/magnolia-laevifolia-2.jpg",
+        "/plantas/magnolia-laevifolia-3.jpg",
+        "/plantas/magnolia-laevifolia-4.jpg",
+        "/plantas/magnolia-laevifolia-5.jpg"
+      ],
+      "buenas": [
+        "/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+        "/lovable-uploads/9b38e27d-78c3-4b53-a08a-b3441009766c.png",
+        "/lovable-uploads/572c0131-eb0d-4fcf-9b74-8f1e4100f427.png",
+        "/lovable-uploads/1e817628-12d6-4836-9977-07c3012a0df1.png",
+        "/plantas/magnolia-laevifolia-1.jpg",
+        "/plantas/magnolia-laevifolia-2.jpg",
+        "/plantas/magnolia-laevifolia-3.jpg",
+        "/plantas/magnolia-laevifolia-4.jpg",
+        "/plantas/magnolia-laevifolia-5.jpg"
+      ],
+      "nuevaPortada": "/lovable-uploads/a04b7d73-9b68-4e31-9174-3d181aad491c.png",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "phoenix-canariensis",
+      "activa": true,
+      "primary": null,
+      "primaryRota": false,
+      "totalImages": 0,
+      "total": 0,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [],
+      "buenas": [],
+      "nuevaPortada": null,
+      "duplicadas": 0,
+      "quedaSinFoto": true
+    },
+    {
+      "slug": "phoenix-dactylifera-medjool",
+      "activa": true,
+      "primary": null,
+      "primaryRota": false,
+      "totalImages": 0,
+      "total": 0,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [],
+      "buenas": [],
+      "nuevaPortada": null,
+      "duplicadas": 0,
+      "quedaSinFoto": true
+    },
+    {
+      "slug": "phormium-cookianum",
+      "activa": true,
+      "primary": "/plantas/phormium-cookianum-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/phormium-cookianum-1.jpg",
+        "/plantas/phormium-cookianum-2.jpg",
+        "/plantas/phormium-cookianum-3.jpg",
+        "/plantas/phormium-cookianum-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/phormium-cookianum-1.jpg",
+        "/plantas/phormium-cookianum-2.jpg",
+        "/plantas/phormium-cookianum-3.jpg",
+        "/plantas/phormium-cookianum-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/phormium-cookianum-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "podocarpus-macrophyllus",
+      "activa": true,
+      "primary": "/plantas/podocarpus-macrophyllus-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/podocarpus-macrophyllus-1.jpg",
+        "/plantas/podocarpus-macrophyllus-2.jpg",
+        "/plantas/podocarpus-macrophyllus-3.jpg",
+        "/plantas/podocarpus-macrophyllus-4.jpg",
+        "/plantas/podocarpus-macrophyllus-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/podocarpus-macrophyllus-1.jpg",
+        "/plantas/podocarpus-macrophyllus-2.jpg",
+        "/plantas/podocarpus-macrophyllus-3.jpg",
+        "/plantas/podocarpus-macrophyllus-4.jpg",
+        "/plantas/podocarpus-macrophyllus-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/podocarpus-macrophyllus-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "prestoea-acuminata-var-acuminata",
+      "activa": true,
+      "primary": "/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+      "primaryRota": false,
+      "totalImages": 3,
+      "total": 3,
+      "rotas": [
+        "https://www.palmpedia.net/palmsforcal/images/thumb/6/64/Prestoea_acuminata_var_acuminata.JPG/337px-Prestoea_acuminata_var_acuminata.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+        "/plantas/prestoea-acuminata-var-acuminata-3.jpg"
+      ],
+      "buenas": [
+        "/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+        "/plantas/prestoea-acuminata-var-acuminata-3.jpg"
+      ],
+      "nuevaPortada": "/plantas/prestoea-acuminata-var-acuminata-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "pritchardia-hillebrandii",
+      "activa": true,
+      "primary": "/plantas/pritchardia-hillebrandii-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2019_05/221367473_PritchardiahillebrandiiIPS1.jpg.d75db1d948d758ab191927e8d362dff4.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/pritchardia-hillebrandii-1.jpg",
+        "/plantas/pritchardia-hillebrandii-3.jpg",
+        "/plantas/pritchardia-hillebrandii-4.jpg",
+        "/plantas/pritchardia-hillebrandii-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/pritchardia-hillebrandii-1.jpg",
+        "/plantas/pritchardia-hillebrandii-3.jpg",
+        "/plantas/pritchardia-hillebrandii-4.jpg",
+        "/plantas/pritchardia-hillebrandii-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/pritchardia-hillebrandii-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "ptychosperma-elegans",
+      "activa": true,
+      "primary": "/plantas/ptychosperma-elegans-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/ptychosperma-elegans-1.jpg",
+        "/plantas/ptychosperma-elegans-2.jpg",
+        "/plantas/ptychosperma-elegans-3.jpg",
+        "/plantas/ptychosperma-elegans-4.jpg",
+        "/plantas/ptychosperma-elegans-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/ptychosperma-elegans-1.jpg",
+        "/plantas/ptychosperma-elegans-2.jpg",
+        "/plantas/ptychosperma-elegans-3.jpg",
+        "/plantas/ptychosperma-elegans-4.jpg",
+        "/plantas/ptychosperma-elegans-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/ptychosperma-elegans-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "quercus-sp",
+      "activa": true,
+      "primary": null,
+      "primaryRota": false,
+      "totalImages": 0,
+      "total": 0,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [],
+      "buenas": [],
+      "nuevaPortada": null,
+      "duplicadas": 0,
+      "quedaSinFoto": true
+    },
+    {
+      "slug": "rhopalostylis-baueri-var-cheesemanii",
+      "activa": true,
+      "primary": "/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-2.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-3.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-2.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-3.jpg",
+        "/plantas/rhopalostylis-baueri-var-cheesemanii-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/rhopalostylis-baueri-var-cheesemanii-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "rhopalostylis-sapida-var-oceana",
+      "activa": true,
+      "primary": "/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+      "primaryRota": false,
+      "totalImages": 6,
+      "total": 6,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+        "/lovable-uploads/9ec90b24-0543-43f9-8fbc-9e0550441101.png",
+        "/lovable-uploads/e2d5dc14-7a7d-4068-9048-41c51c5b3e3e.png",
+        "/lovable-uploads/8dd65cc2-e17d-4d6d-9bf1-f6930328f729.png",
+        "/lovable-uploads/9173c699-a4ce-47c6-915d-47ddd7101b34.png",
+        "/lovable-uploads/0e644766-bd72-43c9-ba64-16a24ad9c928.png"
+      ],
+      "buenas": [
+        "/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+        "/lovable-uploads/9ec90b24-0543-43f9-8fbc-9e0550441101.png",
+        "/lovable-uploads/e2d5dc14-7a7d-4068-9048-41c51c5b3e3e.png",
+        "/lovable-uploads/8dd65cc2-e17d-4d6d-9bf1-f6930328f729.png",
+        "/lovable-uploads/9173c699-a4ce-47c6-915d-47ddd7101b34.png",
+        "/lovable-uploads/0e644766-bd72-43c9-ba64-16a24ad9c928.png"
+      ],
+      "nuevaPortada": "/lovable-uploads/06e39b13-24ac-425d-aaba-e54afa8e9a13.png",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "sabal-causiarum",
+      "activa": true,
+      "primary": "/plantas/sabal-causiarum-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2018_11/SCausiarum2018oct.jpg.bc6ca45cfdb0f0cac92d4808353ace90.jpg",
+        "https://www.plantdelights.com/cdn/shop/files/Sabal-palmarum-Just-Cause.i-16952.s-67775.r-1_008bdf0e-0afb-4761-85ef-b0e26e644630_600x.jpg?v=1765556599",
+        "https://www.palmtalk.org/forum/uploads/monthly_2023_10/IMG_9543.JPG.c48bfc59318457564b2b88f809254508.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/sabal-causiarum-1.jpg"
+      ],
+      "buenas": [
+        "/plantas/sabal-causiarum-1.jpg"
+      ],
+      "nuevaPortada": "/plantas/sabal-causiarum-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "sabal-miamiensis",
+      "activa": true,
+      "primary": "/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+      "primaryRota": false,
+      "totalImages": 8,
+      "total": 8,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2015_10/Sabal_miamiensis_01_7-10-15.JPG.1f3351ac398262368f3d0a183cdc9dc5.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664c4f83c733_Sabalmiamiensis026-16-15.JPG.42b11b12f0561b8527ccd08c070f2122.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2015_10/IMG_0167.JPG.a2203519c8c7c9c8594681b12e3ae507.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2019_10/1256291832_Sabalmiamiensis0110-28-19.JPG.4bf0212d720bf86b39300381c20f91da.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+        "/lovable-uploads/1e90a912-b532-4f36-b161-098738e1c354.png",
+        "/lovable-uploads/ec0403a1-5f5f-43e3-8846-bf343401cf48.png",
+        "/lovable-uploads/5cce3c2f-5660-474e-89d8-0442d95afd2b.png"
+      ],
+      "buenas": [
+        "/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+        "/lovable-uploads/1e90a912-b532-4f36-b161-098738e1c354.png",
+        "/lovable-uploads/ec0403a1-5f5f-43e3-8846-bf343401cf48.png",
+        "/lovable-uploads/5cce3c2f-5660-474e-89d8-0442d95afd2b.png"
+      ],
+      "nuevaPortada": "/lovable-uploads/83cb91af-99bc-45b2-813b-ff789c073d75.png",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "sabal-palmetto-lisa",
+      "activa": true,
+      "primary": "/plantas/sabal-palmetto-lisa-3.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [
+        "https://palmpedia.net/wiki/images/thumb/c/c1/56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG/407px-56660fb815adc_SabalLisa0212-7-15.JPG.5f16cd602203ac4eaca8774e9a042839.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2020_12/1870204520_SabalpalmettoLisa0104-30-19.JPG.d7a67d40b821f67701a232f55efff923.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/sabal-palmetto-lisa-3.jpg",
+        "/plantas/sabal-palmetto-lisa-4.jpg",
+        "/plantas/sabal-palmetto-lisa-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/sabal-palmetto-lisa-3.jpg",
+        "/plantas/sabal-palmetto-lisa-4.jpg",
+        "/plantas/sabal-palmetto-lisa-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/sabal-palmetto-lisa-3.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "syagrus-cearensis",
+      "activa": true,
+      "primary": null,
+      "primaryRota": false,
+      "totalImages": 0,
+      "total": 0,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [],
+      "buenas": [],
+      "nuevaPortada": null,
+      "duplicadas": 0,
+      "quedaSinFoto": true
+    },
+    {
+      "slug": "syagrus-romanzoffiana",
+      "activa": true,
+      "primary": "/plantas/syagrus-romanzoffiana-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/syagrus-romanzoffiana-1.jpg",
+        "/plantas/syagrus-romanzoffiana-2.jpg",
+        "/plantas/syagrus-romanzoffiana-3.jpg",
+        "/plantas/syagrus-romanzoffiana-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/syagrus-romanzoffiana-1.jpg",
+        "/plantas/syagrus-romanzoffiana-2.jpg",
+        "/plantas/syagrus-romanzoffiana-3.jpg",
+        "/plantas/syagrus-romanzoffiana-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/syagrus-romanzoffiana-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "trachycarpus-nanus",
+      "activa": true,
+      "primary": "/plantas/trachycarpus-nanus-1.jpg",
+      "primaryRota": false,
+      "totalImages": 5,
+      "total": 5,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2024_09/IMG_5744.jpeg.273fa75234920fff9cb6a0e06834cb35.jpeg",
+        "https://www.palmtalk.org/forum/uploads/monthly_2017_08/20170830_181116.jpg.45f88efda4f3e1bab5ff571b7b5bd89d.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/trachycarpus-nanus-1.jpg",
+        "/plantas/trachycarpus-nanus-3.jpg",
+        "/plantas/trachycarpus-nanus-5.jpg"
+      ],
+      "buenas": [
+        "/plantas/trachycarpus-nanus-1.jpg",
+        "/plantas/trachycarpus-nanus-3.jpg",
+        "/plantas/trachycarpus-nanus-5.jpg"
+      ],
+      "nuevaPortada": "/plantas/trachycarpus-nanus-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "trachycarpus-princeps-stone-gate",
+      "activa": true,
+      "primary": "/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-2.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-3.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-2.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-3.jpg",
+        "/plantas/trachycarpus-princeps-stone-gate-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/trachycarpus-princeps-stone-gate-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "trachycarpus-sp-himgarda",
+      "activa": true,
+      "primary": "/plantas/trachycarpus-sp-himgarda-2.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899208685.jpeg.2060616cba49616e5580fb0b12a75e78.jpeg",
+        "https://www.palmtalk.org/forum/uploads/monthly_2025_02/mmexport1738899214056.jpeg.ec9f0e4a4ec05d646391ea0b64d44c03.jpeg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/trachycarpus-sp-himgarda-2.jpg",
+        "/plantas/trachycarpus-sp-himgarda-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/trachycarpus-sp-himgarda-2.jpg",
+        "/plantas/trachycarpus-sp-himgarda-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/trachycarpus-sp-himgarda-2.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "vitis-cognitae",
+      "activa": true,
+      "primary": "/plantas/vitis-cognitae-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.guiaverde.com/files/plant/14161057.jpg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/vitis-cognitae-1.jpg",
+        "/plantas/vitis-cognitae-2.jpg",
+        "/plantas/vitis-cognitae-4.jpg"
+      ],
+      "buenas": [
+        "/plantas/vitis-cognitae-1.jpg",
+        "/plantas/vitis-cognitae-2.jpg",
+        "/plantas/vitis-cognitae-4.jpg"
+      ],
+      "nuevaPortada": "/plantas/vitis-cognitae-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "wallichia-disticha",
+      "activa": true,
+      "primary": "/plantas/wallichia-disticha-1.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2015_12/5664cae09e91b_Walichiadisticha008.JPG.c7dfa28998cdf45bb460bb932a1c8a72.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2015_12/image.jpeg.e7a8778966cbd826650a8aacce7c725e.jpeg"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/wallichia-disticha-1.jpg",
+        "/plantas/wallichia-disticha-2.jpg"
+      ],
+      "buenas": [
+        "/plantas/wallichia-disticha-1.jpg",
+        "/plantas/wallichia-disticha-2.jpg"
+      ],
+      "nuevaPortada": "/plantas/wallichia-disticha-1.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    },
+    {
+      "slug": "zamia-sp-jamaican-giant",
+      "activa": true,
+      "primary": "/plantas/zamia-sp-jamaican-giant-2.jpg",
+      "primaryRota": false,
+      "totalImages": 4,
+      "total": 4,
+      "rotas": [
+        "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0059.JPG.db6f8444f1c59c69c6bdbb6067e6c202.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2016_02/IMG_0060.JPG.50e5892437c5e5335a706eb7c5af15ae.JPG",
+        "https://www.palmtalk.org/forum/uploads/monthly_2017_01/IMG_0565.JPG.68acf31df16a77edc1d5918f2c6b881b.JPG"
+      ],
+      "sospechosas": [],
+      "imagesBuenas": [
+        "/plantas/zamia-sp-jamaican-giant-2.jpg"
+      ],
+      "buenas": [
+        "/plantas/zamia-sp-jamaican-giant-2.jpg"
+      ],
+      "nuevaPortada": "/plantas/zamia-sp-jamaican-giant-2.jpg",
+      "duplicadas": 0,
+      "quedaSinFoto": false
+    }
+  ]
+}

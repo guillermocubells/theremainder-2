@@ -13,6 +13,19 @@ interface OptimizedImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 
   wrapperClassName?: string;
   /** Hint for responsive sizing: "thumb" for thumbnails, or max pixel width */
   responsiveHint?: "thumb" | number;
+  /**
+   * Se llama UNA vez si la imagen no se puede pintar, justo antes de caer al
+   * placeholder.
+   *
+   * Existe porque hay sitios donde el placeholder es peor que no enseñar nada:
+   * en una galería de producto ocupa un hueco y una miniatura, y el visitante
+   * cuenta una foto que no va a ver nunca. Quien reciba esto puede sacar la
+   * imagen de su lista en vez de pintar el hueco.
+   *
+   * Ojo: `onError` propio no vale aquí, está excluido de las props a posta
+   * porque el componente ya lo usa para su propio control de error.
+   */
+  onLoadError?: (src: string) => void;
 }
 
 const FALLBACK = "/placeholder.svg";
@@ -36,6 +49,7 @@ export function OptimizedImage({
   loading = "lazy",
   sizes,
   responsiveHint,
+  onLoadError,
   ...props
 }: OptimizedImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -122,7 +136,10 @@ export function OptimizedImage({
         decoding="async"
         onLoad={() => setIsLoaded(true)}
         onError={() => {
-          if (!hasError) setHasError(true);
+          if (!hasError) {
+            setHasError(true);
+            onLoadError?.(String(src ?? ""));
+          }
         }}
         className={imgClassNames}
         {...props}
@@ -137,7 +154,10 @@ export function OptimizedImage({
       decoding="async"
       onLoad={() => setIsLoaded(true)}
       onError={() => {
-        if (!hasError) setHasError(true);
+        if (!hasError) {
+          setHasError(true);
+          onLoadError?.(String(src ?? ""));
+        }
       }}
       className={imgClassNames}
       {...props}

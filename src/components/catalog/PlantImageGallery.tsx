@@ -16,17 +16,46 @@ interface PlantImageGalleryProps {
 
 const PlantImageGallery = ({ images, productImages, primaryImage, plantName }: PlantImageGalleryProps) => {
   const { t } = useTranslation();
-  const galleryImages = getDisplayImages(images, productImages);
+  // Sin dedupe la misma foto sale dos veces en las miniaturas (geonoma-undata
+  // tenia 5 entradas repetidas), y ademas la clave por URL de mas abajo se
+  // repetiria, que en React es un error de verdad y no un aviso cosmetico.
+  const todas = [...new Set(getDisplayImages(images, productImages))];
   const mainImg = getMainImage(images, productImages, primaryImage);
+
+  /**
+   * Fotos que el navegador no ha podido pintar.
+   *
+   * La galería enseña solo 4, así que una foto muerta no deja un hueco: deja un
+   * hueco Y TAPA una foto buena que habría entrado en su sitio. El placeholder
+   * de `OptimizedImage` empeora el engaño, porque el visitante cuenta una
+   * miniatura más y el contador del visor dice "2 / 4" cuando hay 3.
+   *
+   * Esto es el guardarraíl, no la solución: las URL rotas se quitan de la base
+   * (ver `scripts/imagenes/`). Pero las que apuntan a sitios ajenos se mueren
+   * cuando les da la gana al otro servidor, sin que nadie toque nada aquí, así
+   * que la ficha tiene que aguantarlo sola.
+   */
+  const [rotas, setRotas] = useState<Set<string>>(new Set());
+  const marcarRota = useCallback((src: string) => {
+    setRotas((previas) => (previas.has(src) ? previas : new Set(previas).add(src)));
+  }, []);
+
+  const galleryImages = todas.filter((u) => !rotas.has(u));
   const initialIndex = mainImg ? Math.max(0, galleryImages.indexOf(mainImg)) : 0;
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  
+
   // Touch/swipe handling for lightbox
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
+  // Se recorta DESPUES de descartar las rotas: así la siguiente foto buena
+  // ocupa el sitio que dejó la muerta en vez de quedarse fuera de las 4.
   const displayImages = galleryImages.slice(0, 4);
+
+  // Si la seleccionada era la que se ha caído, el índice apunta fuera de la
+  // lista y el visor se queda en blanco. Se recoloca al vuelo.
+  const indiceSeguro = Math.min(selectedIndex, Math.max(0, displayImages.length - 1));
 
   const navigateLightbox = useCallback((direction: 'prev' | 'next') => {
     if (displayImages.length === 0) return;
@@ -93,12 +122,18 @@ const PlantImageGallery = ({ images, productImages, primaryImage, plantName }: P
             className="relative w-full overflow-hidden rounded-xl cursor-pointer group shadow-lg bg-muted aspect-square"
             onClick={openLightbox}
           >
+            {/* `key` por URL y no por posicion: al caerse una foto la lista
+                se desplaza, y sin esto React reutiliza el componente anterior
+                con su `hasError` ya puesto, asi que la foto NUEVA aparece un
+                instante como placeholder aunque este perfectamente bien. */}
             <OptimizedImage
-              src={displayImages[selectedIndex]}
-              alt={`${plantName} - imagen ${selectedIndex + 1}`}
+              key={displayImages[indiceSeguro]}
+              src={displayImages[indiceSeguro]}
+              alt={`${plantName} - imagen ${indiceSeguro + 1}`}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               wrapperClassName="absolute inset-0 w-full h-full"
               loading="eager"
+              onLoadError={marcarRota}
             />
             {/* Zoom button */}
             <button 
@@ -118,21 +153,23 @@ const PlantImageGallery = ({ images, productImages, primaryImage, plantName }: P
           <div className="flex-shrink-0 flex gap-2 sm:gap-3 overflow-x-auto pb-1 scrollbar-hide">
             {displayImages.map((image, index) => (
               <button
-                key={index}
+                key={image}
                 onClick={() => setSelectedIndex(index)}
                 className={cn(
                   "flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 transition-all duration-200",
-                  selectedIndex === index 
-                    ? "border-primary ring-2 ring-primary/30" 
+                  indiceSeguro === index
+                    ? "border-primary ring-2 ring-primary/30"
                     : "border-border hover:border-primary/50"
                 )}
               >
               <OptimizedImage
+                  key={image}
                   src={image}
                   alt={`${plantName} - miniatura ${index + 1}`}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   responsiveHint="thumb"
+                  onLoadError={marcarRota}
                 />
               </button>
             ))}
@@ -184,18 +221,20 @@ const PlantImageGallery = ({ images, productImages, primaryImage, plantName }: P
               )}
 
               <OptimizedImage
-                src={displayImages[selectedIndex]}
-                alt={`${plantName} - imagen ${selectedIndex + 1}`}
+                key={displayImages[indiceSeguro]}
+                src={displayImages[indiceSeguro]}
+                alt={`${plantName} - imagen ${indiceSeguro + 1}`}
                 className="w-full h-auto max-h-[80vh] object-contain rounded-lg select-none"
                 draggable={false}
                 placeholder={false}
                 loading="eager"
+                onLoadError={marcarRota}
               />
               
               {/* Image counter */}
               {displayImages.length > 1 && (
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/60 text-white text-sm font-medium">
-                  {selectedIndex + 1} / {displayImages.length}
+                  {indiceSeguro + 1} / {displayImages.length}
                 </div>
               )}
             </div>
