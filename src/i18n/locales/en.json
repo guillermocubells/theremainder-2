@@ -1013,5 +1013,34 @@
     "errorDescription": "Could not submit your report. Please try again.",
     "retry": "Retry",
     "loginRequired": "Log in to report content"
+  },
+  "palmPanel": {
+    "title": "The species",
+    "footnote": "Facts about the species, not about the unit on sale. To check whether it thrives where you live, see the climate fit card.",
+    "sections": {
+      "identification": "Identification",
+      "keyFacts": "Key facts"
+    },
+    "labels": {
+      "family": "Family",
+      "commonName": "Common name",
+      "variety": "Cultivar",
+      "height": "Mature height",
+      "width": "Mature spread",
+      "growth": "Growth rate",
+      "habitat": "Native habitat",
+      "origin": "Native to"
+    },
+    "iucn": {
+      "leastConcern": "Least concern",
+      "nearThreatened": "Near threatened",
+      "vulnerable": "Vulnerable species",
+      "endangered": "Endangered",
+      "criticallyEndangered": "Critically endangered",
+      "extinctInTheWild": "Extinct in the wild",
+      "extinct": "Extinct species",
+      "dataDeficient": "Data deficient",
+      "notEvaluated": "Not evaluated"
+    }
   }
 }

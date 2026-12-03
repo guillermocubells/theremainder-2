@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Plant } from "@/data/plants";
+import { mapPlantGroup } from "./useCatalogPlants";
 import { PlantDetailData } from "@/data/plantDetailData";
 
 const mapWater = (w: string | null): Plant["waterNeeds"] => {
@@ -85,6 +86,11 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     climateZones: (row.climate_zones as string[] | null) || [],
     waterNeeds: mapWater(row.water as string | null),
     plantType: (row.plant_type as string | null) || undefined,
+    // Faltaba. Sin esto el nivel de categoria del breadcrumb JSON-LD no
+    // salia nunca (`PlantDetail` lo gatea con `plant.plantGroup`) y el bonus
+    // de +40 de `relatedPlants` no podia dispararse desde la ficha, porque
+    // el grupo de la planta de referencia era siempre undefined.
+    plantGroup: mapPlantGroup(row.plant_type as string | null),
     containerSize: (row.container_size as string) || undefined,
     germinationDate: (row.germination_date as string) || undefined,
     climate: {
@@ -106,7 +112,11 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     // `plant_type` ("palm") porque nadie la leia.
     family: specs?.family || (row.family as string) || (row.plant_type as string) || undefined,
     origin: [row.origin_country, row.origin_region].filter(Boolean).join(", ") || undefined,
+    originCountry: (row.origin_country as string) || undefined,
+    originRegion: (row.origin_region as string) || undefined,
     height: (row.mature_height as string) || undefined,
+    width: (row.mature_width as string) || undefined,
+    habitat: (row.native_habitat as string) || undefined,
     // `temperature_range` tampoco existe: el dato de temperatura es `min_temp_c`.
     // Por eso este bloque salia siempre vacio en la ficha.
     climate:

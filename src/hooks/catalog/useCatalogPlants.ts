@@ -54,7 +54,7 @@ const mapGrowthRate = (g: string | null): string => {
  * Maps database plant_type to plantGroup
  * DB enum: palm, fern, cycad, tree, shrub, succulent, grass, other
  */
-const mapPlantGroup = (t: string | null): Plant["plantGroup"] => {
+export const mapPlantGroup = (t: string | null): Plant["plantGroup"] => {
   if (!t) return undefined;
   switch (t) {
     case "palm": return "Palmeras";

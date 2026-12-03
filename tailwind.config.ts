@@ -76,6 +76,9 @@ export default {
 				},
 				mist: 'hsl(var(--mist))',
 				stone: 'hsl(var(--stone))',
+				// Etiquetas pequenas en versalitas. Ver la nota de index.css: no
+				// vale reusar stone ni moss, no llegan a AA en 10-11 px.
+				etiqueta: 'hsl(var(--etiqueta-dato))',
 				slate: {
 					botanical: 'hsl(var(--slate))'
 				},

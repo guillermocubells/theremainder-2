@@ -4,6 +4,14 @@ export interface PlantDetailData {
   family?: string;
   origin?: string;
   height?: string;
+  /** `plants.mature_width`. Crudo, para la columna de datos de la especie. */
+  width?: string;
+  /** `plants.native_habitat`. Crudo: `characteristics` lo trae ya con prefijo. */
+  habitat?: string;
+  /** `plants.origin_country`. Codigo ISO de dos letras, no un nombre. */
+  originCountry?: string;
+  /** `plants.origin_region`. Texto libre y SIEMPRE en castellano. */
+  originRegion?: string;
   climate?: string;
   careInstructions?: string[];
   characteristics?: string[];

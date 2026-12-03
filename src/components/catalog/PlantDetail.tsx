@@ -1,5 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { ArrowLeft, TreePalm, User, ChevronUp, Loader2, ExternalLink, Heart, ChevronDown, Thermometer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
@@ -38,6 +38,7 @@ import ClimateFitWidget from "@/components/plant/ClimateFitWidget";
 import WhatsAppContactLink from "@/components/shared/WhatsAppContactLink";
 import RegionCareNotes from "@/components/plant/RegionCareNotes";
 import SpeciesInSitu from "@/components/plant/SpeciesInSitu";
+import PalmDataPanel, { hayDatosDeEspecie } from "@/components/plant/PalmDataPanel";
 
 const PlantDetail = () => {
   const { plantId } = useParams();
@@ -59,7 +60,7 @@ const PlantDetail = () => {
     if (!plant) return;
     toggleFavorite({
       name: plant.name,
-      scientificName: plant.commonName,
+      scientificName: plant.scientificName,
       imageUrl: plant.images?.[0],
       price: plant.price,
     });
@@ -143,6 +144,13 @@ const PlantDetail = () => {
     );
   }
 
+  // El panel entra por `plant_type`, que es el valor de la tabla, y no por
+  // `plantGroup`, que es su etiqueta en castellano y sirve para pintar.
+  //
+  // Y entra tambien por tener algo que contar: una palmera sin un solo dato de
+  // especie no estrena rejilla de dos pistas para dejar la derecha vacia.
+  const esPalmera = plant.plantType === "palm" && hayDatosDeEspecie(plant, detail);
+
   return (
     <TooltipProvider>
       {/* SEO: Structured Data + Meta Tags */}
@@ -156,7 +164,14 @@ const PlantDetail = () => {
         ]} 
       />
       
-      <div className="min-h-screen bg-background">
+      {/* `--altura-cabecera` la escribe la cabecera al esconderse, y el panel
+          lateral la usa para su `top` pegajoso. Con un `top` fijo queda un
+          hueco visible mientras bajas: la cabecera es `sticky top-0` y se
+          oculta con `-translate-y-full` sin dejar de ser sticky. */}
+      <div
+        className="min-h-screen bg-background"
+        style={{ "--altura-cabecera": isHeaderVisible ? "85px" : "0px" } as CSSProperties}
+      >
         {/* Header - matching main header styling */}
         <header className={`bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50 transition-transform duration-300 ease-in-out ${isHeaderVisible ? 'translate-y-0' : '-translate-y-full'}`}>
           <div className="container mx-auto px-4 py-3 sm:py-4">
@@ -197,7 +212,7 @@ const PlantDetail = () => {
         </header>
 
         <div className="container mx-auto px-4 py-6 sm:py-8">
-          <div className="max-w-6xl mx-auto">
+          <div className={cn("mx-auto", esPalmera ? "max-w-7xl" : "max-w-6xl")}>
             {/* Back link */}
             <Link 
               to="/" 
@@ -413,55 +428,80 @@ const PlantDetail = () => {
               </div>
             </div>
 
-            {/* ====== CLIMATE FIT ====== */}
-            <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '80ms' }}>
-              {/* `plant.uuid`, NO `plant.id`: en usePlant, `id` es el slug y
-                  `uuid` el UUID. Pasar el slug dejaba la consulta en 400
-                  (22P02) y la tarjeta mostraba 0,0 para todas las plantas. */}
-              <ClimateFitWidget plantUuid={plant.uuid} />
-            </div>
-
-            {/* ====== DETAILS SECTION ====== */}
-            {/* Cada bloque se monta solo si tiene contenido. Antes bastaba con que
-                existiera `detail` para pintar el titulo, asi que una planta sin
-                instrucciones de cuidado mostraba "Care Instructions" con un hueco
-                debajo -- que se lee como algo roto, no como algo que falta. */}
-            {Boolean(detail?.careInstructions?.length || detail?.characteristics?.length) && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
-                {detail?.careInstructions?.length ? (
-                  <div className="animate-fade-in" style={{ animationDelay: '100ms' }}>
-                    <CareInstructions instructions={detail.careInstructions} />
-                  </div>
-                ) : null}
-                {detail?.characteristics?.length ? (
-                  <div className="animate-fade-in" style={{ animationDelay: '150ms' }}>
-                    <PlantCharacteristics characteristics={detail.characteristics} />
-                  </div>
-                ) : null}
+            {/* ====== CUERPO: contenido a la izquierda, datos de la especie a la
+                derecha ======
+                Solo en palmeras. El hero no se toca: galeria, precio y boton de
+                comprar se quedan arriba y a ancho completo, y los carruseles de
+                abajo siguen fuera de la rejilla porque necesitan el ancho. */}
+            <div className={cn(esPalmera && "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8")}>
+              <div className={cn(esPalmera && "lg:col-span-8 min-w-0")}>
+              {/* ====== CLIMATE FIT ====== */}
+              <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '80ms' }}>
+                {/* `plant.uuid`, NO `plant.id`: en usePlant, `id` es el slug y
+                    `uuid` el UUID. Pasar el slug dejaba la consulta en 400
+                    (22P02) y la tarjeta mostraba 0,0 para todas las plantas. */}
+                <ClimateFitWidget plantUuid={plant.uuid} />
               </div>
-            )}
 
-            {/* ====== LA ESPECIE EN SU SITIO (iNaturalist) ======
-                Entra por el taxon GUARDADO, no por el nombre cientifico. Una
-                busqueda por nombre devolvia el genero cuando la especie no
-                existia en iNaturalist, y eso pone fotos de otra planta junto al
-                boton de comprar. Detras de INATURALIST.enabled. */}
-            <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '140ms' }}>
-              <SpeciesInSitu taxonId={plant.inaturalistTaxonId} />
-            </div>
+              {/* ====== DETAILS SECTION ====== */}
+              {/* Cada bloque se monta solo si tiene contenido. Antes bastaba con que
+                  existiera `detail` para pintar el titulo, asi que una planta sin
+                  instrucciones de cuidado mostraba "Care Instructions" con un hueco
+                  debajo -- que se lee como algo roto, no como algo que falta. */}
+              {/* `xl` y no `lg`: dentro de una pista de 8/12 estas dos tarjetas
+                  quedarian a ~360 px cada una en lg. */}
+              {Boolean(detail?.careInstructions?.length || (!esPalmera && detail?.characteristics?.length)) && (
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                  {detail?.careInstructions?.length ? (
+                    <div className="animate-fade-in" style={{ animationDelay: '100ms' }}>
+                      <CareInstructions instructions={detail.careInstructions} />
+                    </div>
+                  ) : null}
+                  {!esPalmera && detail?.characteristics?.length ? (
+                    <div className="animate-fade-in" style={{ animationDelay: '150ms' }}>
+                      <PlantCharacteristics characteristics={detail.characteristics} />
+                    </div>
+                  ) : null}
+                </div>
+              )}
 
-            {/* ====== REGION CARE NOTES ====== */}
-            <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '180ms' }}>
-              {/* UUID, no slug: mismo fallo que tenia la tarjeta de clima */}
-              <RegionCareNotes plantUuid={plant.uuid} />
-            </div>
-
-            {/* Curious Facts */}
-            {detail?.curiousFacts?.length ? (
-              <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-                <PlantCuriousFacts curiousFacts={detail.curiousFacts} />
+              {/* ====== LA ESPECIE EN SU SITIO (iNaturalist) ======
+                  Entra por el taxon GUARDADO, no por el nombre cientifico. Una
+                  busqueda por nombre devolvia el genero cuando la especie no
+                  existia en iNaturalist, y eso pone fotos de otra planta junto al
+                  boton de comprar. Detras de INATURALIST.enabled. */}
+              <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '140ms' }}>
+                <SpeciesInSitu taxonId={plant.inaturalistTaxonId} />
               </div>
-            ) : null}
+
+              {/* ====== REGION CARE NOTES ====== */}
+              <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '180ms' }}>
+                {/* UUID, no slug: mismo fallo que tenia la tarjeta de clima */}
+                <RegionCareNotes plantUuid={plant.uuid} />
+              </div>
+
+              {/* Curious Facts */}
+              {detail?.curiousFacts?.length ? (
+                <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+                  <PlantCuriousFacts curiousFacts={detail.curiousFacts} />
+                </div>
+              ) : null}
+              </div>
+
+              {esPalmera && (
+                /* `self-start` no es opcional: un hijo de rejilla se estira a la
+                   altura de la fila y sin el `position: sticky` no tiene recorrido.
+                   El tope de altura con scroll propio evita que el panel defina la
+                   altura de la fila y deje un hueco al lado. z-auto: por debajo del
+                   CTA fijo de movil y del boton de volver arriba, que son z-40. */
+                <aside
+                  className="lg:col-span-4 lg:sticky lg:self-start lg:max-h-[calc(100vh-var(--altura-cabecera,0px)-3rem)] lg:overflow-y-auto overscroll-contain transition-[top] duration-300 motion-reduce:transition-none animate-fade-in mb-6 sm:mb-8"
+                  style={{ top: "calc(var(--altura-cabecera, 0px) + 1rem)" }}
+                >
+                  <PalmDataPanel plant={plant} detail={detail} />
+                </aside>
+              )}
+            </div>
 
             {/* Complete Your Order */}
             <div className="mb-6 sm:mb-8 animate-fade-in" style={{ animationDelay: '250ms' }}>
@@ -512,7 +552,7 @@ const PlantDetail = () => {
           <button
             onClick={scrollToTop}
             aria-label={t('navigation.backToTop', 'Volver arriba')}
-            className="fixed bottom-20 right-4 sm:bottom-6 sm:right-20 z-40 bg-primary text-primary-foreground p-3 rounded-full shadow-lg hover:bg-primary/90 transition-all duration-300 animate-fade-in"
+            className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 bg-primary text-primary-foreground p-3 rounded-full shadow-lg hover:bg-primary/90 transition-all duration-300 animate-fade-in"
           >
             <ChevronUp className="h-5 w-5" />
           </button>

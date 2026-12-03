@@ -1013,5 +1013,34 @@
     "errorDescription": "No se pudo enviar tu reporte. Por favor, inténtalo de nuevo.",
     "retry": "Reintentar",
     "loginRequired": "Inicia sesión para reportar contenido"
+  },
+  "palmPanel": {
+    "title": "La especie",
+    "footnote": "Datos de la especie, no de la unidad en venta. Para saber si prospera donde vives, mira la tarjeta de adaptación climática.",
+    "sections": {
+      "identification": "Identificación",
+      "keyFacts": "Datos clave"
+    },
+    "labels": {
+      "family": "Familia",
+      "commonName": "Nombre común",
+      "variety": "Variedad",
+      "height": "Altura adulta",
+      "width": "Anchura adulta",
+      "growth": "Crecimiento",
+      "habitat": "Hábitat de origen",
+      "origin": "Origen"
+    },
+    "iucn": {
+      "leastConcern": "Preocupación menor",
+      "nearThreatened": "Casi amenazada",
+      "vulnerable": "Vulnerable",
+      "endangered": "En peligro",
+      "criticallyEndangered": "En peligro crítico",
+      "extinctInTheWild": "Extinta en estado silvestre",
+      "extinct": "Extinta",
+      "dataDeficient": "Datos insuficientes",
+      "notEvaluated": "No evaluada"
+    }
   }
 }

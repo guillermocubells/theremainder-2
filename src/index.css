@@ -60,6 +60,12 @@
     --mist: 150 20% 98%;
     --stone: 200 10% 55%;
     --slate: 200 15% 40%;
+    /* Etiquetas en versalitas de 10-11 px. Los candidatos obvios fallan el
+       umbral AA de 4,5 para texto pequeno: `stone` da 2,79-3,29 sobre las
+       cinco superficies del sistema, `moss` 3,41-4,02, y `muted-foreground`
+       solo pasa sobre tarjeta blanca (4,67) y se queda en 4,11 sobre
+       `muted`. Este da 4,57-5,45 en las cinco. */
+    --etiqueta-dato: 152 25% 36%;
 
     /* Semantic status colors */
     --success: 152 60% 36%;
@@ -135,6 +141,10 @@
     --sidebar-accent-foreground: 150 15% 90%;
     --sidebar-border: 152 15% 18%;
     --sidebar-ring: 150 25% 70%;
+
+    /* El valor claro no sirve en oscuro: `forest-light` sobre la tarjeta
+       oscura da 2,95. Este da 6,04 sobre card y 4,62 sobre muted. */
+    --etiqueta-dato: 150 12% 58%;
 
     /* Semantic status colors — dark */
     --success: 152 50% 50%;
