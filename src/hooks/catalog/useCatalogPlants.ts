@@ -134,6 +134,7 @@ function dbToPlant(row: Record<string, unknown>): Plant {
     },
     ornamentalValue: mapOrnamental(row.rarity as string | null),
     waterNeeds: mapWater(row.water as string | null),
+    plantType: (row.plant_type as string | null) || undefined,
     plantGroup: mapPlantGroup(row.plant_type as string | null),
     containerSize: (row.container_size as string) || undefined,
     germinationDate: (row.germination_date as string) || undefined,

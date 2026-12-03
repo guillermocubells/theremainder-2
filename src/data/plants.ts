@@ -39,6 +39,15 @@ export interface Plant {
   climateZones?: string[]; // Climate type zones (e.g., ["tropical", "mediterraneo", "atlantico"])
   ornamentalValue?: 'Convencional' | 'Bonito' | 'Hermoso' | 'Impresionante' | 'Único';
   waterNeeds?: 'Baja' | 'Moderada' | 'Alta';
+  /**
+   * `plants.plant_type` EN CRUDO ("palm", "fern", "cycad"...).
+   *
+   * `plantGroup` es su etiqueta en castellano y sirve para pintar, no para
+   * decidir: condicionar logica a "Palmeras" ata el comportamiento a una
+   * cadena de presentacion. El recomendador compara contra "palm", asi que
+   * necesita el valor de la tabla.
+   */
+  plantType?: string;
   plantGroup?: 'Palmeras' | 'Helechos arbóreos' | 'Cícadas' | 'Árboles ornamentales' | 'Arbustos ornamentales' | 'Bambús' | 'Hierbas' | 'Bromeliáceas' | 'Heliconias' | 'Estrelicias' | 'Jengibres' | 'Plátanos' | 'Agaves y yucas' | 'Aráceas' | 'Suculentas' | 'Cactus' | 'Coníferas' | 'Perennes';
   containerSize?: string;
   germinationDate?: string;

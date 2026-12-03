@@ -84,6 +84,7 @@ async function fetchPlantFromDb(plantId: string): Promise<PlantWithDetail | null
     hardinessZones: (row.hardiness_zones as string[] | null) || [],
     climateZones: (row.climate_zones as string[] | null) || [],
     waterNeeds: mapWater(row.water as string | null),
+    plantType: (row.plant_type as string | null) || undefined,
     containerSize: (row.container_size as string) || undefined,
     germinationDate: (row.germination_date as string) || undefined,
     climate: {

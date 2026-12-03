@@ -62,16 +62,21 @@ function calculateViability(plant: CatalogPlant, userPrompt?: string): { totalSc
   
   const plantType = plant.plant_type?.toLowerCase() || '';
   const plantName = plant.name.toLowerCase();
+  // El genero es el PRIMER token del binomio, no una subcadena del nombre.
+  // Con `includes('phoenix')`, "Archontophoenix cunninghamiana" y
+  // "Cyphophoenix nucele" --palmeras de sotobosque humedo-- heredaban los
+  // parametros de Phoenix (sol 9, humedad 4), lo contrario de lo que piden.
+  const genero = (plant.scientific_name || plant.name).trim().split(/\s+/)[0]?.toLowerCase() || '';
   
   if (plantType === 'palm' || plantName.includes('palm')) {
     pestResistance = 7;
-    if (plantName.includes('rhopalostylis')) { coldResistance = 8; humidityTolerance = 9; clayAdaptation = 8; }
-    else if (plantName.includes('brahea')) { coldResistance = 7; humidityTolerance = 3; sunExposure = 9; }
-    else if (plantName.includes('chamaedorea')) { coldResistance = 9; humidityTolerance = 7; sunExposure = 4; }
-    else if (plantName.includes('phoenix')) { coldResistance = 6; sunExposure = 9; humidityTolerance = 4; }
-    else if (plantName.includes('trachycarpus')) { coldResistance = 9; humidityTolerance = 6; clayAdaptation = 7; }
-    else if (plantName.includes('washingtonia')) { coldResistance = 7; sunExposure = 9; humidityTolerance = 4; }
-    else if (plantName.includes('butia')) { coldResistance = 8; sunExposure = 8; humidityTolerance = 5; }
+    if (genero === 'rhopalostylis') { coldResistance = 8; humidityTolerance = 9; clayAdaptation = 8; }
+    else if (genero === 'brahea') { coldResistance = 7; humidityTolerance = 3; sunExposure = 9; }
+    else if (genero === 'chamaedorea') { coldResistance = 9; humidityTolerance = 7; sunExposure = 4; }
+    else if (genero === 'phoenix') { coldResistance = 6; sunExposure = 9; humidityTolerance = 4; }
+    else if (genero === 'trachycarpus') { coldResistance = 9; humidityTolerance = 6; clayAdaptation = 7; }
+    else if (genero === 'washingtonia') { coldResistance = 7; sunExposure = 9; humidityTolerance = 4; }
+    else if (genero === 'butia') { coldResistance = 8; sunExposure = 8; humidityTolerance = 5; }
   } else if (plantType === 'fern' || plantName.includes('helecho')) {
     humidityTolerance = 9; sunExposure = 3; coldResistance = 6; clayAdaptation = 7;
   } else if (plantType === 'cycad' || plantName.includes('cyca')) {
@@ -135,7 +140,13 @@ RESPONSE FORMAT (STRICT JSON):
 {"recommendations":[{"plant_id":"uuid","fit_score":0.85,"reasoning":"Why this plant matches","tradeoffs":"Limitations"}],"confidence":"low"|"medium"|"high","no_good_match":false}
 Return max 3 recommendations ordered by fit_score. If all scores < 0.5, set no_good_match: true.`;
 
-// Simple in-memory rate limiter for anonymous users
+// Limitador en memoria.
+//
+// AVISO: el Map vive en el isolate, que es efimero y se replica por
+// instancia y por region, asi que el tope es POR ISOLATE y un arranque en
+// frio lo pone a cero. Frena el clic repetido de una persona; no frena el
+// abuso. El freno real del coste son los topes de tamano de abajo
+// (MAX_PROMPT y MAX_SUBSET), que acotan lo que se reenvia al proveedor.
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const RATE_LIMIT_MAX_ANON = 10; // 10 requests/hour for anonymous
@@ -160,6 +171,15 @@ serve(async (req) => {
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const configIA = leerConfiguracionIA();
+
+    // Sin proveedor de IA esto no es un fallo del servidor, es una funcion
+    // apagada: 503 con codigo, no 500, para que el front esconda el
+    // recomendador en vez de ensenar un error.
+    //
+    // Va ANTES del limitador a proposito. Estaba despues, asi que al comprador
+    // que insistia diez veces con la funcion apagada se le dejaba de contestar
+    // 503 y se le empezaba a contestar "Rate limit exceeded", que es falso.
+    if (!configIA) return respuestaIANoDisponible(corsHeaders);
 
     // Auth is optional — log user if available, but don't block recommendations
     const authHeader = req.headers.get("Authorization");
@@ -187,29 +207,48 @@ serve(async (req) => {
 
     console.log("[recommend-plants] User:", userId);
 
-    // Sin proveedor de IA esto no es un fallo del servidor, es una funcion
-    // apagada: 503 con codigo, no 500, para que el front pueda esconder el
-    // recomendador en vez de enseñar un error.
-    if (!configIA) return respuestaIANoDisponible(corsHeaders);
-
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const body = await req.json();
-    const { user_prompt, filters, catalog_subset, address_id, climate_fit_min } = body;
+    const { filters, address_id, climate_fit_min } = body;
+
+    // Topes de tamano. El cuerpo lo escribe el cliente y se reenvia al
+    // proveedor, que cobra por token: sin tope, un POST con 10.000 plantas
+    // inventadas (~3 MB) o un prompt de 300 KB pegados se pagan integros. El
+    // limitador por IP no sirve de freno (ver la nota de arriba).
+    const MAX_PROMPT = 500;
+    const MAX_SUBSET = 200;
+    const user_prompt = typeof body.user_prompt === "string"
+      ? body.user_prompt.slice(0, MAX_PROMPT)
+      : undefined;
+    const catalog_subset = Array.isArray(body.catalog_subset)
+      ? body.catalog_subset.slice(0, MAX_SUBSET)
+      : null;
 
     console.log("[recommend-plants] Request:", { user_prompt, filters: !!filters, catalog: !!catalog_subset, address_id });
 
     let catalog: CatalogPlant[];
     
-    if (catalog_subset?.length > 0) {
+    // `catalog_subset?.length > 0` daba false con un array VACIO y caia a la
+    // rama de BD, que devuelve UUIDs; el front identifica por slug, asi que
+    // ninguna tarjeta resolvia y quedaba la insignia de confianza sin nada
+    // debajo. Un subconjunto vacio es un subconjunto, no la ausencia de uno.
+    if (catalog_subset && catalog_subset.length > 0) {
       catalog = catalog_subset;
     } else {
       let dbQuery = supabase.from("plants").select("id, name, scientific_name, plant_type, exposure, growth_rate, climate_zones, min_temp_c, water, humidity, plant_use, rarity, difficulty, price, images, stock_qty").eq("is_active", true);
       dbQuery = dbQuery.gt("stock_qty", 0);
 
       // Apply climate pre-filters
-      if (filters?.hardiness_min) {
-        dbQuery = dbQuery.gte("hardiness_zones", `{${filters.hardiness_min}}`);
-      }
+      //
+      // Aqui habia un `gte("hardiness_zones", "{9}")`. `hardiness_zones` es
+      // `text[]`: PostgREST lo traducia a una comparacion lexicografica valida
+      // que no fallaba y filtraba al reves. Medido sobre los arrays del seed,
+      // con minimo 10 pasaban TODAS las filas, porque '9a' > '10' caracter a
+      // caracter. Retirado en vez de reescrito: `hardiness_min` no existe en
+      // `RecommendFilters`, nadie lo manda nunca, y "zona minima N" sobre
+      // etiquetas tipo '8a'/'10b' necesita una decision de semantica que no
+      // esta tomada. Si vuelve, el operador es `&&` (solapamiento), como en
+      // las RPC del repo, y con la lista de zonas expandida.
       if (filters?.min_temp_max !== undefined && filters?.min_temp_max !== null) {
         dbQuery = dbQuery.lte("min_temp_c", filters.min_temp_max);
       }
@@ -221,14 +260,29 @@ serve(async (req) => {
 
     // If address_id provided, enrich with fit scores and optionally filter
     let fitScoreMap: Map<string, number> = new Map();
-    if (address_id && catalog.length > 0) {
-      const plantIds = catalog.map(p => p.id);
-      const { data: scores } = await supabase
+
+    // `fit_score_cache.plant_id` es UUID NOT NULL. En la rama de
+    // `catalog_subset` los ids que manda el front son SLUGS, asi que el
+    // `.in()` reventaba con un 22P02 cuyo error no se recogia: el mapa
+    // quedaba vacio, el filtro de `climate_fit_min` dejaba pasar todo por el
+    // `score === undefined ||` y la funcion decia haber filtrado sin filtrar.
+    const ES_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const idsUuid = catalog.map(p => p.id).filter(id => ES_UUID.test(id));
+    if (address_id && catalog.length > 0 && idsUuid.length === 0) {
+      console.warn("[recommend-plants] fit_score_cache omitido: los ids del catalogo no son UUID");
+    }
+
+    if (address_id && idsUuid.length > 0) {
+      const { data: scores, error: scoresError } = await supabase
         .from("fit_score_cache")
         .select("plant_id, score")
         .eq("address_id", address_id)
         .eq("stale", false)
-        .in("plant_id", plantIds);
+        .in("plant_id", idsUuid);
+
+      if (scoresError) {
+        console.error("[recommend-plants] fit_score_cache:", scoresError.message);
+      }
       
       if (scores) {
         for (const s of scores) {
@@ -299,7 +353,22 @@ serve(async (req) => {
     }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   } catch (error) {
+    // No devolver `no_good_match: true` en un 500. Un fallo del servidor no
+    // es "no hay coincidencias": vestia de respuesta valida el fallo de
+    // lectura del catalogo, el JSON invalido del proveedor y el proveedor
+    // caido. Y ademas no enganaba a nadie, porque supabase-js descarta el
+    // cuerpo de cualquier no-2xx: el comprador veia el error de siempre.
+    const esTiempoLimite = error instanceof DOMException && error.name === "TimeoutError";
     console.error("[recommend-plants] Error:", error);
-    return new Response(JSON.stringify({ recommendations: [], confidence: "low", no_good_match: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: esTiempoLimite ? "AI_TIMEOUT" : "RECOMMEND_FAILED",
+        message: error instanceof Error ? error.message : "Unknown error",
+      }),
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: esTiempoLimite ? 504 : 500,
+      },
+    );
   }
 });

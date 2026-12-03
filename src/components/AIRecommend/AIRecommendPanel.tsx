@@ -5,70 +5,47 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useRecommendPlants, RecommendFilters, CatalogPlant } from "@/hooks/catalog";
-import { CatalogFilters, CatalogPlant as FilterCatalogPlant } from "@/utils/catalogFilters";
-import { getFilteredCatalog } from "@/utils/catalogFilters";
+import { useRecommendPlants, CatalogPlant } from "@/hooks/catalog";
 import RecommendationCard from "./RecommendationCard";
+
+/** Tope de caracteres del prompt. El mismo que aplica la edge function. */
+const MAX_PROMPT = 500;
 
 interface AIRecommendPanelProps {
   isOpen: boolean;
   onClose: () => void;
+  /**
+   * Catalogo YA filtrado por el buscador. El panel no vuelve a filtrar: antes
+   * recibia el catalogo entero y un `activeFilters` que nadie le pasaba, asi
+   * que el filtrado interno era codigo muerto y el pie mentia con el recuento.
+   */
   catalog: CatalogPlant[];
-  activeFilters?: CatalogFilters;
+  /** Resumen de los filtros activos. Solo para pintar los chips. */
+  filterSummary?: Record<string, string>;
 }
-
-// Helper to normalize filter values
-const normalizeArrayFilter = (value: string | string[] | undefined): string[] | undefined => {
-  if (!value) return undefined;
-  return Array.isArray(value) ? value : [value];
-};
 
 const AIRecommendPanel = ({
   isOpen,
   onClose,
   catalog,
-  activeFilters,
+  filterSummary,
 }: AIRecommendPanelProps) => {
   const { t } = useTranslation();
   const [prompt, setPrompt] = useState("");
   const { mutate: recommend, isPending, data: result, reset, error: mutationError } = useRecommendPlants();
 
-  // Pre-filter catalog with active filters
-  const preFilteredCatalog = useMemo(() => {
-    if (!activeFilters || Object.keys(activeFilters).length === 0) {
-      return catalog;
-    }
-    // Cast catalog to FilterCatalogPlant for getFilteredCatalog compatibility
-    const filterCompatibleCatalog = catalog as unknown as FilterCatalogPlant[];
-    const filtered = getFilteredCatalog(filterCompatibleCatalog, activeFilters);
-    return filtered as unknown as CatalogPlant[];
-  }, [catalog, activeFilters]);
-
-  // Convert CatalogFilters to RecommendFilters
-  const convertFilters = (filters?: CatalogFilters): RecommendFilters | undefined => {
-    if (!filters) return undefined;
-    return {
-      exposure: normalizeArrayFilter(filters.exposure),
-      water: filters.water,
-      humidity: filters.humidity,
-      climate_zones: normalizeArrayFilter(filters.climate_zones),
-      min_temp_c: filters.min_temp_c,
-      plant_type: normalizeArrayFilter(filters.plant_type),
-      difficulty: filters.difficulty,
-      growth_rate: filters.growth_rate,
-      plant_use: normalizeArrayFilter(filters.plant_use),
-      rarity: filters.rarity,
-      price_max: filters.price_max,
-    };
-  };
+  /**
+   * La funcion esta apagada (falta la clave del proveedor). No es un error que
+   * el comprador deba ver como caja roja: es una funcion que no esta.
+   */
+  const apagado = mutationError?.code === "AI_NOT_CONFIGURED";
 
   const handleRecommend = () => {
-    if (!prompt.trim() && !activeFilters) return;
+    if (!prompt.trim()) return;
 
     recommend({
-      user_prompt: prompt.trim() || undefined,
-      filters: convertFilters(activeFilters),
-      catalog_subset: preFilteredCatalog,
+      user_prompt: prompt.trim(),
+      catalog_subset: catalog,
     });
   };
 
@@ -77,36 +54,12 @@ const AIRecommendPanel = ({
     reset();
   };
 
-  // Get active filter chips for display
-  const activeFilterChips = useMemo(() => {
-    if (!activeFilters) return [];
-    const chips: string[] = [];
-    
-    const exposure = normalizeArrayFilter(activeFilters.exposure);
-    if (exposure?.length) {
-      chips.push(`Luz: ${exposure.join(", ")}`);
-    }
-    if (activeFilters.water) {
-      chips.push(`Riego: ${activeFilters.water}`);
-    }
-    const climateZones = normalizeArrayFilter(activeFilters.climate_zones);
-    if (climateZones?.length) {
-      chips.push(`Zona: ${climateZones.join(", ")}`);
-    }
-    const plantUse = normalizeArrayFilter(activeFilters.plant_use);
-    if (plantUse?.length) {
-      chips.push(`Uso: ${plantUse.join(", ")}`);
-    }
-    if (activeFilters.difficulty) {
-      chips.push(`Dificultad: ${activeFilters.difficulty}`);
-    }
-    const plantType = normalizeArrayFilter(activeFilters.plant_type);
-    if (plantType?.length) {
-      chips.push(`Tipo: ${plantType.join(", ")}`);
-    }
-    
-    return chips;
-  }, [activeFilters]);
+  // Los chips salen del resumen que ya calcula PlantFilters. El bloque que
+  // habia aqui leia `activeFilters`, que nunca llegaba: no se pinto uno solo.
+  const activeFilterChips = useMemo(
+    () => Object.entries(filterSummary || {}).map(([etiqueta, valor]) => etiqueta + ": " + valor),
+    [filterSummary],
+  );
 
   // Find plant data by ID
   const getPlantById = (plantId: string): CatalogPlant | undefined => {
@@ -147,7 +100,7 @@ const AIRecommendPanel = ({
         )}
         
         <p className="text-xs text-muted-foreground mt-1">
-          De {preFilteredCatalog.length} plantas disponibles
+          De {catalog.length} {catalog.length === 1 ? "planta disponible" : "plantas disponibles"}
         </p>
       </CardHeader>
       
@@ -158,13 +111,14 @@ const AIRecommendPanel = ({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Describe lo que buscas... Ej: 'Busco una palmera resistente al frío para mi jardín en Madrid'"
+            maxLength={MAX_PROMPT}
             className="min-h-[80px] text-sm resize-none border-border/50 focus:border-moss focus:ring-moss/20"
           />
           
           <div className="flex gap-2">
             <Button
               onClick={handleRecommend}
-              disabled={isPending || (!prompt.trim() && !activeFilters)}
+              disabled={isPending || !prompt.trim() || apagado}
               className="flex-1 h-10 text-sm bg-moss hover:bg-moss/90 text-moss-foreground gap-2"
             >
               {isPending ? (
@@ -194,13 +148,25 @@ const AIRecommendPanel = ({
 
         {/* Error display */}
         {mutationError && !result && (
-          <div className="text-center py-4 bg-destructive/10 rounded-lg border border-destructive/20">
-            <AlertCircle className="h-6 w-6 text-destructive mx-auto mb-2" />
-            <p className="text-sm text-destructive font-medium">Error al obtener recomendaciones</p>
-            <p className="text-xs text-muted-foreground mt-1">
-              {mutationError.message || 'Inténtalo de nuevo más tarde'}
-            </p>
-          </div>
+          apagado ? (
+            <div className="text-center py-4 bg-muted/40 rounded-lg border border-border">
+              <AlertCircle className="h-6 w-6 text-muted-foreground mx-auto mb-2" />
+              <p className="text-sm text-foreground font-medium">
+                El recomendador no está disponible ahora mismo
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Puedes seguir con los filtros del catálogo, o escribirnos y te ayudamos a elegir.
+              </p>
+            </div>
+          ) : (
+            <div className="text-center py-4 bg-destructive/10 rounded-lg border border-destructive/20">
+              <AlertCircle className="h-6 w-6 text-destructive mx-auto mb-2" />
+              <p className="text-sm text-destructive font-medium">Error al obtener recomendaciones</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Inténtalo de nuevo más tarde
+              </p>
+            </div>
+          )
         )}
 
         {/* Results */}

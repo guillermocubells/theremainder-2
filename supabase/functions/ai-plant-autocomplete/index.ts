@@ -326,7 +326,7 @@ serve(async (req) => {
       confidenceByField: plantData.confidence_by_field || {},
       priceSuggestion: plantData.price_suggestion || "",
       warnings: plantData.warnings || [],
-      source: model.includes("gemini") ? "gemini" : "gpt",
+      source: modelo.includes("gemini") ? "gemini" : "gpt",
     };
 
     // Cache result

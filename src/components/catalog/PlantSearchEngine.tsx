@@ -92,23 +92,33 @@ const PlantSearchEngine = ({ plants, onFilteredPlantsChange, onSearchStart }: Pl
     openWhatsAppShare(message);
   }, [searchQuery, activeFilterSummary, activeSortKey, filteredPlants]);
 
-  // Convert plants to catalog format for AI panel
-  const catalogPlants: CatalogPlant[] = plants.map(p => ({
+  // Lo que ve el recomendador es lo que el comprador tiene delante: el catalogo
+  // YA filtrado, no la lista entera. Antes se mandaba `plants` completo y el
+  // panel decia "De 45 plantas disponibles" con tres fichas en la rejilla.
+  //
+  // Y los campos van en crudo. `plant_type: null` y `min_temp_c: null` dejaban
+  // a `calculateViability` sin una sola rama que tomar: todas las plantas
+  // salian con la misma puntuacion y la misma frase. `scientific_name` recibia
+  // el nombre comun, y la tarjeta lo pintaba en cursiva como si fuera el
+  // binomio. `images` no se mapeaba, asi que todas salian "Sin imagen".
+  const catalogPlants: CatalogPlant[] = filteredByFilters.map(p => ({
     id: p.id,
     name: p.name,
-    scientific_name: p.commonName || null,
-    plant_type: null,
-    exposure: p.light ? [p.light] : null,
+    scientific_name: p.scientificName || null,
+    plant_type: p.plantType || null,
+    exposure: p.climate?.exposure?.length ? p.climate.exposure : (p.light ? [p.light] : null),
     growth_rate: p.growthRate || null,
-    climate_zones: p.hardinessZones || null,
-    min_temp_c: null,
-    water: p.waterNeeds?.toLowerCase() === 'alta' ? 'high' : 
-           p.waterNeeds?.toLowerCase() === 'baja' ? 'low' : 'medium',
-    humidity: null,
+    climate_zones: p.climate?.climateZones?.length ? p.climate.climateZones : (p.climateZones || null),
+    min_temp_c: p.climate?.minTempC ?? null,
+    water: p.climate?.water
+      ?? (p.waterNeeds?.toLowerCase() === 'alta' ? 'high'
+        : p.waterNeeds?.toLowerCase() === 'baja' ? 'low' : 'medium'),
+    humidity: p.climate?.humidity ?? null,
     plant_use: p.location ? [p.location] : null,
     rarity: null,
     difficulty: null,
     price: p.price,
+    images: p.images?.length ? p.images : null,
   }));
 
   return (
@@ -201,6 +211,7 @@ const PlantSearchEngine = ({ plants, onFilteredPlantsChange, onSearchStart }: Pl
         isOpen={isAIPanelOpen}
         onClose={() => setIsAIPanelOpen(false)}
         catalog={catalogPlants}
+        filterSummary={activeFilterSummary}
       />
 
       {/* Viability Analysis Panel */}

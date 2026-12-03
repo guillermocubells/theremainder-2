@@ -71,10 +71,18 @@ export function respuestaIANoDisponible(cabeceras: Record<string, string>): Resp
   );
 }
 
-/** POST a `/chat/completions` del proveedor configurado. */
+/**
+ * POST a `/chat/completions` del proveedor configurado.
+ *
+ * Con tiempo limite. Sin el, un proveedor colgado dejaba la ruleta
+ * "Analizando..." girando hasta que la plataforma mataba la funcion, y el
+ * fallo acababa en el catch generico sin decir que habia pasado. El
+ * `TimeoutError` que lanza `AbortSignal.timeout` es distinguible en el catch.
+ */
 export function llamarChat(
   cfg: ConfiguracionIA,
   cuerpo: Record<string, unknown>,
+  msTiempoLimite = 45_000,
 ): Promise<Response> {
   return fetch(`${cfg.baseUrl}/chat/completions`, {
     method: "POST",
@@ -83,5 +91,6 @@ export function llamarChat(
       Authorization: `Bearer ${cfg.apiKey}`,
     },
     body: JSON.stringify({ model: cfg.model, ...cuerpo }),
+    signal: AbortSignal.timeout(msTiempoLimite),
   });
 }
